@@ -1,0 +1,56 @@
+concept: legacy-data-rates
+questions:
+  - id: legacy-data-rates-b1
+    level: beginner
+    text: "What is a legacy data rate on a Wi-Fi network?"
+    options: ["A slow speed that older devices use to connect", "A speed limit set by the provider", "The maximum range of a wireless router in open ground", "The fastest speed a new device can reach on a good day"]
+    answer: 0
+    explanation: "Older Wi-Fi standards kept low basic speeds so old devices could still join a network. Maximum range and provider speed limits are different settings."
+  - id: legacy-data-rates-b2
+    level: beginner
+    text: "What is the main effect of a slow device on a shared Wi-Fi channel?"
+    options: ["It blocks the router from sending any data at all", "It changes the channel number automatically", "It uses the channel for longer, so others wait", "It lowers the speed of the internet line to match"]
+    answer: 2
+    explanation: "A slow transmission keeps the shared air busy for longer, so faster devices queue behind it. Blocking the router or changing the internet line speed does not happen this way."
+  - id: legacy-data-rates-b3
+    level: beginner
+    text: "What is airtime on a Wi-Fi channel?"
+    options: ["The time a router stays switched on each day", "The time a radio spends sending or waiting to send", "The delay between a user and the internet server", "The number of hours a laptop battery lasts on a charge"]
+    answer: 1
+    explanation: "Airtime is the share of time the shared radio channel is in use. Router uptime and server delay are different measures."
+  - id: legacy-data-rates-i1
+    level: intermediate
+    text: "A busy 2.4 GHz network slows down whenever an old 802.11b device sends data. What explains this?"
+    options: ["The router's DHCP lease time is too short", "The internet line has run out of IP addresses", "The laptops have too much memory installed for their desks", "The old device holds the channel for longer per frame"]
+    answer: 3
+    explanation: "Low rates take longer to send each frame, so the shared channel is busy for longer. A short DHCP lease or extra laptop memory has no effect on airtime."
+  - id: legacy-data-rates-i2
+    level: intermediate
+    text: "An access point keeps 1 and 2 Mbit/s as mandatory basic rates. What is the usual effect?"
+    options: ["Old clients can join, but frames sent at basic rates run slowly", "Modern laptops can no longer join the network", "The router halves the maximum speed of the internet", "Every frame is repeated three times automatically by the radio chip"]
+    answer: 0
+    explanation: "Basic rates let old clients join, but frames sent at them run slowly. Modern laptops still join, and the internet line speed is not set by Wi-Fi rates."
+  - id: legacy-data-rates-i3
+    level: intermediate
+    text: "A client keeps joining at a low rate even though it is close to the access point. What is the most likely reason?"
+    options: ["The access point is set to the wrong time zone", "Its radio only supports old rates, or it is a legacy device", "The client has too many saved network names stored on the phone", "The internet provider has reduced the line speed for it"]
+    answer: 1
+    explanation: "A device that supports only old rates will connect at them, however close it is. Time zones, saved names and provider line speed do not set the rate a client uses."
+  - id: legacy-data-rates-a1
+    level: advanced
+    text: "Why do many network designers turn off the oldest Wi-Fi rates on a busy band?"
+    options: ["Old rates give the most reliable link at long range, even in busy cells", "Old rates use more power than the access point can supply", "Old rates let slow devices hold the channel, lowering capacity for all", "Old rates cause the router to change its IP address"]
+    answer: 2
+    explanation: "Slow rates hold the shared channel for longer, so the cell's total capacity drops for everyone. Old rates do not give the best range, and they do not change IP addresses."
+  - id: legacy-data-rates-a2
+    level: advanced
+    text: "What is the trade-off of disabling the lowest rates on an access point?"
+    options: ["Lower power use, but the access point loses its range", "Fewer broadcasts, but the access point cannot send its regular beacons at all", "Smaller frames, but the frames are harder to route", "Faster links for new clients, but old devices may be shut out"]
+    answer: 3
+    explanation: "Removing the oldest rates speeds up modern clients, but very old devices may be shut out. Power use, beacons and frame routing are not changed by this choice."
+  - id: legacy-data-rates-a3
+    level: advanced
+    text: "Why does a single slow client reduce throughput for fast clients on the same channel?"
+    options: ["Fast clients are given lower priority by design", "Wireless access is shared, so slow frames take a larger share of airtime", "The slow client takes its own separate radio channel and never shares it with anyone", "Fast clients must wait for the slow client's login check"]
+    answer: 1
+    explanation: "Wireless access is shared time, and each slow frame uses more airtime per byte. Fast clients are not given lower priority, and no login check is part of data transfer."

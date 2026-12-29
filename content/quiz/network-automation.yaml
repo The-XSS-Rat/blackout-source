@@ -1,0 +1,56 @@
+concept: network-automation
+questions:
+  - id: network-automation-b1
+    level: beginner
+    text: "What is network automation?"
+    options: ["Wiring a switch by hand for each new user, every single time", "Buying a new router each year on schedule", "Using scripts or tools to make routine network changes", "Drawing diagrams of the network on paper"]
+    answer: 2
+    explanation: "Network automation uses scripts or tools to carry out routine tasks the same way each time. Buying routers and drawing diagrams are not automation."
+  - id: network-automation-b2
+    level: beginner
+    text: "What is a good first task to automate?"
+    options: ["Changing the core routing policy during business hours on a Monday", "Deleting old configurations without a backup", "Pushing a new firmware to every switch at once", "Collecting device details such as versions and interfaces"]
+    answer: 3
+    explanation: "Read-only tasks such as collecting information are safe to start with. Changing policy or deleting configurations at scale can cause outages."
+  - id: network-automation-b3
+    level: beginner
+    text: "Why is automation risky when it is done badly?"
+    options: ["It repeats a mistake across every device it touches", "It makes devices forget their addresses", "It stops all traffic on the internet", "It blocks users from logging in for ever, and needs a reboot"]
+    answer: 0
+    explanation: "A script does the same thing every time, so a flaw spreads to every device it runs on. Forgotten addresses or a stopped internet are not automatic results."
+  - id: network-automation-i1
+    level: intermediate
+    text: "A new script will change 200 switches. What is the sound rollout?"
+    options: ["Run it on all 200 at once to finish quickly", "Test on a small group, then widen the rollout", "Run it at night and check the results in the morning", "Skip the test because the script ran once before"]
+    answer: 1
+    explanation: "A small pilot shows faults before they reach every device, and each wider step can be checked. Running it everywhere at once spreads any mistake at once."
+  - id: network-automation-i2
+    level: intermediate
+    text: "Why keep automation scripts in version control?"
+    options: ["So the scripts can run without any network", "So the switches can read the script file directly from the cloud", "So every change can be reviewed, compared and reverted", "So scripts cost less to buy from the vendor"]
+    answer: 2
+    explanation: "Version control records who changed what and allows a return to a known state. Network access and purchase cost are not its purpose."
+  - id: network-automation-i3
+    level: intermediate
+    text: "What is a dry run in network automation?"
+    options: ["A run that wipes the device's saved configuration and its history", "A run that restarts every router at once", "A run that sets the wrong speed on purpose", "A run that shows planned changes without making them"]
+    answer: 3
+    explanation: "A dry run reports what would change so a person can check it first. Wiping configuration or restarting routers are changes, not previews."
+  - id: network-automation-a1
+    level: advanced
+    text: "Why should an automation step be idempotent?"
+    options: ["Running it twice leaves the device as running it once would", "It must delete the old configuration before each run", "It must use a different name each time", "It must stop when the first device fails"]
+    answer: 0
+    explanation: "An idempotent step can be re-run safely after a partial failure. The other options describe steps that would add harm or risk."
+  - id: network-automation-a2
+    level: advanced
+    text: "Automation saves time, but what is the main trade-off of heavy automation?"
+    options: ["Staff must never learn the network", "Fewer people understand the network, so faults are harder to fix", "Devices must run a new operating system before any tool can work", "Changes become impossible to audit"]
+    answer: 1
+    explanation: "When only the tool knows how things work, its faults are harder to diagnose by hand. Staff still need to understand the network, and changes can still be logged."
+  - id: network-automation-a3
+    level: advanced
+    text: "A script reads the device state, then changes it. Why is a check of the state before writing useful?"
+    options: ["It makes the script run slower on purpose", "It removes the need for logging", "It lets the script skip changes that are already in place", "It replaces the need for version control and for any review"]
+    answer: 2
+    explanation: "Checking first lets the script avoid repeating changes that are already applied, which keeps it safe to re-run. The other options are not benefits of such a check."

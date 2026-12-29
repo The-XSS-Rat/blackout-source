@@ -1,0 +1,56 @@
+concept: wifi-transmit-power
+questions:
+  - id: wifi-transmit-power-b1
+    level: beginner
+    text: "What does transmit power control on an access point?"
+    options: ["The speed of the cable between the access point and the switch", "The number of users that can join the access point at one time", "How strong the access point's radio signal is when it sends", "The name that the access point uses to advertise its network"]
+    answer: 2
+    explanation: "Transmit power sets how loud the radio sends, which shapes the cell size. Cable speed, user limits and network names are set elsewhere."
+  - id: wifi-transmit-power-b2
+    level: beginner
+    text: "Why is higher transmit power not always better?"
+    options: ["A louder access point can reach clients whose weaker replies cannot reach it back", "A louder access point slows the wired switch down for every device connected to that switch", "A louder access point must use a new network name every single day", "A louder access point needs a fresh IP address for each client that joins"]
+    answer: 0
+    explanation: "Client radios are often weaker, so a phone may hear the access point while its own reply is too faint to get back. Extra power also makes cells overlap more with neighbours."
+  - id: wifi-transmit-power-b3
+    level: beginner
+    text: "What is a cell in Wi-Fi coverage?"
+    options: ["The number of network cables that connect a floor to the switch", "The area where a client can reliably use one access point", "A battery that backs up the access point when the mains power fails", "A list of the approved devices that may join the network"]
+    answer: 1
+    explanation: "A cell is the coverage area of one access point, which shrinks or grows with power and placement. Cables, batteries and device lists are different things."
+  - id: wifi-transmit-power-i1
+    level: intermediate
+    text: "A dense office has poor performance even with full coverage. Phones hear the access points well. What should you adjust?"
+    options: ["Raise the power on all access points to the maximum level", "Add a second network name to every access point in the office", "Replace all the cables between the switch and the access points in the whole building", "Lower the transmit power so each cell is smaller and channels can be reused"]
+    answer: 3
+    explanation: "Smaller cells reduce overlap, so neighbours on the same channel share less of the air. Maximum power enlarges every cell and adds contention."
+  - id: wifi-transmit-power-i2
+    level: intermediate
+    text: "A survey shows the access point hears the phone poorly, while the phone hears the access point well. What is the likely cause?"
+    options: ["The access point's power is too low for the phone to reach it at all", "The access point is louder than the phone, so the phone's reply is too weak", "The switch sends more packets than the access point can handle at once during peak hours", "The phone uses a different network name from the access point it hears"]
+    answer: 1
+    explanation: "Power is often unequal, since an access point is usually louder than a phone and the phone's reply can fall short. Lowering the access point's power or adding one closer helps."
+  - id: wifi-transmit-power-i3
+    level: intermediate
+    text: "Which step is the best first move to reduce co-channel overlap at a dense site?"
+    options: ["Raise transmit power to the maximum on every access point", "Enable every data rate, including the slowest one, on all access points at the site", "Lower transmit power on closely spaced access points, then re-survey the site", "Set every access point to the same channel to simplify management"]
+    answer: 2
+    explanation: "Lower power shrinks the overlap between close access points, and a re-survey checks the result. Maximum power and one shared channel both make overlap worse."
+  - id: wifi-transmit-power-a1
+    level: advanced
+    text: "Why does lower transmit power often mean more access points are needed to cover a floor?"
+    options: ["Each access point covers a smaller cell, so more points are needed for the same area", "Lower power stops clients from connecting at all, so many more points are needed across every floor", "Lower power uses more cable, so the building needs extra network switches", "Lower power makes the channel wider, so each point covers less total area"]
+    answer: 0
+    explanation: "A smaller cell per access point means more access points to cover the same floor. That is the trade-off for less overlap and better channel reuse."
+  - id: wifi-transmit-power-a2
+    level: advanced
+    text: "What is the main risk of setting transmit power to maximum on every access point?"
+    options: ["The network name is shortened, which confuses some phones on the site and their owners too", "The access point's clock drifts, so the logs show the wrong times", "The access point's antenna is damaged by heat from the signal", "Cells overlap heavily, so contention on shared channels and retries rise"]
+    answer: 3
+    explanation: "Large cells on shared channels fight for airtime, so retries and delay rise. Overlap becomes a performance problem, not just a coverage gain."
+  - id: wifi-transmit-power-a3
+    level: advanced
+    text: "Why does balanced power matter for a two-way voice call over Wi-Fi?"
+    options: ["Calls need a higher power setting, so the phone always runs at its maximum", "Two-way traffic needs both sides to hear each other, or the reply is lost", "Calls use only the uplink, so the downlink power does not matter at all", "The call goes over the wired switch, so the Wi-Fi radio needs no balance"]
+    answer: 1
+    explanation: "Voice needs audio in both directions, so a weak reply from the phone makes the call choppy or one-sided. Balance on both ends keeps the link usable both ways."

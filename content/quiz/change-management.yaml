@@ -1,0 +1,56 @@
+concept: change-management
+questions:
+  - id: change-management-b1
+    level: beginner
+    text: "What is a change freeze?"
+    options: ["A setting that freezes the router's clock at midnight, so logs show the same time all night", "A period when planned changes stop, to keep the network stable in busy times", "A fault where the switch stops forwarding frames", "A test where engineers cool the equipment to check heat"]
+    answer: 1
+    explanation: "A change freeze pauses planned work during busy or sensitive periods to keep the network stable. A frozen clock or a switch fault is a technical problem, not a management rule."
+  - id: change-management-b2
+    level: beginner
+    text: "Why does a change need a written record?"
+    options: ["So the team can see what changed, when, by whom, and how to undo it", "So the router can read the change from its memory", "So the cable can be counted for the stock list", "So users are told the network is slower for a while after every single change"]
+    answer: 0
+    explanation: "A written record lets the team trace faults and plan a rollback. Telling users the network is slower is not the purpose of a change record."
+  - id: change-management-b3
+    level: beginner
+    text: "What is an approval queue for changes?"
+    options: ["A line of users waiting for a switch port", "A queue of packets that wait in a router's buffer when the link is busy and the buffer is full", "A list of changes waiting for review, so risky ones get checked before they go live", "A list of staff who are allowed to log in on Fridays"]
+    answer: 2
+    explanation: "An approval queue holds proposed changes until a reviewer approves them. Packet queues in a buffer are a different thing, not a change process."
+  - id: change-management-i1
+    level: intermediate
+    text: "A change fails at 16:00 and the team cannot find the cause. What should the plan have included?"
+    options: ["A faster switch so the change finishes sooner", "A bigger change so the team can see more of the network at once", "No record, so nobody can blame anyone", "A rollback step with a set time to decide whether to undo"]
+    answer: 3
+    explanation: "A rollback step with a decision time lets the team restore service fast. Without it, engineers debug on a live network while users wait."
+  - id: change-management-i2
+    level: intermediate
+    text: "A standard change, such as adding a known VLAN, is done every month. How should it be approved?"
+    options: ["It can be pre-approved as a standard change, so review time goes to risky work", "It needs a full board meeting every single time it is run, with minutes kept for each one", "It never needs to be recorded anywhere", "It should be done at random times with no notice"]
+    answer: 0
+    explanation: "A pre-approved standard change follows a tested procedure, so it can skip repeat review. That frees reviewers for high-risk work, while the other options add cost or risk for no benefit."
+  - id: change-management-i3
+    level: intermediate
+    text: "A change freeze blocks all work, and an outage needs a switch swapped. What should happen?"
+    options: ["Engineers make the swap at once with no record kept", "The outage waits until the freeze ends, whatever the cost to customers, staff and the business", "An approved emergency change path lets urgent repairs go ahead with a named approver", "The freeze is removed for the whole company for a year"]
+    answer: 2
+    explanation: "A freeze needs a clear, recorded exception for urgent repairs. Waiting out the freeze prolongs the outage, and dropping the freeze for a year removes its purpose."
+  - id: change-management-a1
+    level: advanced
+    text: "Why is rollback planned before a change rather than improvised during it?"
+    options: ["Changes cannot be undone once they begin, so rollback is never possible", "Decisions made under pressure in the middle of a change are slower and more error-prone", "The router stores only one configuration at a time, so rollback must be set first, before any edit is made", "Rollback is only needed for changes made on Fridays, when staff are fewer"]
+    answer: 1
+    explanation: "Under pressure, engineers miss steps and delay the undo decision. A planned rollback with a set trigger keeps the outage short."
+  - id: change-management-a2
+    level: advanced
+    text: "Why test a new routing policy in a lab before the live network?"
+    options: ["Lab tests remove the need for any change record afterwards", "Lab tests make the live network run faster when the change is done, and cut the number of users", "Lab tests stop routers from needing any configuration at all", "Lab tests can show a mistake before users feel it, which is cheaper than a live outage"]
+    answer: 3
+    explanation: "A lab shows faults before they reach users, which is cheaper than a live outage. The other options describe effects that a lab test cannot provide."
+  - id: change-management-a3
+    level: advanced
+    text: "Why can a change freeze itself cause harm?"
+    options: ["Frozen networks age and stop working, since every part must be changed each year", "Known fixes waiting in the queue leave faults in place for longer", "It stops the logs from being collected during quiet months", "It makes staff unable to read the configuration files they already hold"]
+    answer: 1
+    explanation: "A freeze with no exception route can leave known faults in place for weeks. Freezing does not force yearly replacement of parts."

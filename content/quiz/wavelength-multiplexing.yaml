@@ -1,0 +1,56 @@
+concept: wavelength-multiplexing
+questions:
+  - id: wavelength-multiplexing-b1
+    level: beginner
+    text: "What is wavelength-division multiplexing?"
+    options: ["Carrying several light channels on one fibre, each on its own wavelength", "Measuring the length of a fibre with a light", "Joining two copper cables with solder", "Storing light in a battery for later use in a long-haul link across the sea"]
+    answer: 0
+    explanation: "Each wavelength acts as a separate channel, so one fibre carries many signals at once. Measuring, soldering and storage are different jobs."
+  - id: wavelength-multiplexing-b2
+    level: beginner
+    text: "Why can one fibre carry more data with this method?"
+    options: ["It is painted a brighter colour", "It has more copper inside it and a thicker outer sheath", "It runs several wavelengths at the same time", "It uses a smaller cable jacket"]
+    answer: 2
+    explanation: "Several wavelengths share the fibre, so their capacity adds together. Paint, copper and jacket size do not change how much light the fibre carries."
+  - id: wavelength-multiplexing-b3
+    level: beginner
+    text: "What is a common use for wavelength multiplexing?"
+    options: ["Replacing all the switches in an office", "Carrying traffic between cities over long fibre links", "Lighting up a building's corridors and its car park at night", "Making a Wi-Fi access point stronger"]
+    answer: 1
+    explanation: "Long-distance and metro fibre links use this to carry much more traffic on existing glass. Office switches, lighting and Wi-Fi power are unrelated."
+  - id: wavelength-multiplexing-i1
+    level: intermediate
+    text: "A fibre link is at full capacity, and the team wants more data over the same fibre. What is a practical step?"
+    options: ["Paint the fibre to make it faster, with a fresh coat of colour each year", "Remove the amplifiers to reduce loss", "Shorten the fibre to half its length", "Add wavelength channels with matching transceivers at each end"]
+    answer: 3
+    explanation: "Adding channels uses the spare capacity of the fibre, provided both ends have matching equipment. Paint, removing amplifiers or cutting the fibre does not add capacity."
+  - id: wavelength-multiplexing-i2
+    level: intermediate
+    text: "Why do operators often multiplex rather than lay new fibre?"
+    options: ["Fibre cannot be laid in the ground", "Multiplexing removes the need for a light source", "Light does not travel through glass", "It reuses existing fibre, which is costly to lay"]
+    answer: 3
+    explanation: "Laying new fibre is slow and expensive, so adding channels to existing glass is cheaper. The other options are false statements about light and cables."
+  - id: wavelength-multiplexing-i3
+    level: intermediate
+    text: "Why are wavelengths spaced apart in a multiplexed system?"
+    options: ["So the fibre glows a different colour at each end", "So the cable can be tied in knots and fitted into small ducts", "So neighbouring channels do not blur into each other", "So each wavelength uses the same colour filter"]
+    answer: 2
+    explanation: "Channels placed too close can overlap and interfere, so the spacing keeps them separate. Glow colour, knots and shared filters are not the reason for spacing."
+  - id: wavelength-multiplexing-a1
+    level: advanced
+    text: "What limits how many wavelengths one fibre can carry?"
+    options: ["The spacing, the amplifiers and the equipment at each end", "The number of people in the operations team", "The price of the cable jacket alone and the colour of its label", "The length of the building's corridor"]
+    answer: 0
+    explanation: "Channel spacing, amplifier reach and transceiver design set the practical limit. Staff numbers, jacket price and corridor length do not."
+  - id: wavelength-multiplexing-a2
+    level: advanced
+    text: "Why does a fault on one wavelength not always bring down the others?"
+    options: ["Light does not fail in fibre at all, even when the glass is cut through", "Each wavelength is a separate channel, so one channel can fail alone", "The other wavelengths travel on the copper", "Every channel always fails together"]
+    answer: 1
+    explanation: "Channels are carried separately, so one failed transceiver or channel can leave the others running. The other options are false claims about light and fibre."
+  - id: wavelength-multiplexing-a3
+    level: advanced
+    text: "Why is a single fibre cut a risk for many wavelengths at once?"
+    options: ["All the channels share one strand, so a cut stops them all", "Each channel has its own strand, so a cut stops none", "Light stops when it reaches a bend in the duct or a patch panel", "The cut sends the light back to the source"]
+    answer: 0
+    explanation: "Every wavelength rides on the same glass strand, so a break takes out all of them. Separate strands would be needed to avoid that, and the other options are false."

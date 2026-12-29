@@ -1,0 +1,56 @@
+concept: vpc-peering
+questions:
+  - id: vpc-peering-b1
+    level: beginner
+    text: "What does VPC peering do?"
+    options: ["It prints the network diagram for a team", "It makes the cloud run faster in one region", "It connects two cloud networks so they can route traffic", "It gives each subnet a new name and a new address range in the region"]
+    answer: 2
+    explanation: "Peering links two virtual networks so that their instances can reach each other over private addresses. Printing diagrams, speed and naming are not what peering does."
+  - id: vpc-peering-b2
+    level: beginner
+    text: "Which part of the two networks must not overlap for peering to work?"
+    options: ["The address ranges of the two networks", "The names of the two network teams", "The colours of the subnet labels", "The prices of the two accounts and their monthly bills"]
+    answer: 0
+    explanation: "Overlapping address ranges make it unclear where to send traffic, so peering needs the ranges to differ. Team names, label colours and prices have no effect."
+  - id: vpc-peering-b3
+    level: beginner
+    text: "What must both sides have before traffic flows across a peering link?"
+    options: ["A printed copy of the peering invoice", "A new host name on every instance", "A cable between two data centres and a patch panel in each rack", "A route on each side pointing at the other's range"]
+    answer: 3
+    explanation: "Each network needs a route to the other's address range, or replies have nowhere to go. A cable, host names and invoices are not part of this."
+  - id: vpc-peering-i1
+    level: intermediate
+    text: "Two networks are peered, but instances in one cannot reach the other, even though both have routes. What is the likely fault?"
+    options: ["The instances have too many tags and the wrong names for each of them", "The peering connection is not yet accepted by the other side", "The instances use the wrong font for their names", "The subnets were drawn in the wrong order"]
+    answer: 1
+    explanation: "A peering connection must be accepted and active before traffic flows, so a pending one blocks everything. Tags, names and diagram order do not change routing."
+  - id: vpc-peering-i2
+    level: intermediate
+    text: "A peering link is up, but traffic to a third network does not pass through it. Why?"
+    options: ["The third network has too many subnets and the wrong region for all of them", "Peering is not transitive, so it joins only the two networks named", "Traffic always passes through every peering by default", "The peering link is too new to carry any packet"]
+    answer: 1
+    explanation: "Peering links two networks directly and does not pass traffic on to a third one. The other options are false claims about peering."
+  - id: vpc-peering-i3
+    level: intermediate
+    text: "Why choose non-overlapping address ranges at the start of a cloud build?"
+    options: ["Overlaps are free to fix later with no work", "It lets the cloud skip routing completely", "It avoids a rebuild when later networks must join", "It removes the need for any routes and any address planning"]
+    answer: 2
+    explanation: "Planned, non-overlapping ranges let networks join later without renumbering. The other options are false claims about addressing and routing."
+  - id: vpc-peering-a1
+    level: advanced
+    text: "Why do many teams use a central hub rather than full-mesh peering?"
+    options: ["Peering removes the need for a hub at all and every link in the whole region", "A hub stops all traffic from reaching the internet", "It doubles the number of addresses in each range", "Each new network needs one link to the hub, not a link to every other"]
+    answer: 3
+    explanation: "A hub cuts the number of links from many to one per network, which is easier to run. A full mesh needs a link for every pair, and the other options are false."
+  - id: vpc-peering-a2
+    level: advanced
+    text: "Three networks A, B and C are peered in a triangle. Can A reach C through B?"
+    options: ["Yes, because each peering carries all traffic", "No, peering does not pass traffic on, so A needs its own link to C", "Yes, if the subnets are all in one region", "Only if B has a public address and a direct route out to the internet"]
+    answer: 1
+    explanation: "Peering is not transitive, so A needs a direct link to C. The other options assume routing that peering does not give."
+  - id: vpc-peering-a3
+    level: advanced
+    text: "What is the main cost of a full mesh of many peerings?"
+    options: ["Management grows fast as the number of links rises", "The cloud charges less as the number of links rises", "Each peering makes address ranges overlap more", "Peerings always speed up the cable"]
+    answer: 0
+    explanation: "Every pair needs its own link and routes, so the count grows quickly. Cost, overlaps and cable speed do not follow from that count."

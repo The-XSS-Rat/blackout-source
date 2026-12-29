@@ -1,0 +1,56 @@
+concept: signal-attenuation
+questions:
+  - id: signal-attenuation-b1
+    level: beginner
+    text: "What is signal attenuation?"
+    options: ["The weakening of a radio or electrical signal as it travels", "A boost that makes a signal stronger at each device", "The process of tuning a radio to a new channel on the same band and frequency", "A fault in a switch that drops all packets"]
+    answer: 0
+    explanation: "Attenuation is the loss of signal strength with distance and obstacles. The other options describe amplification, tuning or a switch fault, none of which is attenuation."
+  - id: signal-attenuation-b2
+    level: beginner
+    text: "What usually makes a wireless signal weaker?"
+    options: ["Having too few devices on the same network", "Using a newer version of the operating system", "Keeping the router in a bright, open room with a window that faces the street", "Distance and walls between the device and the access point"]
+    answer: 3
+    explanation: "Signal loses strength with distance and with each wall it crosses. The other options have no direct effect on the strength of the radio signal."
+  - id: signal-attenuation-b3
+    level: beginner
+    text: "Why does moving an access point often help more than buying a new one?"
+    options: ["A new access point is always weaker than the old one, whatever its price or brand", "Placement changes how far the signal travels and how many walls it crosses", "Moving the device changes the wireless band it uses", "Newer models always transmit through walls more easily"]
+    answer: 1
+    explanation: "A better spot reduces the distance and wall count the signal has to cross, which often matters more than the hardware. The other options claim that newer models or moving devices change things they do not."
+  - id: signal-attenuation-i1
+    level: intermediate
+    text: "A room upstairs has weak Wi-Fi. The router sits in a cupboard by the front door. What is the best first step?"
+    options: ["Buy a longer Ethernet cable for the desk and run it along the skirting board", "Turn off the Wi-Fi on the laptop in that room", "Move the access point nearer the room, away from the cupboard", "Install a faster printer in the upstairs room"]
+    answer: 2
+    explanation: "Moving the access point closer and out of the cupboard cuts the distance and the obstacles. The other options do not change the radio path between the access point and the room."
+  - id: signal-attenuation-i2
+    level: intermediate
+    text: "Why do reinforced concrete walls hurt Wi-Fi more than plasterboard?"
+    options: ["They absorb and reflect far more of the signal per wall", "They emit a noise on the same channel as the router", "They raise the speed of the wireless link by a factor of two in every room", "They stop the router from using any frequency band"]
+    answer: 0
+    explanation: "Reinforced concrete absorbs and reflects far more radio energy than plasterboard, so each wall costs much more signal. The other options describe effects that concrete does not produce."
+  - id: signal-attenuation-i3
+    level: intermediate
+    text: "A copper cable run is too long for its link. Which fix applies?"
+    options: ["Paint the cable a brighter colour, and then re-test the signal strength on each floor", "Add more devices to the same switch port", "Raise the number of hosts on the subnet", "Shorten the run, or use a repeater or fibre for the longer distance"]
+    answer: 3
+    explanation: "Copper loses signal with length, so the fix is to shorten the run or change to a medium that reaches further. The other options have no effect on signal loss in the cable."
+  - id: signal-attenuation-a1
+    level: advanced
+    text: "Why might a 2.4 GHz band cover a larger area than a 5 GHz band?"
+    options: ["Higher frequencies always travel further than lower ones, which is why the 5 GHz band wins", "Lower-frequency signals usually cover more distance and pass through walls more easily", "The 5 GHz band has no walls to pass through", "2.4 GHz is only used by old equipment"]
+    answer: 1
+    explanation: "Lower frequencies lose less energy over distance and through materials, so they usually reach further. The other options reverse the physics or make claims that are not true."
+  - id: signal-attenuation-a2
+    level: advanced
+    text: "What is the trade-off of raising an access point's transmit power?"
+    options: ["It removes any need for a site survey", "It makes all clients faster, whatever their distance, the wall count or their device type", "More reach, but more interference for neighbouring access points", "It stops the device from roaming between access points"]
+    answer: 2
+    explanation: "Higher power reaches further but also spills into neighbouring cells and channels, causing interference. The other options describe benefits that power alone does not give."
+  - id: signal-attenuation-a3
+    level: advanced
+    text: "Why survey a building before placing access points?"
+    options: ["Surveys remove the need for any access point at all", "A survey only checks the building's paint and décor", "It lets the installer pick the cheapest model in the whole catalogue, whatever the building needs", "Measured signal levels show dead spots that guesswork would miss"]
+    answer: 3
+    explanation: "A survey maps real signal strength, so dead spots and interference are found before they become complaints. The other options describe things that a survey does not do."

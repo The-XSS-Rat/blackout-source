@@ -1,0 +1,56 @@
+concept: quic-transport
+questions:
+  - id: quic-transport-b1
+    level: beginner
+    text: "What transport protocol does QUIC run over?"
+    options: ["UDP, with its own reliability and streams built on top of it", "ICMP, the control protocol used by the ping tool on most hosts", "SCTP, a message-based transport that is mostly used in telephony", "Raw Ethernet frames, with no IP header at all on the local segment"]
+    answer: 0
+    explanation: "QUIC is built on UDP and does its own reliable delivery, so it does not depend on TCP. ICMP, SCTP and raw frames are other protocols."
+  - id: quic-transport-b2
+    level: beginner
+    text: "Why does HTTP/3 stop one lost packet from holding up the other requests?"
+    options: ["It sends each page over a separate Ethernet cable to the server", "It uses a larger MTU than HTTP/1.1 does on the same network path for the whole page load", "Each stream recovers its own lost packets, so one loss does not stall the rest", "It stops using DNS for every request it makes during the page load"]
+    answer: 2
+    explanation: "QUIC handles loss for each stream on its own, which removes the stall that TCP can cause for all streams. Cables, MTU and DNS do not solve this problem."
+  - id: quic-transport-b3
+    level: beginner
+    text: "What is head-of-line blocking?"
+    options: ["A queue of print jobs waiting on a shared printer in the office", "One lost packet holds up data that arrived after it in an ordered stream", "A switch port that blocks all traffic coming in from the first port", "A DNS record that cannot be changed for a whole day after it is published"]
+    answer: 1
+    explanation: "In an ordered stream, data after a gap waits until the gap is filled. Printer queues, switch ports and DNS record changes are different things."
+  - id: quic-transport-i1
+    level: intermediate
+    text: "A site moves its web service from HTTP/2 over TCP to HTTP/3. Which device might need checking?"
+    options: ["Only the Wi-Fi access point's radio channel and its power setting", "The printer's paper tray sensor on each floor of the building", "The cabinet's door alarm and the keypad that sits beside the door", "Middleboxes and load balancers that only pass TCP or block UDP on port 443"]
+    answer: 3
+    explanation: "QUIC runs over UDP, so a device that drops UDP on port 443 breaks it, and browsers then fall back to TCP. Printers, door alarms and radio channels are not involved."
+  - id: quic-transport-i2
+    level: intermediate
+    text: "Why does QUIC often show a shorter set-up time than TCP with its separate setup steps?"
+    options: ["It merges the transport and the setup steps into fewer round trips", "It skips the handshake entirely for all users on the service", "It sends data before any packet leaves the host that is making the call", "It uses a smaller address space for each server in the pool"]
+    answer: 0
+    explanation: "QUIC merges the transport and setup steps, so fewer round trips happen before data flows. Skipping the handshake is not allowed, and address size is unrelated."
+  - id: quic-transport-i3
+    level: intermediate
+    text: "A server running QUIC shows higher CPU use than the same service over TCP. What is a sound explanation?"
+    options: ["QUIC runs on the switch, so the server is left with less work to do", "The server is switching to a larger screen resolution on its console", "QUIC does its reliability work in user space, which costs more processing", "The server has more free disk space than usual after the last clean-up"]
+    answer: 2
+    explanation: "Many QUIC implementations run in user space rather than in the kernel, so their work costs more CPU. Switches, screens and disk space do not add processing to the server."
+  - id: quic-transport-a1
+    level: advanced
+    text: "Why can QUIC be harder to run on some networks than TCP?"
+    options: ["It uses TCP port 443, which many devices on the network already block", "Some networks rate-limit or block UDP, so QUIC needs a fallback to TCP", "It cannot carry any web content at all, so it suits only file transfers", "It needs a special cable type that most sites do not have installed yet"]
+    answer: 1
+    explanation: "Some paths drop or slow UDP, so clients must fall back to TCP-based HTTP. QUIC uses UDP, not TCP port 443, and it carries web content well."
+  - id: quic-transport-a2
+    level: advanced
+    text: "Why does congestion control matter for QUIC on a link shared with TCP?"
+    options: ["Packets in QUIC never need to be acknowledged by the receiving end", "QUIC does not send any loss information back to the sender of the data", "Cables carrying QUIC traffic must be re-labelled every single year on the site", "QUIC flows must share bandwidth fairly with TCP flows on the same link"]
+    answer: 3
+    explanation: "Fair sharing with TCP stops one protocol taking most of a link. QUIC does acknowledge packets and does send loss feedback."
+  - id: quic-transport-a3
+    level: advanced
+    text: "What is the main trade-off of moving a service from TCP to QUIC?"
+    options: ["Lower speed on every link, with no gain anywhere in the network at all, for any user", "Cheaper cables, but more DNS lookups for each page that is loaded", "Faster recovery per stream, with higher CPU use and a need for UDP to pass the path", "Simpler routing, but a smaller address space for each host on the network"]
+    answer: 2
+    explanation: "QUIC gains on loss and set-up, but it costs CPU and needs UDP to pass on the path. Cables, DNS lookups and address space are not what changes."

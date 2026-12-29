@@ -1,0 +1,56 @@
+concept: latency
+questions:
+  - id: latency-b1
+    level: beginner
+    text: "What is latency in a network?"
+    options: ["The amount of data a link can carry in one second, measured in bits", "The number of devices that share one wireless channel at the same time in a cell", "The delay before data arrives after it is sent, often timed as a round trip", "The physical length of the cable run between two switches in a rack"]
+    answer: 2
+    explanation: "Latency is the delay a packet experiences, usually measured as a round trip. Carrying capacity, shared channels and cable length are different properties."
+  - id: latency-b2
+    level: beginner
+    text: "Which of these is a common cause of high latency?"
+    options: ["A long physical distance, plus queues in routers along the path", "A high bandwidth link that carries a large amount of data each second", "A wide screen on the device used by the person reading the page", "A large number of users who are all reading the same static page"]
+    answer: 0
+    explanation: "Distance sets a floor on delay, and queues add time at each router. Bandwidth, screen size and many readers of one page do not add delay on their own."
+  - id: latency-b3
+    level: beginner
+    text: "What does a ping's round-trip time measure?"
+    options: ["The size of the largest frame the path can carry without fragments", "The number of routers that the packet passed through on its way", "The number of bits that the destination host can store in memory", "The time from sending an echo request to receiving its reply back"]
+    answer: 3
+    explanation: "Round-trip time runs from sending the echo request to receiving the reply. Hop count, frame size and memory are different measures."
+  - id: latency-i1
+    level: intermediate
+    text: "Why does a satellite link have high latency even when its bandwidth is high?"
+    options: ["The satellite antenna is small, which cuts the signal power to nothing", "The signal travels a very long distance up to orbit and then back down", "Satellite links never carry packets with headers, so each one is slow", "The satellite's software reorders packets, which always adds a second"]
+    answer: 1
+    explanation: "Radio waves take time to cover tens of thousands of kilometres up and down, so bandwidth can be high while the trip time stays long. Antenna size and reordering claims do not explain it."
+  - id: latency-i2
+    level: intermediate
+    text: "A video call lags, yet a download test is fast. What should be checked?"
+    options: ["The font size on the laptop, since a large font makes calls slower", "The time zone of the video server, which must match the caller's", "Latency and jitter on the path, since calls need short, steady delays", "The total bandwidth of the link, which only affects downloads and not calls"]
+    answer: 2
+    explanation: "Real-time calls depend on low, steady delay more than on spare bandwidth, so a fast download does not prove a call will be smooth. Fonts and time zones do not affect the network path."
+  - id: latency-i3
+    level: intermediate
+    text: "Why can adding bandwidth fail to speed up page loads for a remote site?"
+    options: ["Many small requests each pay the round trip delay, which bandwidth cannot shorten", "Bandwidth is measured in hops, so more of it adds routers to the path", "Extra bandwidth raises the distance between the two sites on the map", "Extra capacity makes the server send its replies more slowly on purpose to save power"]
+    answer: 0
+    explanation: "Pages made of many small requests spend their time waiting for replies, and more capacity does not shorten each round trip. The other options misdescribe bandwidth or servers."
+  - id: latency-a1
+    level: advanced
+    text: "Why is a TCP connection slow to reach full speed on a high-latency link?"
+    options: ["TCP waits for a fixed DNS lookup before it sends each packet it has", "The checksum is only computed after the whole file has arrived at the host and is checked", "Routers on high-latency links drop all packets above one kilobyte in size", "Slow start grows the window one round trip at a time, so ramp-up takes longer"]
+    answer: 3
+    explanation: "TCP starts with a small window and grows it as acknowledgements return. On a long path each growth step takes a full round trip, so ramp-up is slow, while the other options are not how TCP behaves."
+  - id: latency-a2
+    level: advanced
+    text: "Why does queuing in routers add latency?"
+    options: ["Packets wait in a queue behind others before being sent on, which adds delay", "Routers store packets in permanent memory, which takes time to read back in full", "Buffers slow the light in the fibre so the signal arrives later each time", "Buffers convert every packet into a larger frame before sending it on"]
+    answer: 0
+    explanation: "A queue makes each packet wait for those ahead of it, so delay grows when links are busy. Light speed in fibre is fixed, and buffers do not resize frames."
+  - id: latency-a3
+    level: advanced
+    text: "Why do content networks place copies of popular content close to users?"
+    options: ["Copies remove the need for any DNS lookups, so pages skip name resolution", "Shorter paths cut round-trip time, which speeds up many small requests", "Copies make the content bigger, so the link can carry more data a second", "Copies cause each user's address to change every time they visit"]
+    answer: 1
+    explanation: "Nearby copies shorten the path, which reduces the wait for each request. Copies do not remove DNS, shrink or enlarge content, or change user addresses."

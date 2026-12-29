@@ -1,0 +1,56 @@
+concept: wifi-site-survey
+questions:
+  - id: wifi-site-survey-b1
+    level: beginner
+    text: "What is a Wi-Fi site survey?"
+    options: ["A list of the network names that neighbours have set on their routers", "A printed plan that lists the cable runs between the switch and the walls", "A speed test at the front door of the office to check the internet link and its ping time", "A measurement of signal and noise across a site to plan access point placement"]
+    answer: 3
+    explanation: "A survey records signal, noise and coverage, so access point placement rests on measurements. A single speed test at one spot does not show coverage across the building."
+  - id: wifi-site-survey-b2
+    level: beginner
+    text: "What does a heatmap from a survey show?"
+    options: ["The number of devices that each user has connected to the network over the whole week", "Where the signal is strong, weak or noisy, drawn across the floor plan", "The date each access point was last restarted by the administrator", "The cost of each access point against the building budget"]
+    answer: 1
+    explanation: "A heatmap colours the floor plan by signal or noise, which makes weak spots easy to see. Device counts, restart dates and costs are different information."
+  - id: wifi-site-survey-b3
+    level: beginner
+    text: "Why should a survey be repeated after new furniture goes into a room?"
+    options: ["Because furniture and people absorb and reflect radio, which changes the signal", "Because furniture stores data that slows down the access point's processor", "Because the access point needs a new network name whenever furniture moves", "Because the switch forgets its settings when a desk is moved to another room and back again"]
+    answer: 0
+    explanation: "Desks, metal and people change how radio reflects and fades, so old readings may no longer match. The other options describe effects that radio does not have."
+  - id: wifi-site-survey-i1
+    level: intermediate
+    text: "Before adding access points to a building, what is the best survey approach?"
+    options: ["Install the access points first and wait to see how the users complain about the signal", "Buy the cheapest access points and rely on the vendor's default settings", "Measure the empty site and the occupied site, then plan placement from both", "Survey only on the first day of the month, when the building is empty"]
+    answer: 2
+    explanation: "Measuring empty and occupied conditions shows the real effect of people and furniture on the signal. A survey taken only when the building is empty misses that effect."
+  - id: wifi-site-survey-i2
+    level: intermediate
+    text: "A survey finds a weak corner, 15 metres from the access point. What should the team do first?"
+    options: ["Move the access point to the far side of the building without measuring", "Turn the transmit power down to one percent to see how the cell reacts", "Add a second access point in the corridor without measuring the current cover at all", "Re-measure the corner with the access point in its planned place before buying"]
+    answer: 3
+    explanation: "Measuring the planned position before buying hardware makes the fix rest on facts. Moving the access point or cutting power without data is a guess that may waste time and money."
+  - id: wifi-site-survey-i3
+    level: intermediate
+    text: "Which survey metric most directly predicts how well a voice call will work at a spot?"
+    options: ["Signal-to-noise ratio at the spot where the user stands", "The number of rooms that have a wall-mounted display screen", "The age of the access point's power supply unit", "The total number of network names configured on the site"]
+    answer: 0
+    explanation: "Signal-to-noise ratio shows how far the wanted signal rises above the noise, which decides whether frames decode well. Screens, power supplies and network name counts do not describe radio quality."
+  - id: wifi-site-survey-a1
+    level: advanced
+    text: "Why do survey tools measure the noise floor as well as the signal?"
+    options: ["Because the noise floor is the key that unlocks the network for each device", "Because a strong signal over a high noise floor can still give poor data rates", "Because the noise floor sets the network name that the access point broadcasts", "Because it shows how many cables run between the switch and the router"]
+    answer: 1
+    explanation: "A link needs its signal well above the noise, so a strong signal on a loud channel can still give poor rates. Both numbers matter for judging link quality."
+  - id: wifi-site-survey-a2
+    level: advanced
+    text: "A heatmap looks good, but a dense office is still slow. Why is passive signal alone not enough?"
+    options: ["Passive signal does not show channel load, so busy cells can still be slow", "Passive signal is always measured in dBm, so it cannot be compared between floors", "Heatmaps must use one colour per access point, which hides the detail", "Heatmaps cannot show signal at desk height, only at ceiling height"]
+    answer: 0
+    explanation: "A signal heatmap shows where radio reaches, not how busy the channel is. Load and retries need their own measures, taken under real use."
+  - id: wifi-site-survey-a3
+    level: advanced
+    text: "Why might a survey taken with a laptop differ from the readings a user's phone shows?"
+    options: ["Because the survey device always gives the true user experience with no difference", "Because the survey device must have a SIM card before it can measure any signal", "Because radios and antennas differ, so readings from two devices can vary", "Because phones cannot measure signal strength at all, so readings are never shown"]
+    answer: 2
+    explanation: "Different radios and antennas report different signal values, so a survey should use a known device or a calibrated tool. Phones do report signal, which makes the claim that phones cannot measure it wrong."

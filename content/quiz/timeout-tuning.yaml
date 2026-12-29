@@ -1,0 +1,56 @@
+concept: timeout-tuning
+questions:
+  - id: timeout-tuning-b1
+    level: beginner
+    text: "What is a timeout in a network request?"
+    options: ["The time a cable takes to carry one bit", "The longest wait before a request is given up", "The number of hops a packet can cross before it is dropped", "The speed at which a router forwards packets"]
+    answer: 1
+    explanation: "A timeout ends the wait for a reply, so the sender can retry or report a failure. Cable timing, hop counts and forwarding speed are separate measures."
+  - id: timeout-tuning-b2
+    level: beginner
+    text: "What happens if a caller has no timeout set and the reply never comes?"
+    options: ["The reply arrives later on its own", "The caller can wait a very long time", "The network drops the caller's address", "The router resends the request to the caller"]
+    answer: 1
+    explanation: "With no limit on the wait, the caller can be held up for a very long time. The other options describe events that do not happen when a reply is missing."
+  - id: timeout-tuning-b3
+    level: beginner
+    text: "Why should a retry be spaced out rather than sent at once?"
+    options: ["So a slow service is not hit again the moment it struggles", "So the reply can arrive before the request", "So the cable has time to cool down before the next packet is sent", "So the caller uses less memory on its screen"]
+    answer: 0
+    explanation: "Waiting between retries gives a slow service room to recover. The other options are not real effects of spacing out retries."
+  - id: timeout-tuning-i1
+    level: intermediate
+    text: "A client times out after 2 seconds, but the service it calls needs up to 5 seconds to finish. What happens?"
+    options: ["The inner call is retried and finishes at once with no delay", "The client waits for the inner call at no cost", "The client gives up while the inner call keeps running", "The inner call finishes early because of the timeout"]
+    answer: 2
+    explanation: "An outer timeout shorter than the inner work makes the caller give up while the work goes on. Timeouts do not speed up or cancel the inner call by themselves."
+  - id: timeout-tuning-i2
+    level: intermediate
+    text: "Which rule suits layered timeouts, where one service calls another?"
+    options: ["Make every timeout as short as possible", "Give each layer the same timeout value and leave it alone", "Let each layer retry without any limit", "Make each outer timeout longer than the inner ones"]
+    answer: 3
+    explanation: "The outer caller must outlast the inner work, or it gives up on answers still on the way. Equal or shorter outer timeouts cause that early give-up."
+  - id: timeout-tuning-i3
+    level: intermediate
+    text: "A service times out on busy days. What is a good first step?"
+    options: ["Remove all timeouts from the service and let it run forever", "Set the timeout to zero so it never waits", "Measure normal response times before changing the value", "Halve the timeout and hope for the best"]
+    answer: 2
+    explanation: "Measured response times show the real spread, so the timeout can be set above the usual range. Guessing or removing timeouts hides the fault instead."
+  - id: timeout-tuning-a1
+    level: advanced
+    text: "Why do retries add load to a struggling service?"
+    options: ["Retries shrink the size of each request", "Retries stop the cache from working and clear all stored results", "Retries reduce the number of connections to zero", "Each client repeats its work, so load grows during the slowdown"]
+    answer: 3
+    explanation: "When many clients retry at once, the extra requests arrive while the service is already struggling. Retries do not shrink requests or switch off caching by themselves."
+  - id: timeout-tuning-a2
+    level: advanced
+    text: "Why add a backoff, a growing wait between retries, with some random spread?"
+    options: ["Clients then do not all retry at the same moment", "The network speeds up after each wait", "It makes the server accept more connections at once", "It removes the need for timeouts"]
+    answer: 0
+    explanation: "Random spread stops many clients hitting the service in step, which would cause a new surge. The other options do not follow from backoff."
+  - id: timeout-tuning-a3
+    level: advanced
+    text: "Why is a timeout set from user patience alone risky?"
+    options: ["Users never notice delays shorter than a day", "It makes the network use less bandwidth", "It may ignore how long the inner calls really take", "It stops retries from running at all, even after a short wait"]
+    answer: 2
+    explanation: "A timeout that ignores real work time fails too often or waits too long. Bandwidth and retries are separate concerns, and user patience alone does not settle either."

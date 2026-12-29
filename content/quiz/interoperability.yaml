@@ -1,0 +1,56 @@
+concept: interoperability
+questions:
+  - id: interoperability-b1
+    level: beginner
+    text: "What does interoperability mean for network equipment?"
+    options: ["Each vendor's devices work only with that vendor's own management software", "Equipment is limited to one manufacturer so that faults are easier to trace", "Devices are built to run only the fastest speed that the cable allows", "Devices from different makers can work together using common standards"]
+    answer: 3
+    explanation: "Interoperability means equipment from different makers works together, usually through shared standards. The other options describe lock-in or speed limits."
+  - id: interoperability-b2
+    level: beginner
+    text: "Which thing helps devices from different makers understand each other?"
+    options: ["Shared open protocols, such as IP and Ethernet, that many makers implement", "A single brand name printed on every cable and connector in the rack", "A special colour scheme for the front panels of each device", "A proprietary vendor tool that must be installed on every device first before use"]
+    answer: 0
+    explanation: "Open protocols are written down and implemented by many makers, so devices agree on how to talk. Logos, colours and proprietary tools do not create a common language."
+  - id: interoperability-b3
+    level: beginner
+    text: "What is a benefit of open standards for a network owner?"
+    options: ["They lock the owner into one supplier for the life of the network", "They stop every device from being upgraded once it is installed", "They give a choice of suppliers, which can keep prices and options open", "They make every device respond to the same IP address on the whole network"]
+    answer: 2
+    explanation: "Open standards let an owner buy from several suppliers and swap parts more easily. Lock-in and shared addresses are the opposite of what standards give."
+  - id: interoperability-i1
+    level: intermediate
+    text: "A new switch from one maker does not work with a router from another. What is the likely cause?"
+    options: ["The cable is too long for the protocol to carry any frames at all on this link", "The two devices use a proprietary feature that the other does not support", "The switch is too new for the router to recognise its power supply", "The router has an IP address that begins with the wrong number"]
+    answer: 1
+    explanation: "Proprietary features may not match across makers, even when basic standards agree. Checking the supported standards and versions finds the gap, while cable length and address numbers do not stop basic frames working."
+  - id: interoperability-i2
+    level: intermediate
+    text: "Standard Ethernet works between two devices, but a vendor-specific routing feature fails. What should be checked?"
+    options: ["The colour of the status LEDs, which show the protocol in use", "The length of the device's model name, which affects the protocol", "The date set on the devices' clocks, which must always be the same across all sites", "Whether both devices support the same version of that routing feature"]
+    answer: 3
+    explanation: "Vendor features often differ between versions or products, so checking that both sides support the same version finds the mismatch. LED colour and model name length do not affect routing."
+  - id: interoperability-i3
+    level: intermediate
+    text: "Why test interoperability in a lab before a rollout?"
+    options: ["To find mismatched features and versions before they reach live users", "To make the lab devices run faster than the live devices in production", "To skip the need for any change record after the rollout is finished", "To confirm the devices can be bought from only one supplier in future"]
+    answer: 0
+    explanation: "A lab run reveals feature and version mismatches while the cost of a fix is low. Lab speed, change records and supplier counts are not reasons to test."
+  - id: interoperability-a1
+    level: advanced
+    text: "What trade-off does a mix of vendors bring?"
+    options: ["Lower prices always come with slower speeds, so mixing cannot help", "A single vendor makes every upgrade cost nothing, so mixing adds cost", "More choice and price pressure, but more testing and more integration work", "Better support in every case, since each vendor handles the others' faults"]
+    answer: 2
+    explanation: "A mixed estate gives choice and competitive pricing, but each combination must be tested and integrated. Vendors do not support each other's faults, so that work stays with the owner."
+  - id: interoperability-a2
+    level: advanced
+    text: "Why does a standard that is open but loosely specified cause interoperability problems?"
+    options: ["Two vendors can read the same text and build options that do not match", "Standards with loose text always stop all devices from working at all", "A loose standard makes the devices use fewer bits per frame of data", "Vendors must each rewrite the whole standard before they can sell any device"]
+    answer: 0
+    explanation: "Gaps in a specification let two honest implementations diverge on optional or unclear behaviour. The other options claim outcomes that do not follow from loose wording."
+  - id: interoperability-a3
+    level: advanced
+    text: "Why do interoperability test labs record the exact software version of each device?"
+    options: ["Version numbers change the frame size on the wire, so tests fail otherwise and quickly", "A feature may work in one release and fail in the next, so results depend on it", "Recording versions removes the need for any tests to be repeated later", "Version numbers are needed only for the device's colour and case design"]
+    answer: 1
+    explanation: "Results are only valid for the versions tested, since features change between releases. Version numbers do not change frame sizes or remove the need to repeat tests."

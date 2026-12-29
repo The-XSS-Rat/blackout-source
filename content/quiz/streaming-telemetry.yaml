@@ -1,0 +1,56 @@
+concept: streaming-telemetry
+questions:
+  - id: streaming-telemetry-b1
+    level: beginner
+    text: "What is streaming telemetry?"
+    options: ["A video service that streams films to office screens during lunch and breaks", "A way to copy a router's full configuration by hand", "Devices push live measurements to a collector without waiting to be asked", "A protocol that replaces every routing protocol"]
+    answer: 2
+    explanation: "Streaming telemetry has the device send measurements on its own schedule to a collector. The other options describe video, manual copying or routing protocols, none of which is telemetry."
+  - id: streaming-telemetry-b2
+    level: beginner
+    text: "Why is streaming telemetry often better than polling for fast-changing counters?"
+    options: ["Data arrives sooner, and the device does less work for each value", "It removes the need for any collector or storage", "It makes every counter update slower but more accurate", "It works only on devices without any interfaces, such as the older model switches"]
+    answer: 0
+    explanation: "Pushed data avoids repeated requests and arrives on a set schedule. The other options describe results that streaming does not produce."
+  - id: streaming-telemetry-b3
+    level: beginner
+    text: "What does a telemetry collector do?"
+    options: ["It reconfigures every device on the network automatically", "It receives and stores the measurements that devices send", "It blocks all traffic that the devices report", "It sets the speed of each link in the building"]
+    answer: 1
+    explanation: "The collector takes in the pushed data and keeps it for graphs and analysis. The other options describe configuration, blocking or link-speed tasks that a collector does not do."
+  - id: streaming-telemetry-i1
+    level: intermediate
+    text: "You need interface counters every second on 500 routers. Which approach suits better?"
+    options: ["Check each router by hand", "Read a paper printout from each router once a week in the office", "Email each router's counter to the team every night", "Streaming telemetry with a set sample interval"]
+    answer: 3
+    explanation: "Streaming with a set interval delivers steady data at scale without manual work. The other options are slow, manual or too infrequent for one-second values."
+  - id: streaming-telemetry-i2
+    level: intermediate
+    text: "Why send telemetry over a separate path?"
+    options: ["So the telemetry can share the same faulty link it measures", "So a fault on the measured path does not also blind the monitoring", "So the telemetry uses less disk space on the collector", "So the router can skip the telemetry on busy days"]
+    answer: 1
+    explanation: "A separate path keeps the monitoring working when the measured path fails. The other options describe reasons that do not justify sharing the path or skipping data."
+  - id: streaming-telemetry-i3
+    level: intermediate
+    text: "What is a risk of very frequent telemetry samples?"
+    options: ["The devices will refuse to forward any traffic at all", "The routers will stop reporting their interface names", "Large volumes of data that the collector and network must store and carry", "The telemetry will always report the same value"]
+    answer: 2
+    explanation: "Frequent samples create large data volumes that must be carried and stored. The other options describe faults that sample frequency does not produce."
+  - id: streaming-telemetry-a1
+    level: advanced
+    text: "What is the trade-off between a short and a long sample interval?"
+    options: ["Short intervals show detail but add data, while long ones miss short spikes", "Short intervals are cheaper to run, and long ones are always more accurate than short ones", "Long intervals show more detail than short ones", "The interval has no effect on what the graphs can show"]
+    answer: 0
+    explanation: "A shorter interval captures brief events but adds data and load, while a longer one smooths them out. The other options reverse or deny this basic trade-off."
+  - id: streaming-telemetry-a2
+    level: advanced
+    text: "Why might a team still poll some values rather than stream them all?"
+    options: ["Polling is always faster than any streamed data, at every scale and in every network", "Polling removes the need for a collector in the design", "Some values are rarely needed, and polling avoids a streaming setup for them", "Streaming cannot carry any counter at all"]
+    answer: 2
+    explanation: "For rarely needed values, a simple poll can be cheaper to run than setting up a stream. The other options make claims about speed or capability that are not true."
+  - id: streaming-telemetry-a3
+    level: advanced
+    text: "Why do telemetry systems often timestamp each measurement?"
+    options: ["So the devices can skip old data without reading it at all, to save memory", "So the collector can delete data after one day", "So the router knows which user is using it", "So data from many devices can be lined up in time for analysis"]
+    answer: 3
+    explanation: "Timestamps let analysts put readings from different devices on one timeline. The other options describe tasks that timestamps do not serve."

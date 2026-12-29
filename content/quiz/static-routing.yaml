@@ -1,0 +1,56 @@
+concept: static-routing
+questions:
+  - id: static-routing-b1
+    level: beginner
+    text: "What is a static route?"
+    options: ["A route that changes itself whenever the network changes", "A route that an engineer types into the router by hand", "A route that exists only on wireless links", "A route learned automatically from every neighbour"]
+    answer: 1
+    explanation: "A static route is entered manually and stays until someone removes it. The other options describe routes that adapt or are learned automatically, which static routes do not do."
+  - id: static-routing-b2
+    level: beginner
+    text: "Why must a router have a route before it can forward to a network?"
+    options: ["Routers forward every packet to the same default host", "Routers keep their routes in the printer on each floor of the office building", "Routers only forward by DNS name, never by address", "Forwarding uses the routing table, so a network missing from it has no path"]
+    answer: 3
+    explanation: "The router looks up the destination in its table, and with no match it cannot send the packet on. The other options describe forwarding methods that routers do not use."
+  - id: static-routing-b3
+    level: beginner
+    text: "What does a default static route do?"
+    options: ["Sends packets for unknown networks to a chosen next hop", "Blocks every packet that leaves the local subnet, including those for the head office", "Assigns addresses to hosts on the network", "Changes the subnet mask on each router"]
+    answer: 0
+    explanation: "The default route is the catch-all for destinations that have no more specific route. The other options describe blocking, addressing or mask changes, none of which a default route does."
+  - id: static-routing-i1
+    level: intermediate
+    text: "A small branch has one link to head office. Which routing approach is simplest?"
+    options: ["Run a full dynamic protocol on every host", "Use no routes at all and rely on broadcasts", "A static route pointing back to the head office", "Rely on a printer to pass traffic between sites"]
+    answer: 2
+    explanation: "With one link and one exit, a single static route is the least work to run. The other options add work or rely on devices that do not forward traffic."
+  - id: static-routing-i2
+    level: intermediate
+    text: "Why can a static route cause trouble after a change in the network?"
+    options: ["It does not adjust, so it can keep pointing at a dead path", "It adjusts itself to every new link without help from anyone on the network team", "It stops the router from forwarding any traffic", "It changes the subnet mask on every host"]
+    answer: 0
+    explanation: "A static route stays as typed, so if its next hop moves or fails, it still points at the old path. The other options describe automatic adjustment or effects that static routes do not have."
+  - id: static-routing-i3
+    level: intermediate
+    text: "Which is a typical error with static routes?"
+    options: ["A route entry typed in twice, with the same destination in both", "A wrong next-hop address, so packets go to a host that cannot forward them", "A route to a network that is too close by", "A default route that uses the correct next hop"]
+    answer: 1
+    explanation: "A mistyped next hop sends traffic to a device that cannot pass it on. The other options describe a correct route or a problem that does not arise for static routes."
+  - id: static-routing-a1
+    level: advanced
+    text: "What is the trade-off of static over dynamic routing?"
+    options: ["Static routes adapt to every failure without any action from the engineer on call", "Static routes need no records because they are never changed", "Dynamic routing never adapts to failures at all", "Less overhead and full control, but more manual work as the network grows"]
+    answer: 3
+    explanation: "Static routes send no protocol updates and the engineer controls every path, but each change is manual. The other options claim static routes adapt or that dynamic routing never adapts."
+  - id: static-routing-a2
+    level: advanced
+    text: "Why can a static default route be risky at a site with two links?"
+    options: ["It stops the second link from working in any case, even when both links are healthy", "It makes both links carry the same packets at once", "If it points to one link, traffic has no backup when that link fails", "It removes the need for any routing on the site"]
+    answer: 2
+    explanation: "A single static default with no backup leaves the site stranded when its next hop fails. The other options describe effects that a default route does not have."
+  - id: static-routing-a3
+    level: advanced
+    text: "Why should static routes be documented?"
+    options: ["Undocumented routes are hard to trace when a fault appears", "Documents change the way a router forwards packets", "Only the vendor is allowed to know the route list, so the team never sees it at all", "Documents remove the need to check routes after a change"]
+    answer: 0
+    explanation: "Static routes are invisible to the protocols, so without records nobody knows why a path exists. The other options claim documents change forwarding or that they remove the need for checks."

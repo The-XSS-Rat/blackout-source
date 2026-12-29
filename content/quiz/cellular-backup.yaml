@@ -1,0 +1,56 @@
+concept: cellular-backup
+questions:
+  - id: cellular-backup-b1
+    level: beginner
+    text: "What is a cellular backup link for a site network?"
+    options: ["A cable that runs in the same trench as the main fibre, laid at the same time and depth", "A mobile data connection that takes over when the main link fails", "A satellite dish that only receives television signals", "A second router that is always switched off"]
+    answer: 1
+    explanation: "A cellular backup is a mobile data connection used when the main link fails. A cable in the same trench is not a true backup, because one dig can cut both."
+  - id: cellular-backup-b2
+    level: beginner
+    text: "Why is a backup over a different medium useful?"
+    options: ["It avoids sharing the same physical path, so one cut is unlikely to hit both", "It is always faster than the main link at all times, even when the main link is busy", "It removes the need to check the main link", "It uses the same copper pairs as the first link"]
+    answer: 0
+    explanation: "A different medium takes a different route, so one cut seldom hits both. It is not always faster, and it does not remove the need to repair the main link."
+  - id: cellular-backup-b3
+    level: beginner
+    text: "What should you check before relying on a cellular backup for key traffic?"
+    options: ["Whether the backup uses the same vendor as the main link", "Whether the antenna is the same colour as the router", "Whether it can carry the traffic that matters, at the speed and latency needed", "Whether the backup link has the same IP address as the main link, so that clients need no change at all"]
+    answer: 2
+    explanation: "A backup must carry key traffic at an acceptable speed and latency, so test it under load. Matching vendors or addresses does not show whether it has the capacity."
+  - id: cellular-backup-i1
+    level: intermediate
+    text: "The main fibre is cut and the cellular backup is live, but video calls fail. What is the likeliest cause?"
+    options: ["Video calls cannot use any link other than the original fibre, whatever the design", "The backup link was turned off by the cut", "Mobile links never carry internet traffic", "The backup has too little capacity or high latency for the video traffic"]
+    answer: 3
+    explanation: "The backup is live and carries traffic, so the fault is more likely capacity or latency. Video needs steady bandwidth and low delay, which a mobile link may not give."
+  - id: cellular-backup-i2
+    level: intermediate
+    text: "A failover router switches to the cellular link. Which step confirms the switch-over works end to end?"
+    options: ["Read the router's model number from its label and check that the model is on the approved list", "Check the time on the router's clock", "Unplug the main link in a test window and check that key services still load", "Count the number of cables on the rack"]
+    answer: 2
+    explanation: "A planned test with the main link pulled shows the failover and the backup's real traffic path. Reading labels or clocks checks nothing about the switch-over."
+  - id: cellular-backup-i3
+    level: intermediate
+    text: "Why might a cellular backup cost more to run than the main link?"
+    options: ["Data charges can apply per gigabyte, so heavy use on the backup costs money every month", "The backup always needs a higher-grade copper cable, even though a mobile link has no copper at all", "Mobile links need a licence for each IP address they use", "Cellular routers are sold only in batches of one hundred"]
+    answer: 0
+    explanation: "Many mobile plans bill by data volume, so sending bulk traffic over the backup adds cost. Cable grade and router batch sizes do not change the bill."
+  - id: cellular-backup-a1
+    level: advanced
+    text: "Why might a backup link fail at the same time as the main link, even though the media differ?"
+    options: ["Two links with different media always fail at different times, by design, so shared faults cannot happen", "Both may share a common dependency such as the same power supply or upstream provider", "Mobile signal improves in storms, so both links fail together", "Backup links fail only when the main link is busy"]
+    answer: 1
+    explanation: "A hidden shared dependency, such as common power or one upstream provider, can take out both links. Different media alone does not guarantee that the two links fail independently."
+  - id: cellular-backup-a2
+    level: advanced
+    text: "Why do many designs use two backups from different carriers rather than one?"
+    options: ["Two carriers double the speed of every single session they carry, so the backup always runs at full speed", "A second backup stops the need for any testing", "Carriers charge less when two contracts are signed", "Using two carriers means one provider's outage does not remove every backup at once"]
+    answer: 3
+    explanation: "Two carriers remove one provider as a shared dependency. Doubling speed or cutting contract costs is not the reason for using two carriers."
+  - id: cellular-backup-a3
+    level: advanced
+    text: "A backup link is tested only when the network is idle. What is the main risk?"
+    options: ["It cannot be tested while the main link is live", "It may carry idle traffic fine but fail under full load, when the business needs it most", "Its router will reboot every time the load passes ten megabits, which is a common fault on mobile links", "Idle tests create extra charges for the carrier"]
+    answer: 1
+    explanation: "An idle test can pass while real traffic overloads the backup. Test with traffic that resembles the business load, in a planned window."

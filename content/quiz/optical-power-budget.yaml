@@ -1,0 +1,56 @@
+concept: optical-power-budget
+questions:
+  - id: optical-power-budget-b1
+    level: beginner
+    text: "What is an optical power budget?"
+    options: ["The gap between transmitted power and receiver need, after losses", "The cost of buying fibre per metre", "The amount of electricity a switch uses each day", "The number of users a fibre network can serve at its busiest time"]
+    answer: 0
+    explanation: "The budget compares launch power with the losses along the link and the receiver's limits. Cost, electricity and user counts are different calculations."
+  - id: optical-power-budget-b2
+    level: beginner
+    text: "What does a loss from a connector or splice do to the budget?"
+    options: ["It increases the power the receiver gets", "It uses up part of the budget", "It changes the fibre colour", "It has no effect on the link"]
+    answer: 1
+    explanation: "Each connector and splice takes a little light away, so it reduces the margin. Connectors do not change colour or add power."
+  - id: optical-power-budget-b3
+    level: beginner
+    text: "Why must received power stay below a receiver's overload level?"
+    options: ["Too little light is always a sign of a good link and a clean joint", "Overload means the fibre has been cut", "Too much light can overload the receiver and distort the signal", "A high light level makes the cable longer"]
+    answer: 2
+    explanation: "A receiver has a safe upper limit, and too much light can distort the signal. Overload does not mean a cut, and light level does not change cable length."
+  - id: optical-power-budget-i1
+    level: intermediate
+    text: "A link's measured loss is close to the budget limit. What should the engineer do first?"
+    options: ["Turn the transmit power up to the maximum", "Remove the monitoring system", "Add a second receiver on the same port", "Check each connector and splice for loss"]
+    answer: 3
+    explanation: "Cleaning or re-seating a dirty connector can recover margin without risk. Raising power can overload the receiver, and removing monitoring hides the problem."
+  - id: optical-power-budget-i2
+    level: intermediate
+    text: "Which input to a power budget comes from the cable itself?"
+    options: ["Attenuation per kilometre of fibre", "The number of connectors at each end", "The receiver's own sensitivity", "The colour of the patch cord jacket"]
+    answer: 0
+    explanation: "Fibre attenuation is a loss per kilometre, so it grows with length. Connectors and receiver sensitivity are other inputs, and jacket colour is not an input at all."
+  - id: optical-power-budget-i3
+    level: intermediate
+    text: "A budget adds up the losses and finds the link is short of margin. What is a real fix?"
+    options: ["Ignore the margin because the link still works today", "Use lower-loss connectors or shorten the run", "Double the number of users on the link", "Swap the fibre for a copper cable"]
+    answer: 1
+    explanation: "Lower-loss parts or a shorter run give back margin in a way the budget can check. Ignoring the margin leaves the link fragile, and copper cannot carry light."
+  - id: optical-power-budget-a1
+    level: advanced
+    text: "Why does a power budget include a safety margin?"
+    options: ["So the receiver can be run at maximum power, which is always safe to do", "So the fibre can be made longer over time", "So ageing, repairs and temperature changes do not break the budget", "So the budget can be skipped in future"]
+    answer: 2
+    explanation: "Repairs add splices, components age and temperature shifts loss, so a margin keeps the link working later. The other options describe no real benefit."
+  - id: optical-power-budget-a2
+    level: advanced
+    text: "Why do designers prefer measured losses over datasheet values when checking a link?"
+    options: ["Datasheets are always wrong, so every figure in them should be ignored", "Measurements are cheaper and need no tools", "Datasheets do not list any loss figures", "Measured losses reflect real joints, bends and dirt on the link"]
+    answer: 3
+    explanation: "Real links have joints, bends and dirt that datasheets do not capture, so a measured figure is closer to the truth. Datasheets are still useful as a starting point."
+  - id: optical-power-budget-a3
+    level: advanced
+    text: "What is the trade-off of a very long link with many splices?"
+    options: ["More loss and more places to fail, so less margin", "Less loss because light is spread more widely across the cable", "No change in margin, since splices are free", "Faster links because the light is delayed"]
+    answer: 0
+    explanation: "Each splice and extra kilometre takes power, and each joint is a possible fault. Splices do not add power or speed."

@@ -1,0 +1,56 @@
+concept: service-level-agreements
+questions:
+  - id: service-level-agreements-b1
+    level: beginner
+    text: "What does a service level agreement state?"
+    options: ["The colour and size of the provider's logo", "The number of engineers who answer the phone", "The price of the cheapest hardware in the catalogue, updated for every single product line", "The level of service a provider promises, such as availability"]
+    answer: 3
+    explanation: "An SLA sets out the service the provider promises and what happens when it misses. The other options are not part of what an SLA covers."
+  - id: service-level-agreements-b2
+    level: beginner
+    text: "What does 99.9 percent availability allow in a year?"
+    options: ["About 8.8 hours of downtime", "About 88 hours of downtime", "About 0.88 hours of downtime", "About 880 hours of downtime"]
+    answer: 0
+    explanation: "A year has about 8,766 hours, and 0.1 percent of that is about 8.8 hours. Ninety-nine percent would allow about 88 hours, which is the tempting wrong answer."
+  - id: service-level-agreements-b3
+    level: beginner
+    text: "Why do providers often offer service credits?"
+    options: ["To give customers free hardware upgrades every year, whether or not the service is missed", "To stop customers from reporting outages at all", "To pay back part of the fee when the promised level is missed", "To raise the price of the service each month"]
+    answer: 2
+    explanation: "Credits compensate the customer when the agreed level is not met. The other options describe things that credits do not do."
+  - id: service-level-agreements-i1
+    level: intermediate
+    text: "A provider was down for 12 hours in one month, against a 99.9 percent monthly target. What should you check first?"
+    options: ["Whether the provider's logo appears on the status page", "Whether the outage breaks the target and so qualifies for credits", "Whether the router's firmware has a new colour theme that the sales team chose", "Whether the cabinet has enough room for a spare fan"]
+    answer: 1
+    explanation: "A 99.9 percent monthly target allows about 44 minutes of downtime, so 12 hours breaks it. The other options have no bearing on whether the agreement was met."
+  - id: service-level-agreements-i2
+    level: intermediate
+    text: "How is availability usually measured against an SLA?"
+    options: ["By counting the number of support tickets raised during the whole of the month", "By the speed of the fastest link in the building", "By the number of devices sold to the customer", "Uptime as a share of the total time in the agreed period"]
+    answer: 3
+    explanation: "Availability is uptime divided by the total time in the period, using the definition the contract gives. Tickets, link speed and device counts are not the measure."
+  - id: service-level-agreements-i3
+    level: intermediate
+    text: "Which clause matters most when reading an SLA?"
+    options: ["The definition of downtime and what is excluded from it", "The name of the account manager, their phone number and their working hours", "The colour of the invoice and its logo", "The year the company was first registered"]
+    answer: 0
+    explanation: "Downtime definitions and exclusions decide what counts toward the target. Contact names, invoice design and company dates do not change whether the target was met."
+  - id: service-level-agreements-a1
+    level: advanced
+    text: "Why can a high availability target still feel poor to users?"
+    options: ["Availability always matches what users see on their screens, whatever the device used", "Users never notice a fault that lasts less than a day", "The target may exclude planned maintenance or count only part of the service", "The provider reports its figure only once a year"]
+    answer: 2
+    explanation: "Exclusions and narrow definitions can make a figure look good while users still hit problems. The other options claim a match that is not guaranteed or are simply untrue."
+  - id: service-level-agreements-a2
+    level: advanced
+    text: "What is the trade-off of a stricter SLA?"
+    options: ["It costs nothing extra, because providers absorb the change", "Higher cost and more design effort, since each extra nine needs more redundancy", "It removes the need for monitoring entirely", "It makes all outages shorter without any change to the design, the people or the budget"]
+    answer: 1
+    explanation: "Each extra nine of availability needs more redundancy and more money, so a stricter target costs more to meet. The other options describe benefits that come without cost."
+  - id: service-level-agreements-a3
+    level: advanced
+    text: "Why should you check the provider's availability figure against your own measurements?"
+    options: ["The provider's figure may not match what users experience", "Because the provider never measures availability at all", "Because your own measurements are always wrong, so you should trust the provider's figure instead", "So that the provider can change the contract each week"]
+    answer: 0
+    explanation: "A provider's report can miss faults that users feel, so your own checks give an independent view. The other options are false or unrelated to checking a report."

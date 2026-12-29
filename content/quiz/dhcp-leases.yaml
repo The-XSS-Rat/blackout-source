@@ -1,0 +1,56 @@
+concept: dhcp-leases
+questions:
+  - id: dhcp-leases-b1
+    level: beginner
+    text: "What does DHCP give a device?"
+    options: ["A permanent MAC address for the life of the device, which the server sets and keeps for ever", "An IP address for a set time, with a gateway and DNS server details", "A list of websites the user is allowed to visit", "The speed of the cable it is plugged into"]
+    answer: 1
+    explanation: "DHCP leases an address for a fixed time and adds the gateway and DNS servers. A MAC address is set by the hardware, and DHCP does not choose websites or cable speed."
+  - id: dhcp-leases-b2
+    level: beginner
+    text: "When does a device start to renew its DHCP lease?"
+    options: ["Partway through the lease, usually at half its time", "Only when the device is turned off for the night, and only if the user asks the server first", "Every second, to keep the address live", "Never, because a lease never ends"]
+    answer: 0
+    explanation: "Clients start renewing at around half the lease time, so the address stays valid while in use. Renewing every second or never renewing does not match how leases work."
+  - id: dhcp-leases-b3
+    level: beginner
+    text: "Why does a DHCP server hand out a lease rather than an address for ever?"
+    options: ["So devices can keep old addresses after they move to a new site, even if no one is using them", "So the server can count how many users it has", "So each address can carry a different speed", "So addresses return to the pool when devices leave, and can be reused by others"]
+    answer: 3
+    explanation: "A lease that expires returns its address to the pool for reuse. The other options describe reasons that have nothing to do with leases."
+  - id: dhcp-leases-i1
+    level: intermediate
+    text: "A guest network runs out of addresses, though few devices are online. What is a likely cause?"
+    options: ["The guest network uses too many switches for its size, which exhausts the address pool quickly", "Long leases hold addresses for devices that have left the network", "The guest devices are all the same colour", "The DNS server is too far away"]
+    answer: 1
+    explanation: "Addresses stay reserved until the lease ends, so devices that have left still hold one. Shorter leases on guest networks free addresses sooner."
+  - id: dhcp-leases-i2
+    level: intermediate
+    text: "A device has an address from the wrong subnet. What should you check first?"
+    options: ["Whether the device can reach the DHCP server, and which scope it is served from", "Whether the device's keyboard layout is set correctly and whether its language pack is installed", "Whether the device has enough memory for a web browser", "Whether the device's wallpaper is the default one"]
+    answer: 0
+    explanation: "A wrong subnet usually means the device got its address from another scope or server, so check reachability and the scope. Keyboards, memory and wallpaper do not affect the address."
+  - id: dhcp-leases-i3
+    level: intermediate
+    text: "Why can a dead DHCP server go unnoticed for a while?"
+    options: ["Renewal starts at the end of the lease, so a dead server shows at once and the device reboots", "A dead DHCP server is noticed as soon as it stops, always", "Renewal starts at half the lease, so a dead server may go unnoticed until the lease runs out", "Renewal starts only if the user clicks a button"]
+    answer: 2
+    explanation: "Clients renew halfway through, so a dead server can stay hidden until the remaining lease time runs out. The option saying renewal starts at the end is wrong, as is the claim of instant detection."
+  - id: dhcp-leases-a1
+    level: advanced
+    text: "Why might a short lease time suit a busy guest network?"
+    options: ["Short leases remove the need for any DHCP server on the network, so every device sets its own address", "Addresses come back to the pool quickly, but more renewal traffic and load is created", "Short leases give each device a permanent MAC address", "Short leases make the network faster for every user on the site"]
+    answer: 1
+    explanation: "Short leases free addresses sooner on a churning network, but clients renew more often, which adds load. The other options are false or unrelated to leases."
+  - id: dhcp-leases-a2
+    level: advanced
+    text: "Why does a DHCP pool need spare capacity?"
+    options: ["So the server can store every device's old MAC address for ever, in case it is needed again", "So the server can send each address to a second site", "So the pool never needs to be checked by anyone", "So that a surge of new devices can get addresses while others are still renewing"]
+    answer: 3
+    explanation: "A pool sized with headroom can absorb a surge of joins, such as after a meeting or a power cut. The other options describe tasks unrelated to pool size."
+  - id: dhcp-leases-a3
+    level: advanced
+    text: "A second DHCP server is added with a split scope. What trade-off does a split scope bring?"
+    options: ["Both servers hold the whole pool, so they conflict on every address", "Split scopes stop clients getting a gateway address", "Each server holds part of the pool, so one survives a failure, but each share must cover peak demand alone", "Split scopes remove the need for leases altogether, so clients never need to renew their addresses at all"]
+    answer: 2
+    explanation: "Splitting the pool lets one server carry on if the other fails, but each share must cover peak demand on its own. Overlapping full pools cause conflicts, and the other options are false."

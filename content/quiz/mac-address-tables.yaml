@@ -1,0 +1,56 @@
+concept: mac-address-tables
+questions:
+  - id: mac-address-tables-b1
+    level: beginner
+    text: "What is a MAC address table on a switch?"
+    options: ["A list of which hardware address was seen on which port", "A list of websites the switch is allowed to visit on the network", "A table of the switch's IP address history", "A record of each user's login name"]
+    answer: 0
+    explanation: "The switch builds this table from the source addresses of frames it receives. Website lists and login records are not part of a switch's job."
+  - id: mac-address-tables-b2
+    level: beginner
+    text: "A laptop moves from port 5 to port 9. What does the switch do when it sees the laptop's frames on port 9?"
+    options: ["It refuses the laptop until it is restarted", "It sends the laptop's frames to port 5 forever", "It asks the laptop for a new address", "It updates the table entry to port 9"]
+    answer: 3
+    explanation: "The switch learns from each new frame and updates the old entry. It does not need a restart or a new address from the laptop."
+  - id: mac-address-tables-b3
+    level: beginner
+    text: "What does a switch do with a frame whose destination is not in its table?"
+    options: ["It deletes the frame without any delivery", "It sends the frame out of every port except its own", "It returns the frame to the sender with an error", "It holds the frame until the address is typed in"]
+    answer: 1
+    explanation: "The switch floods an unknown destination to all other ports, so the right device can answer. Deleting, returning or waiting are not normal switch behaviour."
+  - id: mac-address-tables-i1
+    level: intermediate
+    text: "A device was moved, but frames for it still go to its old port for a few minutes. What is the most likely cause?"
+    options: ["The switch has a broken fibre transceiver", "The laptop has a faulty network card", "The old table entry has not yet aged out", "The router has lost its default gateway"]
+    answer: 2
+    explanation: "Entries expire after a set time, often five minutes, so frames can go to the old port until the device sends again. The other causes are faults the story does not mention."
+  - id: mac-address-tables-i2
+    level: intermediate
+    text: "Why do switches age out MAC table entries?"
+    options: ["So the table stays small and moved devices are relearned", "So the switch can speed up its internet line and cut its power use", "So each frame is checked for a checksum", "So the switch can reset its IP address"]
+    answer: 0
+    explanation: "Removing old entries frees space and lets the table follow devices that move. Internet speed, checksums and IP addresses are not set this way."
+  - id: mac-address-tables-i3
+    level: intermediate
+    text: "A switch's table is full of addresses from a busy set of ports. What is a likely effect?"
+    options: ["The switch stops forwarding frames on all ports", "The switch changes its hardware address to match", "The switch resets its port names automatically", "The switch floods more frames to its other ports"]
+    answer: 3
+    explanation: "When the table is full, new addresses cannot be learned, so more frames are flooded. The switch does not stop forwarding or change its own address."
+  - id: mac-address-tables-a1
+    level: advanced
+    text: "Why does a switch's MAC table have a fixed size?"
+    options: ["Frames must match a fixed size on every port", "Switch memory is limited, so each table holds a set number of entries", "The table has to fit on a single printed page", "Each device is allowed only one table entry each day, however busy it is"]
+    answer: 1
+    explanation: "Switch memory is finite, so each table has a maximum number of entries, and older or unused ones must be aged out. The other reasons are not how switches work."
+  - id: mac-address-tables-a2
+    level: advanced
+    text: "Two switches are joined by two links with no loop protection. Why does this trouble MAC tables?"
+    options: ["Loops cut the table size in half", "Loops make every device on the whole network change its address for good", "Frames can circulate and keep changing table entries, so tables churn", "Loops stop devices from getting IP addresses"]
+    answer: 2
+    explanation: "A loop lets copies of frames circulate, so entries flip between ports and the switch floods repeatedly. Spanning Tree blocks the loop."
+  - id: mac-address-tables-a3
+    level: advanced
+    text: "Why should ageing time be longer than the time a device stays silent?"
+    options: ["So a quiet device keeps its entry and avoids being flooded to again", "So a quiet device is always blocked from the network", "So the switch can record the device's browsing history for each week", "So the table can hold two entries for one device"]
+    answer: 0
+    explanation: "A quiet but connected device keeps its entry, so frames reach it directly. Ageing too quickly causes extra flooding for devices that have not moved."

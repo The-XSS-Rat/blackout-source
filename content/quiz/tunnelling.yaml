@@ -1,0 +1,56 @@
+concept: tunnelling
+questions:
+  - id: tunnelling-b1
+    level: beginner
+    text: "What is a network tunnel?"
+    options: ["A cable buried under a road", "A type of wireless channel in the 5 GHz band", "A label on a router's front panel", "A way to carry one protocol inside another"]
+    answer: 3
+    explanation: "A tunnel wraps packets in an outer header so they can cross a network that would not carry them directly. Buried cables, radio bands and labels are not tunnels."
+  - id: tunnelling-b2
+    level: beginner
+    text: "What does a GRE tunnel do?"
+    options: ["Joins two distant routers so they behave as neighbours", "Speeds up a wireless link by adding a second antenna", "Gives each laptop a new host name and a fresh address for its wireless link", "Turns a fibre link into a copper link"]
+    answer: 0
+    explanation: "GRE encapsulates packets between two endpoints, so the routers at each end appear to be directly connected. Antennas, host names and media conversion are different functions."
+  - id: tunnelling-b3
+    level: beginner
+    text: "Why does a tunnel leave less room for user data in each packet?"
+    options: ["The tunnel needs its own network card", "The cable has fewer pairs inside it, so the cable is thinner", "The extra outer header takes up part of the packet size", "The routers refuse data once a tunnel starts"]
+    answer: 2
+    explanation: "Each packet gains an outer header, which uses part of the maximum packet size. The other options are not true of how encapsulation works."
+  - id: tunnelling-i1
+    level: intermediate
+    text: "A tunnel carries packets close to the path limit, and the outer header pushes them over it. What often goes wrong?"
+    options: ["The tunnel loses its clock setting", "Large packets are dropped or split, so some traffic stalls", "The routers swap their host names and their clock and logging settings", "The tunnel starts issuing new IP addresses"]
+    answer: 1
+    explanation: "When the extra header pushes packets past the path limit, large packets are lost or split, which slows some traffic. Clocks, names and addresses do not change packet size."
+  - id: tunnelling-i2
+    level: intermediate
+    text: "A tunnel between two sites handles pings, but web pages stall. What is the most likely cause?"
+    options: ["The web server's logo is too large", "The path limit is too small for the tunnel's packets", "The tunnel has too many colours on its status page and dashboard", "The DNS name is spelled in capitals"]
+    answer: 1
+    explanation: "Pings are small and cross the tunnel, while large web packets exceed the reduced size. The other options do not affect packet size or delivery."
+  - id: tunnelling-i3
+    level: intermediate
+    text: "Why set a tunnel's maximum packet size (MTU) lower than the physical link's?"
+    options: ["To make the tunnel look faster on paper", "To reduce the number of routers on the path", "To leave room for the outer header", "To stop any packet from ever being fragmented"]
+    answer: 2
+    explanation: "A lower inner MTU leaves space for the added outer header, so packets still fit the path. The other options do not describe what the lower value does."
+  - id: tunnelling-a1
+    level: advanced
+    text: "Why can stacking one tunnel inside another cause trouble?"
+    options: ["It makes the cable carry two signals at once", "It shortens every packet to the minimum", "It removes the need for routing and any kind of addressing", "It shrinks the usable packet size again with each layer"]
+    answer: 3
+    explanation: "Each layer adds overhead, so the space left for data falls and path limits are reached sooner. The other options describe effects that stacking does not cause."
+  - id: tunnelling-a2
+    level: advanced
+    text: "Why must a tunnel's endpoints be reachable over the underlying network?"
+    options: ["The tunnel's outer packets travel across that network", "The tunnel uses the fibre's colours to carry data", "The underlying network stores the tunnel's name for its own records", "The endpoints need a copy of each router's table"]
+    answer: 0
+    explanation: "The outer header is routed across the underlying network, so the endpoints must reach each other there first. The other options are not part of how a tunnel works."
+  - id: tunnelling-a3
+    level: advanced
+    text: "Why must both ends of a tunnel agree on its settings?"
+    options: ["Only one end needs settings at all, and the other end copies it", "Each end must wrap and unwrap packets in the same format", "The settings only change the colour of the logs", "The cable needs a matching plug at each end"]
+    answer: 1
+    explanation: "Both sides must add and remove the same header format, or packets cannot be read. The other options are not what matching settings are for."

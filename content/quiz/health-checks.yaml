@@ -1,0 +1,56 @@
+concept: health-checks
+questions:
+  - id: health-checks-b1
+    level: beginner
+    text: "What is a health check on a load balancer?"
+    options: ["A regular test that decides whether a server is fit to receive traffic", "A report of how much disk space each server has used this month", "A reset of every server each night to clear its memory and its cache entries", "A check of the cable colour used for each server's network link"]
+    answer: 0
+    explanation: "A load balancer runs health checks to decide which servers stay in the pool. The other options describe reporting or maintenance tasks, not a test of fitness."
+  - id: health-checks-b2
+    level: beginner
+    text: "Why does a load balancer use health checks?"
+    options: ["So it can count the number of users each server has served since it was started up", "So it stops sending requests to failed servers and keeps users on working ones", "So it can print a status page for managers to read in the morning", "So it can change the address of each server on a regular timetable"]
+    answer: 1
+    explanation: "Health checks keep failed servers out of rotation so users reach working ones. The other options describe counting, reporting or address changes that health checks do not do."
+  - id: health-checks-b3
+    level: beginner
+    text: "What does a health check normally test?"
+    options: ["How many emails the service has sent during the previous calendar month for each customer", "The colour of the server's front status light as seen from the rack", "Whether the service answers correctly, such as a page request getting its reply", "The number of users who have signed in to the service this year"]
+    answer: 2
+    explanation: "A good check asks the service for something real and looks at the reply. The other options measure things that say nothing about whether the service is working."
+  - id: health-checks-i1
+    level: intermediate
+    text: "A healthy server is pulled out of the pool after a short slow spell. What is the likely cause?"
+    options: ["The check runs so rarely that it never notices the server at all", "The check is too strict, with a timeout that a busy server can miss", "The load balancer has too many colours on its dashboard to read clearly", "The server has too few cables on its switch for the load it carries"]
+    answer: 1
+    explanation: "A tight timeout fails a server that is only briefly slow, even though it is healthy. The other options describe a check that is too loose or details that do not affect the decision."
+  - id: health-checks-i2
+    level: intermediate
+    text: "A broken server stays in the pool for hours. What is the most likely cause?"
+    options: ["The check runs too often and crashes the server each time it sends a request", "The check uses an address that the server never had, so it cannot reach it", "The check tests the application's real reply, so it should fail the broken server quickly", "The check only tests that the port is open, so a broken application still passes"]
+    answer: 3
+    explanation: "A check that only confirms the port is open passes a server whose application has broken. The other options describe checks that would fail the server or cause crashes, not keep it in rotation."
+  - id: health-checks-i3
+    level: intermediate
+    text: "Why should a health check test the real service, not just the power state of the server?"
+    options: ["A server can be powered on while its app has crashed, so only a real request reveals it", "Power tests are slower than service tests, which is why most teams avoid them altogether", "Only service responses are written to the log, so power tests leave no record of events", "Power tests need a licence for every server in the pool before they can run at all"]
+    answer: 0
+    explanation: "A powered server can still fail to serve, so the check must ask for real work. The other options describe speed, logging or licensing points that are not the reason."
+  - id: health-checks-a1
+    level: advanced
+    text: "What is the main trade-off when you tune how often a health check runs?"
+    options: ["Rare checks cost nothing, while frequent checks use all the spare capacity on the network", "Frequent checks remove the need for any timeout, so every reply is accepted at once", "Frequent checks spot failures sooner but add load, while rare checks are slow to react", "Rare checks make the servers faster, so users see lower latency on every request they make"]
+    answer: 2
+    explanation: "Checking often catches faults quickly but adds load, and checking rarely does the reverse. The other options claim free checks, no timeouts or speed gains, none of which hold."
+  - id: health-checks-a2
+    level: advanced
+    text: "Why do good checks often need several failed results before a change?"
+    options: ["The load balancer must count to ten before it is allowed to start any health check", "One blip should not pull a healthy server out, so the check waits for repeats", "Repeated results let the check rewrite the server's address in the pool", "The counts ensure the check never runs during working hours on the network"]
+    answer: 1
+    explanation: "Requiring repeated failures stops one blip from removing a good server. The other options invent counting rules or side effects that health checks do not have."
+  - id: health-checks-a3
+    level: advanced
+    text: "What goes wrong when every server fails the same health check at once?"
+    options: ["The load balancer shuts itself down, since it has no servers left in the pool to balance", "Users receive a cached copy of the health page indefinitely, with no real service", "The DNS records for every server are deleted automatically by the check", "The pool can empty when every server fails together, so the check may cause an outage"]
+    answer: 3
+    explanation: "A shared fault, or a check that is too strict, can remove every server at once. Good designs keep a fallback so that the check does not cause the outage itself. The other options describe effects that health checks do not have."

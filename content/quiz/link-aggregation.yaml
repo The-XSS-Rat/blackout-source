@@ -1,0 +1,56 @@
+concept: link-aggregation
+questions:
+  - id: link-aggregation-b1
+    level: beginner
+    text: "What does link aggregation do?"
+    options: ["Joins two separate sites by a radio link", "Joins several physical links into one logical link", "Joins a laptop to a printer over Bluetooth", "Joins a domain name to an IP address on a DNS server"]
+    answer: 1
+    explanation: "Link aggregation bundles several physical links into one logical link between two devices. A radio link and a name lookup are different things."
+  - id: link-aggregation-b2
+    level: beginner
+    text: "Two switches are joined by four cables bundled with LACP. What does the bundle give you?"
+    options: ["A single cable that runs four times faster", "Automatic naming of each switch port", "More total capacity and a backup if one cable fails", "A link with no cable length limit at all, anywhere"]
+    answer: 2
+    explanation: "The bundle adds up the capacity of its members and keeps working if one member fails. It does not make any one cable faster."
+  - id: link-aggregation-b3
+    level: beginner
+    text: "What is LACP?"
+    options: ["A type of copper cable used in offices", "A method for changing a laptop's IP address", "A timer that sets the speed of a fibre link on each port", "A protocol that lets two devices agree on a link bundle"]
+    answer: 3
+    explanation: "LACP is a control protocol that lets two devices agree which links form a bundle. The other options describe cables, address changes or timers, which it does not do."
+  - id: link-aggregation-i1
+    level: intermediate
+    text: "A bundle of four links shows traffic mostly on one link while one large file transfer runs. What explains it?"
+    options: ["A single flow is hashed onto one member link", "The bundle has lost its licence", "The other links are much too long for this traffic", "The switch has run out of memory for ports"]
+    answer: 0
+    explanation: "Each conversation is hashed onto one member link, so a single file transfer cannot use more than one link. A lost licence or long cables would not cause this pattern."
+  - id: link-aggregation-i2
+    level: intermediate
+    text: "One end of a bundle uses LACP, and the other end is set to a static bundle. What is the likely result?"
+    options: ["The bundle speeds up to eight links automatically", "Frames may loop or links may flap, so the bundle misbehaves", "Both ends quietly agree on a shared IP address for the whole bundle", "The protocol swaps the cables for fibre"]
+    answer: 1
+    explanation: "Both ends must agree how the bundle is formed, and a mismatch can cause links to flap or frames to loop. Protocols do not add links or swap cables."
+  - id: link-aggregation-i3
+    level: intermediate
+    text: "Which is the safest first check when a new bundle between two switches will not come up?"
+    options: ["Restart the laptops that use the network", "Change the switch name to match the building", "Compare the member ports and bundle mode on both ends", "Replace all the cables in the building with new fibre first"]
+    answer: 2
+    explanation: "Both ends must use the same ports, speed and bundle mode, so comparing them is the quickest check. Restarting laptops or renaming switches does not touch the bundle."
+  - id: link-aggregation-a1
+    level: advanced
+    text: "Why do designers rarely rely on a bundle for one very fast flow?"
+    options: ["Each bundle may only hold two links by law, and only in most of the world", "Bundles cannot carry IPv4 traffic at all", "Bundles need a separate router for every single flow", "Hashing pins each flow to one link, so one flow gets one link's speed"]
+    answer: 3
+    explanation: "Traffic is hashed per flow, so one flow never exceeds the speed of one member. Bundles do carry IPv4, and no law sets their size."
+  - id: link-aggregation-a2
+    level: advanced
+    text: "A bundle spans two line cards, and one card fails. What does the bundle design usually give?"
+    options: ["The surviving links keep carrying traffic, though capacity drops", "Every flow moves to a second bundle without any loss", "The fault is hidden from every monitoring tool until the link is repaired", "The bundle doubles its speed to make up for it"]
+    answer: 0
+    explanation: "Losing a card removes its links, so the rest carry on at lower total capacity. Speed cannot double after a failure, and traffic does not move to another bundle by itself."
+  - id: link-aggregation-a3
+    level: advanced
+    text: "Why must the members of a bundle match in speed and duplex?"
+    options: ["Mismatched members can be made to share one hash table on the switch", "Mismatched members can make the bundle unstable or uneven", "Mismatched members change the name of the bundle", "Mismatched members add a second default gateway"]
+    answer: 1
+    explanation: "Members of a bundle should match in speed and duplex, or traffic can be uneven and the bundle can become unstable. Member speed has no effect on the bundle's name or gateways."

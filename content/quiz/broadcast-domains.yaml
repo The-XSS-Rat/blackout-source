@@ -1,0 +1,56 @@
+concept: broadcast-domains
+questions:
+  - id: broadcast-domains-b1
+    level: beginner
+    text: "What is a broadcast domain?"
+    options: ["The area that a single wireless access point can reach with signal", "The set of cables that connect one switch to another in a rack", "The list of IP addresses handed out by one DHCP server to clients", "The part of a network that receives every broadcast frame sent in it"]
+    answer: 3
+    explanation: "Every device in a broadcast domain receives a broadcast frame sent there. Radio coverage, cabling and address lists describe other things."
+  - id: broadcast-domains-b2
+    level: beginner
+    text: "Why do large flat networks slow down when one device sends a lot of broadcasts?"
+    options: ["Broadcasts are sent only to the sending port and nowhere else", "Every device in the domain must examine each broadcast frame", "Broadcasts use a separate cable that is always full of traffic", "Switches delete broadcast frames as soon as they pass through"]
+    answer: 1
+    explanation: "Each device must examine every broadcast, so a noisy source costs time on all of them. Broadcasts reach every port in the domain, use no separate cable and are not deleted by switches."
+  - id: broadcast-domains-b3
+    level: beginner
+    text: "Which device stops broadcast frames from crossing into another network by default?"
+    options: ["A hub, which repeats every bit to every port on the device", "A patch panel with labelled ports and no switching logic inside", "A router, which does not pass broadcast frames between networks", "A media converter that changes fibre signals into copper ones"]
+    answer: 2
+    explanation: "A router ends the broadcast domain, so its broadcasts stay on one side. Hubs repeat everything, patch panels have no logic, and media converters change only the medium."
+  - id: broadcast-domains-i1
+    level: intermediate
+    text: "A broadcast storm hits one switch after a cable change created a loop. What is the best first check?"
+    options: ["Look for a loop, such as a cable patched back into the same switch", "Count how many staff sit in the same room as the switch cabinet", "Restart the DHCP server on the other side of the building now", "Change the MTU on every server in the data centre to a new value"]
+    answer: 0
+    explanation: "A loop makes broadcasts circulate and multiply, so finding the patch that closes it is the first step. Staff counts, DHCP restarts and MTU changes do not address the loop."
+  - id: broadcast-domains-i2
+    level: intermediate
+    text: "Why do engineers put each department in its own VLAN rather than one large flat LAN?"
+    options: ["So the cables can be made shorter and cheaper to buy in bulk", "So each department gets its own public IP address from the ISP", "So broadcasts and faults stay inside a smaller, separate domain", "So ARP is not needed for any traffic on the local network at all"]
+    answer: 2
+    explanation: "Smaller VLANs keep broadcasts and fault effects within one group. Cable length, public addresses and ARP are not the reason for VLANs."
+  - id: broadcast-domains-i3
+    level: intermediate
+    text: "Which change best shrinks a broadcast domain?"
+    options: ["Add more hubs so that broadcasts reach more ports more quickly", "Add a VLAN and a router so that each group has its own subnet", "Raise the speed of every link in the broadcast domain to ten gigabit", "Turn off DHCP so that clients stop sending discover broadcasts at all"]
+    answer: 1
+    explanation: "Splitting the group into VLANs with a router between them ends each broadcast domain at the router. Hubs enlarge domains, and faster links or switching off DHCP do not change the domain size."
+  - id: broadcast-domains-a1
+    level: advanced
+    text: "Why do broadcast domains matter when designing a campus with many wireless clients?"
+    options: ["Wireless clients never send broadcasts, so the domain can be large", "Wireless uses a different IP version, which removes broadcasts entirely", "Access points drop every broadcast so clients never need them", "Each broadcast uses shared airtime that every client must receive"]
+    answer: 3
+    explanation: "Broadcasts use shared radio airtime and reach every client, so large wireless domains waste capacity. Clients do send broadcasts, and access points do not simply drop them."
+  - id: broadcast-domains-a2
+    level: advanced
+    text: "A design uses one large broadcast domain for 3000 hosts. What is the main risk?"
+    options: ["A single fault or broadcast storm can reach all 3000 hosts together", "Hosts run out of IP addresses faster than they would in smaller groups", "The routers stop forwarding to the Internet entirely for the whole site", "Each host gets a slower link to its switch port because of the size"]
+    answer: 0
+    explanation: "One fault or storm reaches every host in a flat domain, so its effect is wide. Address use, routing and port speed are not changed by the size of the domain."
+  - id: broadcast-domains-a3
+    level: advanced
+    text: "Why can a larger broadcast domain be harder to troubleshoot?"
+    options: ["Broadcast frames carry no source address, so tools cannot read them", "Faults spread across many devices, so the source is hard to isolate", "Switches store only the first broadcast they receive each day", "Each device keeps its own copy of the network diagram on disk"]
+    answer: 1
+    explanation: "When a fault spreads across a large domain, many devices show symptoms and the true source is hard to find. Broadcast frames do carry source addresses, and switches do not store broadcasts."

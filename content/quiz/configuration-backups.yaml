@@ -1,0 +1,56 @@
+concept: configuration-backups
+questions:
+  - id: configuration-backups-b1
+    level: beginner
+    text: "What is a configuration backup on a network device?"
+    options: ["A spare copy of the device's firmware kept in a cupboard, ready to be flashed onto a new device", "A saved copy of the device's settings, so it can be restored or compared later", "A list of the cables attached to the device", "A record of how many users logged in last week"]
+    answer: 1
+    explanation: "A configuration backup is a saved copy of the settings, which can be restored or compared later. Firmware is the device's software, not its settings."
+  - id: configuration-backups-b2
+    level: beginner
+    text: "A switch reboots and loses its settings. What would have helped?"
+    options: ["A recent saved configuration copy that can be restored", "A faster cable to the switch, which would have kept the settings in memory through a reboot", "A bigger label on the front panel", "A second power plug on the wall"]
+    answer: 0
+    explanation: "A saved copy can be loaded back after a reboot clears the settings. A faster cable, a label or a plug does not restore lost settings."
+  - id: configuration-backups-b3
+    level: beginner
+    text: "Why does a device need an explicit save after you change its settings?"
+    options: ["Saving makes the device check its cables for faults", "The device saves to a cloud service after every packet it forwards, so nothing is ever lost", "Running and stored settings are separate, so a reboot loses changes that were not saved", "Saving reduces the number of users allowed to log in"]
+    answer: 2
+    explanation: "Many devices keep running settings apart from stored ones, and a reboot clears unsaved changes. Save after the check, and keep a copy."
+  - id: configuration-backups-i1
+    level: intermediate
+    text: "An engineer needs to know what changed on a router last Tuesday. What is the best source?"
+    options: ["Memory of the engineer who was on shift", "The router's LED pattern from last Tuesday", "A search of the user's email for the word router, sent in the last few weeks by any staff member", "Dated backup copies, which can be compared with the current settings"]
+    answer: 3
+    explanation: "Dated copies show each version, so a comparison finds the change. Memory is unreliable, and LED patterns do not record settings."
+  - id: configuration-backups-i2
+    level: intermediate
+    text: "A backup job copies configurations at night, but one device was added after the job was set up. What happens?"
+    options: ["The job backs it up automatically from the first packet it sends", "The job copies its firmware, but not its settings", "The new device is not backed up until it is added to the job", "The job deletes the device's settings to save space"]
+    answer: 2
+    explanation: "A backup job covers only the devices it lists, so a new device must be added. The other options describe jobs that copy automatically, copy firmware, or delete settings, none of which happens here."
+  - id: configuration-backups-i3
+    level: intermediate
+    text: "Why store backups away from the device they come from?"
+    options: ["So a fault or a lost site does not destroy both the device and its only copy", "So the backup runs faster on the device itself, because it reads from memory rather than disk", "So the device can read the backup without a network", "So the backup does not need a date on it"]
+    answer: 0
+    explanation: "A copy kept only on the same device is lost with it. Storing copies elsewhere protects against losing both at once."
+  - id: configuration-backups-a1
+    level: advanced
+    text: "Why keep several dated backups, not only the latest?"
+    options: ["Several copies make the device run faster by sharing the load between them, as load balancers do", "A bad change may be saved over the good copy, so older copies allow a return to a known state", "The latest copy cannot be restored if others exist", "Older copies are required by law for every router"]
+    answer: 1
+    explanation: "If a broken setting is saved over the only copy, the good version is gone. Dated copies give a known state to return to."
+  - id: configuration-backups-a2
+    level: advanced
+    text: "Keeping many copies of a device's settings has a cost. What is the main trade-off?"
+    options: ["Each copy makes the device slower to boot the next day", "Copies stop the device from being changed at all", "Copies must be printed on paper for each device, which costs far more than any storage", "More storage is used, so old copies need a clear retention period"]
+    answer: 3
+    explanation: "Copies use storage, so keep them for a set period and delete the oldest. Copies do not slow boots, block changes, or need printing."
+  - id: configuration-backups-a3
+    level: advanced
+    text: "Why test a restore, not only make backups?"
+    options: ["Backups only exist if they have been restored at least once", "A copy that cannot be loaded is no backup, so a restore test shows it works", "A test restore adds a fresh copy of the device's firmware every time it runs", "Restores are needed only for devices that have no settings at all"]
+    answer: 1
+    explanation: "A backup that cannot be loaded does not help when it is needed, and a restore test proves the copy is usable. The option about restores only for empty devices is wrong."

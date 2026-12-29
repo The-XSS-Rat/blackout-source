@@ -1,0 +1,56 @@
+concept: optical-transceivers
+questions:
+  - id: optical-transceivers-b1
+    level: beginner
+    text: "What does an optical transceiver do?"
+    options: ["It stores the fibre route in a database and measures copper cables", "It converts electrical signals to light and back again", "It measures the length of copper cables", "It sets the IP address of a switch"]
+    answer: 1
+    explanation: "A transceiver turns electrical data into light for the fibre and back again at the other end. Storing routes, measuring copper and setting addresses are other jobs."
+  - id: optical-transceivers-b2
+    level: beginner
+    text: "Which common small module fits a switch port to carry an optical link?"
+    options: ["A printer cartridge for an office inkjet printer", "A kitchen timer for cooking eggs and toast", "An SFP module, a small swappable transceiver", "A USB memory stick for storing documents"]
+    answer: 2
+    explanation: "An SFP module is a small, hot-swappable transceiver that fits a switch port. The other items are not network hardware."
+  - id: optical-transceivers-b3
+    level: beginner
+    text: "What must match at both ends of a fibre link?"
+    options: ["The name of the building where the switch is kept", "The colour of the dust cap on the module", "The brand of the office chairs in the room", "The speed, wavelength and fibre type on both ends"]
+    answer: 3
+    explanation: "Both ends must agree on speed, wavelength and fibre type to work together. Building names, dust caps and furniture do not affect the link."
+  - id: optical-transceivers-i1
+    level: intermediate
+    text: "A link fails to come up after a new module is fitted at one end. What is the first check?"
+    options: ["Confirm the fibre type and wavelength match on both ends", "Restart every laptop in the building", "Change the name of the switch", "Replace the office monitors and check every laptop display in the building"]
+    answer: 0
+    explanation: "A mismatched wavelength or fibre type stops the link coming up, so that check comes first. Laptops, switch names and monitors do not affect the optical path."
+  - id: optical-transceivers-i2
+    level: intermediate
+    text: "Two modules are both 10 Gbit/s, but one is single-mode and the other is multimode. What happens?"
+    options: ["The link runs at 20 Gbit/s by combining them", "The link fails or runs with errors, as fibre types differ", "The modules swap their wavelengths automatically", "The link works perfectly over any distance, with no tuning needed at all"]
+    answer: 1
+    explanation: "Single-mode and multimode modules do not work together on the same fibre path. Speeds do not add up, and the fibre cannot change its own type."
+  - id: optical-transceivers-i3
+    level: intermediate
+    text: "Why use a module that the switch vendor approves for a port?"
+    options: ["Approved modules always cost more, and they are also slower to link up", "Unapproved modules are illegal in every country", "Some switches reject unknown modules, so the port stays down", "Approved modules remove the need for fibre"]
+    answer: 2
+    explanation: "Some switches check the module and refuse ones they do not recognise, so the link stays down. Approved modules are not always costlier or slower, and they still need fibre."
+  - id: optical-transceivers-a1
+    level: advanced
+    text: "Why does a transceiver's reach depend on fibre type and wavelength?"
+    options: ["Longer wavelengths always shorten the reach", "Reach depends only on the colour of the jacket", "Fibre type affects how many switches a port can use in a single rack", "Each fibre type and wavelength has its own loss limits"]
+    answer: 3
+    explanation: "Single-mode and multimode fibres spread light differently, so each module has a set reach that depends on them. Jacket colour and switch counts do not set reach."
+  - id: optical-transceivers-a2
+    level: advanced
+    text: "What is a trade-off of choosing a cheaper third-party module?"
+    options: ["It may save money but risk compatibility and support issues", "It always gives more reach than an approved module", "It removes the need for a power budget", "It makes the link faster than the switch allows, which is never a problem"]
+    answer: 0
+    explanation: "Third-party modules can save money, but compatibility, warranty and support may suffer. Reach and speed follow the standard, not the brand, and power budgets still apply."
+  - id: optical-transceivers-a3
+    level: advanced
+    text: "A 40 Gbit/s link uses four parallel lanes of light. What is the design risk?"
+    options: ["One lane needs no alignment at all", "A fault on one lane can take the whole link down or cause errors", "Lanes cannot carry data at the same time, so the link must be split", "The link has no need for transceivers"]
+    answer: 1
+    explanation: "Parallel lanes must work together, so one bad lane can break the whole link. The lanes do carry data at the same time, and transceivers are still needed."

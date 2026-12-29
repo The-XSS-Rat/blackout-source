@@ -1,0 +1,56 @@
+concept: renumbering
+questions:
+  - id: renumbering-b1
+    level: beginner
+    text: "What does renumbering a subnet mean?"
+    options: ["Adding more switch ports to a rack in the server room on the site", "Changing the IP addresses used by the devices on a network segment", "Changing the cable colour used for each VLAN in the patch panel", "Upgrading the router's firmware to a newer version from the vendor"]
+    answer: 1
+    explanation: "Renumbering moves devices to new IP addresses, often with a new prefix. Ports, cable colour and firmware updates do not change addresses."
+  - id: renumbering-b2
+    level: beginner
+    text: "Why does renumbering a network take such a long time?"
+    options: ["Each address is printed on a label that has to be read in the rack", "Cables must be replaced with new ones for each new address on the site", "Switches reset their port speed to 10 Mbps for each change that is made on the site", "Addresses are written into many systems, files, rules and application settings"]
+    answer: 3
+    explanation: "IP addresses appear in configs, DNS, monitoring, access lists and application settings, so each one needs an update. Labels, cables and port speeds do not change with an address."
+  - id: renumbering-b3
+    level: beginner
+    text: "What helps reduce the pain of renumbering in future?"
+    options: ["Use names in config and DNS, rather than hard-coded addresses where you can", "Write each address into every document by hand as it is set up", "Set all devices to use the same single address across the network", "Turn off DNS so that names never need updating in any of the systems"]
+    answer: 0
+    explanation: "Names let you change an address in one place, such as DNS, instead of in many. Duplicating addresses or turning off DNS makes renumbering harder."
+  - id: renumbering-i1
+    level: intermediate
+    text: "A company is moving a subnet to a new prefix. Which step should come first?"
+    options: ["Switch off every server at once to save time during the move", "Change the addresses on all routers at the same moment during the night without any testing first", "List every system that uses the old addresses, and plan the change for each one", "Tell users to pick their own addresses for the new network from a list"]
+    answer: 2
+    explanation: "A full inventory shows what breaks when an address moves, so each change can be planned. Switching everything off or changing all routers at once leaves hidden dependencies."
+  - id: renumbering-i2
+    level: intermediate
+    text: "Why keep the old prefix working for a while during a move?"
+    options: ["So systems that are not yet updated can still reach the network", "Because old addresses are cheaper to run than new ones on the same kit", "So DNS can be turned off for a whole week while the move is in progress", "So the switches can keep using two different cable colours on the same ports"]
+    answer: 0
+    explanation: "Running old and new side by side gives time to update each system. Cost, DNS and cable colour are not reasons to keep the old prefix."
+  - id: renumbering-i3
+    level: intermediate
+    text: "After renumbering, a printer does not appear on the network. Which check is most useful?"
+    options: ["Repaint the printer's case to match the colour of the office walls", "Check its new address, its DNS record and any old static route still in place", "Replace the printer with a newer model from the same range of the vendor", "Rename the printer to a shorter name in its menu on the front panel"]
+    answer: 1
+    explanation: "A stale address, DNS entry or static route often explains a device that has gone missing after a change. Paint, new hardware and shorter names do not address the cause."
+  - id: renumbering-a1
+    level: advanced
+    text: "What is the main trade-off of using DHCP for most devices during a renumber?"
+    options: ["DHCP stops clients from getting any address at all on the network", "DHCP fixes addresses for life, which slows every renumber down badly on any site in any building", "DHCP eases moves, but servers and printers still need fixed or reserved addresses", "DHCP removes the need for any subnet plan at all on the site"]
+    answer: 2
+    explanation: "DHCP lets clients pick up new addresses, while infrastructure devices often keep reserved ones. DHCP does not stop addressing or remove the need for planning."
+  - id: renumbering-a2
+    level: advanced
+    text: "Why is an IP address plan with room to grow useful when you renumber?"
+    options: ["Spare addresses make cables faster to pull through ducts on the site", "Unused space reduces the number of switches needed on the site at all", "A plan with gaps lets switches run without DNS at any point on the network at all", "Room in the plan lets you add subnets without another full renumber of the site"]
+    answer: 3
+    explanation: "Spare space lets new networks fit without moving existing ones. Cable pulls, switch counts and DNS use are not changed by spare space in the plan."
+  - id: renumbering-a3
+    level: advanced
+    text: "What is the main problem with renumbering a large site in one weekend?"
+    options: ["The cables will be too short for the new addresses that are assigned", "Hidden dependencies surface at once, with little time left to fix them", "Switches stop counting packets when their addresses change in the config", "Users get better speeds for the whole length of the change on the network"]
+    answer: 1
+    explanation: "Big moves hide dependencies that only show up in use, and one weekend leaves little time to recover. Cable length, counters and speed gains are not the main problem."

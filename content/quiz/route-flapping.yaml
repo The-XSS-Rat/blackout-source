@@ -1,0 +1,56 @@
+concept: route-flapping
+questions:
+  - id: route-flapping-b1
+    level: beginner
+    text: "What is route flapping?"
+    options: ["A route that keeps going up and down in the routing table", "A route that stays the same and keeps its path once it has been learned", "A cable that carries two routes at the same time", "A router that sends its full table to every host"]
+    answer: 0
+    explanation: "Route flapping means a route is withdrawn and learned again, over and over. A stable route, a cable fault and a table sent to hosts are not flapping."
+  - id: route-flapping-b2
+    level: beginner
+    text: "Why is a flapping route a problem for the network?"
+    options: ["It makes the network use less bandwidth overall, so links sit mostly idle and quiet", "It stops routers from having a default gateway", "Each change makes routers recalculate, which uses CPU and can drop packets", "It forces every host to use a shorter subnet mask"]
+    answer: 2
+    explanation: "Each flap triggers recalculation and updates to neighbours, which loads the router CPU and can cause loss while paths settle. The other options describe effects that flapping does not cause."
+  - id: route-flapping-b3
+    level: beginner
+    text: "What does route flap damping do?"
+    options: ["It turns off dynamic routing on the router and stops all of its neighbour updates", "It keeps an unstable route out of the table for a while", "It doubles the speed of every link", "It gives each host a new IP address"]
+    answer: 1
+    explanation: "Damping gives each flap a penalty and suppresses the route until the penalty decays. Turning off routing or changing link speed is not what damping does."
+  - id: route-flapping-i1
+    level: intermediate
+    text: "A link to a neighbour drops and returns every few seconds. Which action best limits the churn in the routing table?"
+    options: ["Add more hosts to the same subnet so that more devices share the one segment", "Replace the subnet mask with a /8", "Turn off the router's DNS service", "Enable route flap damping on the affected sessions"]
+    answer: 3
+    explanation: "Damping suppresses a route that keeps changing, so the table stops flipping with each drop. Subnet masks and DNS do not affect how often a route changes."
+  - id: route-flapping-i2
+    level: intermediate
+    text: "A router's CPU climbs and its logs show the same routes changing again and again. What is the most likely cause?"
+    options: ["A DHCP server that is too slow to answer", "A link or session that keeps dropping and coming back", "A printer sharing the same VLAN as the desks, which is printing all day long", "A web server holding too many cached pages"]
+    answer: 1
+    explanation: "Repeated changes to the same route point to an unstable link or routing session. A slow DHCP server or a printer would not change routes."
+  - id: route-flapping-i3
+    level: intermediate
+    text: "After damping suppresses a route, what happens once its penalty has decayed far enough?"
+    options: ["The route is deleted from the table and never returns to the router again", "The router restarts all of its interfaces", "The route is reused and returns to the table", "The route is turned into a static route"]
+    answer: 2
+    explanation: "Once the penalty falls below the reuse limit, the route is accepted again. Deleting it for good or converting it to a static route is not how damping works."
+  - id: route-flapping-a1
+    level: advanced
+    text: "Why can damping hurt a route that has recovered and is now stable?"
+    options: ["Damping deletes the route at the first flap and never restores it to the table again", "Stable routes never gather a penalty, so they are unaffected", "Damping lowers the link speed to save power", "The penalty decays slowly, so a recovered route stays suppressed for a while"]
+    answer: 3
+    explanation: "A penalty takes time to decay, so a route that is now healthy can be held back for a while. Claiming that stable routes are unaffected is the tempting wrong idea."
+  - id: route-flapping-a2
+    level: advanced
+    text: "Which trade-off applies when tuning route flap damping?"
+    options: ["Strong damping suppresses bad routes, but it can also delay the return of good ones", "Strong damping makes routers use more memory than any other setting on the device, always", "Weak damping removes every route from the table", "Damping has no effect on how fast routes converge"]
+    answer: 0
+    explanation: "Aggressive damping can keep a route out long after it has recovered, which slows convergence on good paths. A weak setting instead lets real flapping spread through the network."
+  - id: route-flapping-a3
+    level: advanced
+    text: "A flap comes from a faulty optical module. Why is repairing the hardware better than damping alone?"
+    options: ["Damping replaces the faulty module automatically", "Hardware faults never cause any routing changes in a network of any size", "Damping hides the symptom, but only a repair stops the churn", "Only static routes are affected by optics"]
+    answer: 2
+    explanation: "Damping limits the damage from the flaps but leaves the fault in place. Only replacing or fixing the module removes the cause."

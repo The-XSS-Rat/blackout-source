@@ -1,0 +1,56 @@
+concept: interface-troubleshooting
+questions:
+  - id: interface-troubleshooting-b1
+    level: beginner
+    text: "What does an interface status of 'down' usually indicate?"
+    options: ["The port has no working link, so the two ends cannot exchange frames", "The port is sending too many frames and is slowing other ports down", "The port is connected to a server that has no operating system at all", "The port has already been given a valid address on the wired network"]
+    answer: 0
+    explanation: "A down status means there is no working link at layer one or two, so frames cannot pass. Overload and missing operating systems do not produce that status, and addresses are a higher-layer setting."
+  - id: interface-troubleshooting-b2
+    level: beginner
+    text: "Which of these is a common cause of a port that will not link up?"
+    options: ["A wrong subnet mask in the host's settings on the desk", "A missing default gateway on the router's management interface", "An out-of-date browser on the laptop connected to the port", "A cable that is loose, damaged or the wrong type for the port"]
+    answer: 3
+    explanation: "Link failures usually start with the physical path: the cable, its seating or its type. Subnet masks, gateways and browsers work above the link and cannot stop it coming up."
+  - id: interface-troubleshooting-b3
+    level: beginner
+    text: "Why is a port that is administratively shut down different from one with a fault?"
+    options: ["A shut port is a fault, and a faulty port is always shut on purpose", "A shut port is always faster than a faulty port because it has no traffic on it at all", "A shut port was turned off on purpose, while a fault has no deliberate setting", "A shut port needs a new cable, while a faulty port needs a reboot only"]
+    answer: 2
+    explanation: "An administrator can shut a port on purpose, and the status shows that. A fault appears as a down state without a configured cause, and the other options reverse or invent the difference."
+  - id: interface-troubleshooting-i1
+    level: intermediate
+    text: "A port flaps up and down every few minutes. What is the likely cause?"
+    options: ["A loose or failing cable, or a bad port, that drops the link and recovers", "The host has been given too many IP addresses on the same port by the server", "The switch's clock is set to the wrong time zone for the location", "The browser has too many tabs open, so the link is overloaded"]
+    answer: 0
+    explanation: "Repeated drops and recoveries point at the physical path. Addressing, clocks and browser tabs do not take a link down."
+  - id: interface-troubleshooting-i2
+    level: intermediate
+    text: "Bouncing a port clears a stuck link. What is the main risk of relying on that?"
+    options: ["It shortens the life of the port's internal memory by a noticeable amount", "It hides the cause, so the fault returns when the same cable is used again", "It deletes the port's configuration, so the VLAN must be typed in again by hand", "It sends a notice to every connected device that the switch has restarted"]
+    answer: 1
+    explanation: "Bouncing resets the state, but a bad cable or port keeps causing the problem, so use it to test and then fix the cause. Bouncing does not erase configuration or notify devices."
+  - id: interface-troubleshooting-i3
+    level: intermediate
+    text: "A port shows errors and link down on one side only. Which step isolates the fault fastest?"
+    options: ["Reboot the server at the far end, which resets its whole operating system", "Change the browser on the near host to a newer release", "Ask the users to restart their laptops and try the port again", "Swap the cable or move the device to a known-good port to see what fails"]
+    answer: 3
+    explanation: "Swapping a known-good part splits the problem between cable, port and device quickly. Rebooting servers or browsers changes things that are not involved in a physical link fault."
+  - id: interface-troubleshooting-a1
+    level: advanced
+    text: "Why must both ends of a link agree on speed and duplex?"
+    options: ["A mismatch lets the switch assign two IP addresses to one port", "A mismatch causes CRC errors and slow transfers, even though the link looks up", "Speed settings only affect the VLAN number that the port uses", "Duplex only matters for wireless links and never for copper cable at any speed"]
+    answer: 1
+    explanation: "A speed or duplex mismatch often leaves the link up while frames fail their checks. Matching both ends, or using auto-negotiation on both, prevents this."
+  - id: interface-troubleshooting-a2
+    level: advanced
+    text: "Why might a link that works in one test fail under load?"
+    options: ["Load makes the switch drop the link to protect the cable from heat", "The switch stores each frame in a log file, and that file runs out of space under load", "Under load, marginal cables and duplex mismatches show errors that idle tests miss", "Load makes the port change its VLAN number to balance the traffic"]
+    answer: 2
+    explanation: "Heavy traffic pushes a marginal link past its error margin, and mismatches show up only when traffic flows. Idle tests can pass while the link is still faulty."
+  - id: interface-troubleshooting-a3
+    level: advanced
+    text: "What is a sensible order for troubleshooting a port fault?"
+    options: ["Check the physical layer first, then speed and duplex, then configuration", "Check the application first, then the addresses, then the cable last", "Change the configuration first, then replace the cable only if that fails", "Reboot the whole switch before any check, since it resets every fault"]
+    answer: 0
+    explanation: "Working up the layers starts with the cheapest and most likely fault. Changing configuration first can mask a cable fault, and rebooting the switch fixes few faults."

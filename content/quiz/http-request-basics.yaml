@@ -1,0 +1,56 @@
+concept: http-request-basics
+questions:
+  - id: http-request-basics-b1
+    level: beginner
+    text: "What does a browser send to a server to ask for a page?"
+    options: ["An HTTP request that names a method, an address and some headers", "A DNS reply that lists the IP addresses of every server on the site", "A printed copy of the page that is posted back to the server", "A list of every file the server has stored in its folders"]
+    answer: 0
+    explanation: "A request names a method such as GET, a path and some headers. A DNS reply is a lookup answer, and it does not ask for the page itself."
+  - id: http-request-basics-b2
+    level: beginner
+    text: "Which HTTP method is normally used to fetch a page?"
+    options: ["DELETE, which removes the named resource from the server", "PUT, which replaces the named resource with the body that is sent", "GET, which asks the server to send back the named resource", "PATCH, which changes part of a resource using the body that is sent"]
+    answer: 2
+    explanation: "GET asks for a resource without changing it, which is why browsers use it for pages. The other methods change or remove data on the server."
+  - id: http-request-basics-b3
+    level: beginner
+    text: "What does a response status of 200 OK tell the client?"
+    options: ["The request was blocked by the server's rules for this address", "The address was moved to a new place and must be requested again", "The server could not understand the request because the request was broken", "The request succeeded and the response carries what was asked for"]
+    answer: 3
+    explanation: "200 means the request succeeded and the body holds what was asked for. Blocked, moved and malformed requests each have their own codes."
+  - id: http-request-basics-i1
+    level: intermediate
+    text: "A page feels slow. In the waterfall one request waits a long time before any data arrives. What does that wait most likely mean?"
+    options: ["The file is too large, so the browser cannot start receiving any of its data", "The server is slow to start its reply, which is time before the first byte", "The screen refreshes too slowly, so the page looks loaded late", "The visitor's keyboard input is queued behind the page's images"]
+    answer: 1
+    explanation: "Time before the first byte is spent waiting for the server to begin its reply. A large file affects the download stage, and screen refresh affects display rather than the first byte."
+  - id: http-request-basics-i2
+    level: intermediate
+    text: "What is the main value of reading request and response headers in developer tools?"
+    options: ["They show exactly what was sent and received, so you can compare them", "They rewrite the server's code so that the page loads correctly and quickly", "They store the visitor's files so they are not lost in transit", "They send the page again with a larger font for easier reading"]
+    answer: 0
+    explanation: "Headers show the real exchange, which is better than guessing what the browser and server said to each other. The tools do not change server code, store files or alter fonts."
+  - id: http-request-basics-i3
+    level: intermediate
+    text: "A page loads its images from a second host. Which waterfall step would show that this host is slow to connect?"
+    options: ["The images are drawn after the page scripts have run and finished", "The browser's cache has stored the wrong version of the stylesheet file", "The connection step for that host is long before any request is sent", "The text on the page is wider than the screen and wraps badly"]
+    answer: 2
+    explanation: "The waterfall splits each request into steps, including connecting, so a long connect step for that host points at it. Drawing order, cache versions and text width do not appear in that step."
+  - id: http-request-basics-a1
+    level: advanced
+    text: "Why can a fast server still produce a slow page in a waterfall?"
+    options: ["Files are always sent in one large packet with no time to unpack", "Fast servers never send headers, so the browser waits for them", "The browser loads files in a fixed order that ignores the server's own timing", "Blocking scripts and slow third-party hosts can delay later downloads"]
+    answer: 3
+    explanation: "A fast server does not help when the browser waits on scripts or on a slow host that the page depends on, and the waterfall shows those waits. Packet sizes and header timing are not the cause."
+  - id: http-request-basics-a2
+    level: advanced
+    text: "A request returns 304 Not Modified. What does that mean for the browser?"
+    options: ["The file is missing, so the browser must ask again with a new name", "The browser's stored copy is still valid, so no new body is sent", "The server refused to answer and the browser must open a new connection", "The file was sent in full but in an unreadable text encoding"]
+    answer: 1
+    explanation: "304 tells the browser its cached copy is current, so the server sends no new body. A missing file would give a 404 instead."
+  - id: http-request-basics-a3
+    level: advanced
+    text: "What does the Content-Length header in a response tell the reader?"
+    options: ["The size of the body that follows, in bytes", "The language of the text inside the body", "The list of addresses the page will redirect to next", "How long the browser may keep the response in its cache"]
+    answer: 0
+    explanation: "Content-Length gives the body size in bytes, so the reader knows where the body ends. Content-Language names the language, and Cache-Control sets how long a copy may be kept."

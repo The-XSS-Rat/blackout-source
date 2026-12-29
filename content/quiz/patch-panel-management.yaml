@@ -1,0 +1,56 @@
+concept: patch-panel-management
+questions:
+  - id: patch-panel-management-b1
+    level: beginner
+    text: "What is a patch panel?"
+    options: ["A row of sockets where cables from desks and equipment are terminated and connected", "A device that turns IP addresses into domain names for the clients on a network in the office", "A tool that cuts fibre to length before it is spliced into a joint in a chamber", "A cooling fan placed on top of a server rack to move hot air out of the cabinet"]
+    answer: 0
+    explanation: "A patch panel gathers cable ends in one place, so you can change connections with short leads. The other items do different jobs."
+  - id: patch-panel-management-b2
+    level: beginner
+    text: "Why label both ends of each cable?"
+    options: ["The label makes the cable carry more data than an unlabelled one", "Labels stop the cable from overheating in the rack during heavy use", "So a technician can trace the cable from either end and check its path", "Labels tell the switch which VLAN the cable should join when it starts up"]
+    answer: 2
+    explanation: "A label at each end lets you confirm the cable from both points, which saves time during faults. Labels do not change speed, heat or VLAN settings."
+  - id: patch-panel-management-b3
+    level: beginner
+    text: "What should a cabinet record include?"
+    options: ["Only the make and model of each switch that sits in the cabinet", "Which port each cable uses at each end, and when it was installed", "The average speed of the internet connection measured each day", "A copy of every email that the staff have sent during the month"]
+    answer: 1
+    explanation: "Port-to-port records make changes and faults quicker to handle. Speed logs and email copies are not part of the cabling record."
+  - id: patch-panel-management-i1
+    level: intermediate
+    text: "A server must move to a new port, but the patch panel record is out of date. What is the best first step?"
+    options: ["Unplug the nearest cable and see what breaks on the network", "Guess the port and test each one until the server connects", "Ask the switch vendor to renumber all of the ports on the switch", "Trace the cable and update the record before you change anything"]
+    answer: 3
+    explanation: "Tracing first confirms the real path, so the change does not break another service. Guessing or unplugging causes outages, and a vendor cannot fix a paper record."
+  - id: patch-panel-management-i2
+    level: intermediate
+    text: "Why do labels and records fall out of date?"
+    options: ["Changes are made on the day but the record is not updated afterwards", "Switch firmware overwrites the labels on the panel each night", "Cables change length when the room gets warmer during the day", "Patch cords only last about a week before they need to be changed"]
+    answer: 0
+    explanation: "Records drift when a change is made and the update is skipped. Firmware and room temperature do not alter labels or cable lengths."
+  - id: patch-panel-management-i3
+    level: intermediate
+    text: "A rack has many unlabelled leads. What is the most useful way to tidy it?"
+    options: ["Cut all the leads and buy new ones that come without any labels", "Add more switches so that each lead has its own device to use", "Label each lead at both ends and record the change in the plan", "Remove the panel and move the whole rack to another room on the floor"]
+    answer: 2
+    explanation: "Labels plus an updated plan let anyone trace and change a lead quickly. Cutting leads, adding switches or moving racks does not make the cabling easier to follow."
+  - id: patch-panel-management-a1
+    level: advanced
+    text: "Why does a labelled, documented patch panel reduce outage time?"
+    options: ["It makes the cables carry more traffic at once across the whole network segment", "Staff can trace a fault and avoid moving the wrong cable during repair", "It turns off unused ports automatically overnight to save power", "It removes the need to keep spare cables in stock for the site"]
+    answer: 1
+    explanation: "Good records let staff find the right cable quickly and avoid touching live links by mistake. Labels do not change traffic, ports or spare stock."
+  - id: patch-panel-management-a2
+    level: advanced
+    text: "A team wants a rule for cabling changes. Which rule gives the best long-term result?"
+    options: ["Change the cabling first, then decide later whether to record it", "Only the most senior staff may read the cabling records at all", "Keep the drawings in a locked cabinet on a different floor of the building", "Update the plan as part of every change, before the work is closed"]
+    answer: 3
+    explanation: "A plan updated with each change stays trusted, while one that is skipped soon becomes wrong. Hiding records or updating them later does not keep them accurate."
+  - id: patch-panel-management-a3
+    level: advanced
+    text: "What is the main trade-off of putting a patch panel in every rack instead of cabling direct?"
+    options: ["It adds speed to every link but removes all of the management tools on the network", "It cuts the power draw of the switch to zero when idle", "It adds one more joint to each run but makes moves and changes much easier", "It replaces the need for cable labels at each end of every cable run"]
+    answer: 2
+    explanation: "Each panel is one extra connection that can fail, but it lets you move a device without rewiring the building. Panels do not add speed, cut power draw or replace labels."

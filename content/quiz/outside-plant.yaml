@@ -1,0 +1,56 @@
+concept: outside-plant
+questions:
+  - id: outside-plant-b1
+    level: beginner
+    text: "What is outside plant in a network?"
+    options: ["Cables, ducts and manholes laid between buildings", "Desktop computers that the staff use in the office every day", "Software that hands out IP addresses to servers and clients on a site", "Racks of switches inside a data centre room"]
+    answer: 0
+    explanation: "Outside plant is the cabling and civil works that run outdoors between sites. Racks of switches inside a building are part of the inside plant."
+  - id: outside-plant-b2
+    level: beginner
+    text: "Why are outdoor fibre joints usually made in sealed enclosures?"
+    options: ["To make the cable lighter for pulling through ducts", "To keep moisture and dirt away from the fibre", "To boost the signal before the next repeater site on the route", "To hold the cable on poles in strong winds and heavy ice"]
+    answer: 1
+    explanation: "A sealed enclosure protects the splice from water, dirt and damage. It does not add signal or carry the weight of the cable."
+  - id: outside-plant-b3
+    level: beginner
+    text: "Which is a common cause of cable breaks in outside plant?"
+    options: ["Too many patch leads in one rack", "Dust settling on the fans of a switch", "Warm air rising from a switch in the cabinet", "Roadworks that dig through a buried duct and cut the cables inside"]
+    answer: 3
+    explanation: "Digging for roadworks is a frequent cause of cut cables outdoors, so routes should be marked and known. Patch leads, fans and warm air do not cut outdoor cables."
+  - id: outside-plant-i1
+    level: intermediate
+    text: "Water gets into a chamber and the joints in it start to fail. What is the best fix?"
+    options: ["Replace the switches at both ends of the link", "Lower the speed of the link to reduce heat", "Drain the chamber and reseal the joints", "Add a second wireless link across the whole site and its buildings"]
+    answer: 2
+    explanation: "Water in a chamber damages the joints, so draining and resealing fixes the cause. New switches or a slower speed do not repair a damaged joint."
+  - id: outside-plant-i2
+    level: intermediate
+    text: "Why are ducts often laid with spare empty tubes in them?"
+    options: ["So new cables can be pulled through later without digging again", "So the cable carries more power to remote switches on the site", "So the signal can travel through the empty tubes between the sites", "So the ground stays cool around the copper cables in the trench"]
+    answer: 0
+    explanation: "Spare ducts let you add capacity later without digging up the road again. Empty tubes carry no signal and supply no power."
+  - id: outside-plant-i3
+    level: intermediate
+    text: "A manhole holds many cables from different routes. What is a sensible practice for them?"
+    options: ["Tie all the cables into one bundle with no spare length", "Label every cable and keep a record of which duct it uses", "Store spare cable wound tight on a metal drum in the chamber", "Hang each cable by its plastic sheath from a single hook on the wall"]
+    answer: 1
+    explanation: "Labels and a route record make later faults faster to find. Tight bundles and tight coils put strain on cables as the ground moves."
+  - id: outside-plant-a1
+    level: advanced
+    text: "What is the main trade-off between burying fibre and hanging it on poles?"
+    options: ["Aerial cable is shielded from weather but is hard to repair", "Buried cable is faster to repair but blocks the signal on the route", "Poles give more bandwidth than the same fibre in the ground does", "Buried cable costs more to lay but is shielded from wind and ice"]
+    answer: 3
+    explanation: "Burial protects cable from wind, ice and falling trees, but digging is costly and slow to repair. Burial does not block the signal, and poles do not add bandwidth."
+  - id: outside-plant-a2
+    level: advanced
+    text: "A team wants fewer outage hours caused by water in the chambers. Which design change helps most?"
+    options: ["Use faster switches in each chamber along the route", "Route all cables through one shared trench to save money", "Place joints on raised shelves inside sealed enclosures", "Add more patch panels at each site on the network"]
+    answer: 2
+    explanation: "Raised joints in sealed enclosures stay dry even when a chamber floods. Faster switches and patch panels do not help outdoor cables against water."
+  - id: outside-plant-a3
+    level: advanced
+    text: "When a duct is cut, why does a precise route record matter?"
+    options: ["It lets the provider change the bandwidth of the link remotely", "It shows crews where other cables run, so they dig safely and repair faster", "It removes the need for sealed joints in the chambers along the route", "It doubles the capacity of the buried fibre in the duct"]
+    answer: 1
+    explanation: "A route record helps crews find the duct and avoid cutting other cables, which shortens the repair. It cannot change bandwidth or remove the need for sealed joints."

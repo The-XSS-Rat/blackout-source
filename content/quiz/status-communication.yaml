@@ -1,0 +1,56 @@
+concept: status-communication
+questions:
+  - id: status-communication-b1
+    level: beginner
+    text: "What is a status page for?"
+    options: ["To tell users whether a service is working and what is being done", "To sell extra services to users during an outage", "To store the full logs of every server for the next seven years of audits", "To replace the help desk for all questions"]
+    answer: 0
+    explanation: "A status page gives a clear public view of service health and progress. The other options describe sales, log storage or support roles, which a status page does not fill."
+  - id: status-communication-b2
+    level: beginner
+    text: "Why should a status page not depend on the service it reports on?"
+    options: ["It needs the service to stay quiet during an outage", "It needs the service's logo to display its colour", "It should run on the same servers so that it is easier to update", "If the service fails, its status page may fail with it"]
+    answer: 3
+    explanation: "A shared failure would hide the outage from the people who need the news most. The other options give reasons that do not relate to keeping a status page reliable."
+  - id: status-communication-b3
+    level: beginner
+    text: "How should a status page get its updates?"
+    options: ["Only from guesses made by the sales team, who are not told about the outage", "From the vendor's marketing calendar each month", "From real checks of the service, plus engineers' notes", "From whatever users post on social media first"]
+    answer: 2
+    explanation: "Real checks show the actual state of the service, and engineers add context. The other options use guesses, schedules or unverified posts, which can mislead users."
+  - id: status-communication-i1
+    level: intermediate
+    text: "The status page says all green, but users report errors. What is the likely problem?"
+    options: ["The users are using a browser that is too old and has not been updated for years", "The page checks a fake or too-shallow target, not what users use", "The status page has too many colours on it", "The service has been moved to a new building"]
+    answer: 1
+    explanation: "If the checks do not exercise the real user journey, the page can stay green while users fail. The other options are not likely to make a green page wrong."
+  - id: status-communication-i2
+    level: intermediate
+    text: "During an outage, which update helps users most?"
+    options: ["A clear statement of impact, what is known, and when the next update comes", "A long technical log with no summary at the top, full of server names and codes", "A message saying all is fine while the fault is still going", "Silence until the root cause is confirmed"]
+    answer: 0
+    explanation: "Users need to know what is affected, what the team knows and when to expect more. The other options either hide the impact or wait too long to share progress."
+  - id: status-communication-i3
+    level: intermediate
+    text: "Why avoid saying all systems are operational when you are unsure?"
+    options: ["Users always prefer a status that says nothing at all, even during a major outage", "It is quicker to type than an accurate update", "It misleads users and costs trust when the claim proves false", "Operational notes are only for internal staff"]
+    answer: 2
+    explanation: "A false all-clear makes users stop chasing help and damages trust when the truth comes out. The other options give reasons that do not justify an unverified claim."
+  - id: status-communication-a1
+    level: advanced
+    text: "What is the trade-off of automated status checks?"
+    options: ["They are always right and never need a human look", "They cost nothing to run and never need updating", "They never produce an alert for a service that is healthy, even when it is failing", "They react fast but can miss partial faults or raise false alarms"]
+    answer: 3
+    explanation: "Automatic checks are quick but narrow, so they may miss partial faults or trigger on a fault that is not real. The other options claim checks are perfect or free of upkeep."
+  - id: status-communication-a2
+    level: advanced
+    text: "Why should a status page be kept simple during an outage?"
+    options: ["Simple pages hide the impact from users on purpose, so that complaints go down quickly", "Simple pages load under heavy traffic and are easier to update correctly", "Simple pages can skip stating what is affected", "Simple pages remove the need for any update"]
+    answer: 1
+    explanation: "A light, plain page stays up under load and is quicker for the team to keep accurate. The other options describe hiding facts or stopping updates, which would harm users."
+  - id: status-communication-a3
+    level: advanced
+    text: "Which measure best shows whether a service is really available to users?"
+    options: ["What users can actually do, checked from outside the network", "The number of servers in the rack that are powered on at the time of the check", "The count of status page visits by staff", "The total number of messages posted in the chat"]
+    answer: 0
+    explanation: "Checks from outside show whether a user task succeeds, which is what availability means to users. The other options count hardware or visits, which say nothing about the service as users experience it."

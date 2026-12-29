@@ -1,0 +1,56 @@
+concept: change-validation
+questions:
+  - id: change-validation-b1
+    level: beginner
+    text: "What is a network simulator used for?"
+    options: ["Printing the cable labels for a new rack", "Testing a change on a model or copy, so mistakes show before they reach users", "Connecting a laptop to a live switch for a speed test, while users are still working on the floor", "Storing backups of every user's files"]
+    answer: 1
+    explanation: "A simulator runs a planned change on a model, so faults appear before users are hit. Printing labels and storing backups are different jobs."
+  - id: change-validation-b2
+    level: beginner
+    text: "What is a digital twin of a network?"
+    options: ["A model of the real network, fed with its live settings, so changes can be tested against it", "A second physical network with the same cables and devices in another room, kept in step by hand", "A spare router kept on a shelf with its settings wiped", "A list of IP addresses that have been retired"]
+    answer: 0
+    explanation: "A digital twin is a model fed with the real settings, so it reflects the network as it is. A second physical network is a lab, not a twin."
+  - id: change-validation-b3
+    level: beginner
+    text: "Why is a simulator's result only as good as its inputs?"
+    options: ["A simulator always reads the live network, so inputs never matter", "A simulator sends real traffic to users during the test", "A model built on old settings can pass a change that fails on the live network", "A simulator cannot report errors unless it is turned off first, and the report is then wrong"]
+    answer: 2
+    explanation: "A simulator tests the model it is given, so stale settings let a bad change pass. Keep the model in step with the live network."
+  - id: change-validation-i1
+    level: intermediate
+    text: "A routing change passes tests on a copy but causes a loop on the live network. What is the likely cause?"
+    options: ["Simulators cannot test any routing at all, so the copy result means nothing for the live network", "The live network has a faster processor than the copy", "Loops only happen when the change is made on a weekday", "The copy's routing table differed from the live network's, so the test was not faithful"]
+    answer: 3
+    explanation: "A test is only as faithful as its copy. A different routing table on the live network can hide the loop until the change goes live."
+  - id: change-validation-i2
+    level: intermediate
+    text: "Which practice keeps a digital twin useful?"
+    options: ["Refreshing its settings from the live network on a regular schedule", "Freezing its settings once, on day one, and never updating them even when the network changes", "Adding a new device to the twin each time someone asks", "Turning off the twin during every change"]
+    answer: 0
+    explanation: "A twin drifts from the real network unless it is refreshed. Freezing its settings or switching it off during each change defeats the purpose."
+  - id: change-validation-i3
+    level: intermediate
+    text: "What does testing a change on a copy catch that a paper review may miss?"
+    options: ["Spelling mistakes in the change request title", "The colour of the cabinet that holds the switch, and the make of the lock on its door", "Interactions between settings that only show when the configuration is loaded and run", "The date the change request was first raised"]
+    answer: 2
+    explanation: "Some faults only appear when a configuration runs on a device, which a paper review cannot show. The other options have no effect on the network."
+  - id: change-validation-a1
+    level: advanced
+    text: "Why might a simulator give false confidence?"
+    options: ["It is too accurate, so it flags harmless changes as errors", "It models only what is set in it, so unmodelled behaviour such as timing or failures is missed", "It can only test changes made in the same month as the model was built, and never later changes", "It uses real user data, which is always out of date"]
+    answer: 1
+    explanation: "A model covers only the behaviour it was given. Timing, load and failure cases missing from the model can pass in the test and then fail live."
+  - id: change-validation-a2
+    level: advanced
+    text: "A team validates changes with a digital twin that is refreshed weekly. What is the trade-off?"
+    options: ["The twin is always exact to the second, so there is no trade-off to weigh, whatever the change is", "A weekly refresh doubles the speed of the live network", "A refresh removes the need for any change record", "Fresh enough for most changes, but a setting changed mid-week can be missing from the twin"]
+    answer: 3
+    explanation: "A weekly refresh lags behind changes made between refreshes. Refreshing a model does not change live speed or remove the need for records."
+  - id: change-validation-a3
+    level: advanced
+    text: "When is a simulator least useful?"
+    options: ["When a change is small and the model matches the live network, so the test adds little new evidence", "When the network has unusual traffic that the model never captured", "When the team wants to test a planned route", "When a rollback plan is being rehearsed on the copy"]
+    answer: 1
+    explanation: "Behaviour outside the model cannot be tested, so the simulator gives little assurance there. The other options are fair uses of a model that matches the network."

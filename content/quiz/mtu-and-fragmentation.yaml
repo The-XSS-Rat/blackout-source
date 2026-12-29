@@ -1,0 +1,56 @@
+concept: mtu-and-fragmentation
+questions:
+  - id: mtu-and-fragmentation-b1
+    level: beginner
+    text: "What is the MTU of a network link?"
+    options: ["The number of users allowed on a switch port at any one time", "The time a packet waits in a queue", "The speed of the link in megabits", "The largest packet size the link can carry in one piece"]
+    answer: 3
+    explanation: "MTU is the maximum transmission unit, the largest packet the link carries without splitting it. Speed, users and queue time are different measures."
+  - id: mtu-and-fragmentation-b2
+    level: beginner
+    text: "What is the usual MTU of a standard Ethernet link?"
+    options: ["576 bytes on most links", "64 bytes on most links", "1500 bytes on most links", "9000 bytes on most links"]
+    answer: 2
+    explanation: "Standard Ethernet uses 1500 bytes for its payload. Jumbo frames are optional, and 64 bytes is the minimum Ethernet frame size, not the MTU."
+  - id: mtu-and-fragmentation-b3
+    level: beginner
+    text: "What happens to a packet larger than the MTU of a link on its path?"
+    options: ["It is fragmented or dropped, depending on the setting", "It is sent faster than other packets", "It is stored in the router's clock", "It is sent to the nearest printer on the same floor, every time it is sent"]
+    answer: 0
+    explanation: "An oversized packet is fragmented when that is allowed, or dropped when the sender sets the don't-fragment flag. Speed, clocks and printers play no part."
+  - id: mtu-and-fragmentation-i1
+    level: intermediate
+    text: "Small web pages load, but large downloads hang. Which cause should you suspect first?"
+    options: ["The browser has too many open tabs and too many extensions running", "Path MTU discovery fails because ICMP is blocked", "The DNS server has the wrong name", "The laptop battery is too low"]
+    answer: 1
+    explanation: "Large packets rely on ICMP messages to find the path MTU. If those are blocked, large packets are dropped while small ones pass."
+  - id: mtu-and-fragmentation-i2
+    level: intermediate
+    text: "Which ICMP message tells a sender to reduce its packet size?"
+    options: ["Echo request, used for the ping command and for checking links", "Redirect, used to change the default route", "Fragmentation needed, sent when a packet is too big", "Time exceeded, used by the traceroute tool"]
+    answer: 2
+    explanation: "A router that cannot forward an oversized packet with the don't-fragment flag set sends this message back. The other messages have different jobs."
+  - id: mtu-and-fragmentation-i3
+    level: intermediate
+    text: "A tunnel adds headers to each packet. What happens to the usable MTU inside the tunnel?"
+    options: ["It grows, because the tunnel adds data", "It stays the same, because the tunnel headers are free of any cost", "It is set to 9000 bytes by the tunnel", "It drops, because tunnel headers take part of each packet"]
+    answer: 3
+    explanation: "Encapsulation headers use part of each packet, so the payload the tunnel can carry shrinks. Lowering the tunnel MTU or clamping the TCP segment size fixes the problem."
+  - id: mtu-and-fragmentation-a1
+    level: advanced
+    text: "Why might lowering the MTU on every host be a poor fix?"
+    options: ["It lowers efficiency, since more packets carry the same data", "It makes the packets easier to read", "It stops broadcast traffic on the segment and the routing tables", "It removes the need for any routing"]
+    answer: 0
+    explanation: "Smaller packets carry more header overhead for the same data, so throughput falls. Routing and broadcast traffic are not changed by MTU size."
+  - id: mtu-and-fragmentation-a2
+    level: advanced
+    text: "Why do some networks clamp the TCP maximum segment size at the edge of a tunnel?"
+    options: ["To make the tunnel faster than the Ethernet network", "To make TCP segments fit the tunnel MTU without relying on ICMP", "To send each TCP segment twice", "To remove the need for port numbers"]
+    answer: 1
+    explanation: "Clamping the TCP maximum segment size makes hosts send smaller segments, so fragmentation and ICMP are not needed. The other options describe effects that do not happen."
+  - id: mtu-and-fragmentation-a3
+    level: advanced
+    text: "What is a key trade-off of fragmentation in the network?"
+    options: ["It makes routers faster because they do less work", "It means every packet arrives in order by design, whatever the path does", "It adds router work, and losing one fragment loses the whole packet", "It removes the need for any header checks"]
+    answer: 2
+    explanation: "Routers must split and reassemble packets, and losing one fragment means the whole packet is lost. Fragmentation does not speed routers, reorder packets or remove headers."

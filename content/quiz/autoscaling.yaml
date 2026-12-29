@@ -1,0 +1,56 @@
+concept: autoscaling
+questions:
+  - id: autoscaling-b1
+    level: beginner
+    text: "What does autoscaling do?"
+    options: ["It adds or removes server capacity as demand changes over time", "It resizes the disk partitions on a single server while it runs", "It converts IPv4 packets into IPv6 packets at the network edge", "It changes the router firmware on a fixed schedule each month"]
+    answer: 0
+    explanation: "Autoscaling changes the number of instances to match demand. Resizing disks, converting packets and scheduled firmware updates are different tasks."
+  - id: autoscaling-b2
+    level: beginner
+    text: "A web tier slows when traffic doubles at lunchtime. Which autoscaling rule suits best?"
+    options: ["Remove servers as soon as the load rises above the target level", "Scale only at midnight when no users are online to see it", "Add servers when average CPU passes a set threshold value", "Turn off scaling and keep the minimum size fixed forever more"]
+    answer: 2
+    explanation: "Adding instances when load passes a threshold responds to the lunchtime surge. Removing servers as load rises, or scaling only at night, works against what the tier needs."
+  - id: autoscaling-b3
+    level: beginner
+    text: "Why do autoscaling groups have a minimum size?"
+    options: ["So the cloud bill always stays under a fixed sum each month", "So there are always enough instances to serve baseline demand", "So the group can run without any load balancer in front", "So each instance is given a permanent public address at boot"]
+    answer: 1
+    explanation: "A minimum keeps enough capacity for normal load and gives time to react to spikes. Billing caps, load balancers and public addresses are separate concerns."
+  - id: autoscaling-i1
+    level: intermediate
+    text: "Scaling takes four minutes to add a server, and traffic jumps in two. What should change?"
+    options: ["Reduce the maximum size so that the group stops growing too fast", "Remove the health check so that new servers join the pool at once", "Set the group to scale down during business hours each day", "Trigger scaling earlier, with headroom for the lag it causes"]
+    answer: 3
+    explanation: "Because new instances take minutes, the rule must act early, with spare capacity to cover the gap. Capping size, dropping health checks or scaling down cannot fix a slow start."
+  - id: autoscaling-i2
+    level: intermediate
+    text: "Autoscaling flaps: servers are added and removed every few minutes. What helps most?"
+    options: ["Add a cooldown and a wider gap between the scale-up and scale-down points", "Make the scale-down threshold equal to the scale-up threshold value", "Remove the minimum size so that the group is allowed to reach zero", "Set the cooldown to zero so that every decision is made faster"]
+    answer: 0
+    explanation: "A cooldown and a gap between thresholds stop the group reacting to every small swing. Equal thresholds and zero cooldown make flapping worse, and removing the minimum removes a safety margin."
+  - id: autoscaling-i3
+    level: intermediate
+    text: "Why is a load balancer's health check important for an autoscaling group?"
+    options: ["It sets the disk size of each new server automatically at boot", "It counts the bytes sent by each server to the billing system", "It stops unhealthy servers receiving traffic and replaces them", "It makes every server answer the same DNS query at the same time"]
+    answer: 2
+    explanation: "Health checks remove failing instances from rotation, and the group can then replace them. Disk sizing, billing counts and DNS answers do not come from health checks."
+  - id: autoscaling-a1
+    level: advanced
+    text: "Why does scaling on average CPU alone sometimes fail?"
+    options: ["Average CPU always reports the same figure for each server in use", "Queues grow while CPU looks moderate, such as during I/O waits", "The platform never reports CPU figures to the scaling rule at all", "Scaling rules can use only memory and disk figures, not CPU ones"]
+    answer: 1
+    explanation: "A tier waiting on disk or network can build a long queue while CPU looks moderate, so CPU misses the load. CPU figures are reported, and scaling rules can use them."
+  - id: autoscaling-a2
+    level: advanced
+    text: "Which metric often gives the best signal for a web tier that is I/O bound?"
+    options: ["Ambient room temperature in the data hall above the racks", "The number of servers that have a public address assigned", "Total disk size reported by each server at its last boot", "Request queue length or latency at the load balancer tier"]
+    answer: 3
+    explanation: "Queue length or latency shows users waiting, which is what an I/O bound tier fails to serve first. Room temperature and disk size do not show demand."
+  - id: autoscaling-a3
+    level: advanced
+    text: "What is the main trade-off of very aggressive autoscaling?"
+    options: ["Higher cost and churn, with more cold starts and less stability", "Lower availability because the group never adds capacity at all", "Slower responses because the load balancer is turned off by it", "Smaller images because every server is short lived and rebuilt"]
+    answer: 0
+    explanation: "Scaling too readily adds cost, churn and cold starts, which can make the service less stable. A group that never adds capacity, or a switched-off load balancer, is a different failure."

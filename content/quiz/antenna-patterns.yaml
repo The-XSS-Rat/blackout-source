@@ -1,0 +1,56 @@
+concept: antenna-patterns
+questions:
+  - id: antenna-patterns-b1
+    level: beginner
+    text: "What does a directional antenna do?"
+    options: ["It makes the radio transmitter put out more power overall in use", "It turns radio waves into electricity to power the device", "It lets the device use a second frequency band at once", "It focuses signal energy in one direction more than others"]
+    answer: 3
+    explanation: "A directional antenna adds no energy. It concentrates the same energy into a narrower beam, so the signal is stronger in one direction and weaker elsewhere. More transmitter power is a different change."
+  - id: antenna-patterns-b2
+    level: beginner
+    text: "A Wi-Fi access point covers one room well but not the far end of a long hall. Which antenna suits a long narrow hall?"
+    options: ["A directional panel aimed along the whole length of the long hall", "An omnidirectional antenna pointed straight up at the ceiling tiles", "A metal box placed around the access point to hold the signal in", "A longer cable between the access point and the network switch"]
+    answer: 0
+    explanation: "A panel aimed down the hall sends most of its energy along the space that needs cover. Pointing an omnidirectional antenna at the ceiling wastes energy, and a metal box or a longer cable does not shape coverage."
+  - id: antenna-patterns-b3
+    level: beginner
+    text: "What is an omnidirectional antenna?"
+    options: ["An antenna that only sends in one fixed direction at a time", "An antenna that radiates roughly evenly around a horizontal plane", "An antenna that can receive signals but is unable to transmit them", "An antenna that uses no radio energy at all to carry data"]
+    answer: 1
+    explanation: "An omnidirectional antenna spreads its energy roughly evenly around one plane, which suits general coverage. A one-direction antenna is directional, and antennas transmit as well as receive."
+  - id: antenna-patterns-i1
+    level: intermediate
+    text: "A link between two buildings uses high-gain dish antennas. Which fault is most likely if the link drops in strong wind?"
+    options: ["The cable to the switch has too many splices in one run", "The DHCP lease time is set too short for the building", "The dishes have moved and the beam now misses the far dish", "The switch is running a newer firmware version than before"]
+    answer: 2
+    explanation: "A narrow beam can miss the far dish after a small movement, so the link drops in wind. Splices, lease times and firmware do not depend on the wind."
+  - id: antenna-patterns-i2
+    level: intermediate
+    text: "Why can a high-gain antenna make coverage worse for clients close to it?"
+    options: ["Its narrow beam leaves nearby clients outside the main signal lobe", "Its gain cuts the transmit power below what clients need to hear", "It removes the need for any channel planning across the site", "It makes every client fall back to slower modulation at all distances"]
+    answer: 0
+    explanation: "A narrow main lobe can leave nearby clients in a side lobe or behind the antenna, where the signal is weak. Gain does not reduce transmit power, and channel planning is still needed."
+  - id: antenna-patterns-i3
+    level: intermediate
+    text: "A site survey shows dead spots behind a metal cabinet. What is the best first step?"
+    options: ["Disable the 5 GHz band across the whole building for the day", "Move the access point or aim its antenna to cover the dead gap", "Replace every cable in the building with fibre before testing", "Turn off the channel plan so that clients pick their own channels"]
+    answer: 1
+    explanation: "Moving the access point or aiming its antenna is the direct fix for a dead spot behind an obstacle. Disabling a band, changing cabling or letting clients pick channels does not fill the gap."
+  - id: antenna-patterns-a1
+    level: advanced
+    text: "Why does an antenna's gain figure not give a free boost to range in every direction?"
+    options: ["Gain is measured in volts and cannot be compared with range at all", "Antennas with gain must be used with a much shorter cable run", "Gain applies only to receive and never to transmit the signal", "Gain only moves energy, so it grows one way and shrinks others"]
+    answer: 3
+    explanation: "Gain redistributes the same energy into a pattern, so a boost in one direction is paid for elsewhere. Gain is not measured in volts, applies to transmit as well as receive, and does not depend on cable length."
+  - id: antenna-patterns-a2
+    level: advanced
+    text: "For a simple vertical dipole, where is radiated energy weakest?"
+    options: ["Energy is radiated most along the length of the element", "The element radiates the same in every direction in space", "Energy is radiated least along the length of the element", "The element stops radiating when it is mounted vertically"]
+    answer: 2
+    explanation: "A dipole radiates least along the line of its element, so the ends have nulls. Mounting it vertically does not stop radiation, and the pattern is not even in all directions."
+  - id: antenna-patterns-a3
+    level: advanced
+    text: "Why must two directional antennas on a point-to-point link be aligned carefully?"
+    options: ["A narrow beam can miss the far end after small movements", "Their signal is weaker unless both sit on the same floor", "Aligned antennas stop working in wind above a set speed", "Their cable length must match the other dish exactly"]
+    answer: 0
+    explanation: "Narrow beams need precise aiming, so small shifts can take the signal off the far end. Floor level, wind and cable length do not change where the beam points."

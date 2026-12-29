@@ -1,0 +1,56 @@
+concept: traffic-shaping
+questions:
+  - id: traffic-shaping-b1
+    level: beginner
+    text: "What is traffic shaping?"
+    options: ["Drawing diagrams of how a network is built", "Controlling the rate at which traffic is sent", "Measuring the length of each cable in the network closet", "Choosing the colour of the network labels"]
+    answer: 1
+    explanation: "Shaping delays and smooths traffic so that it fits a set rate. Diagrams, cable lengths and labels are not part of traffic control."
+  - id: traffic-shaping-b2
+    level: beginner
+    text: "When a shaped link is full, what happens to the extra packets?"
+    options: ["They are sent at once, over the limit", "They jump to a second, hidden cable that nobody can see", "They are removed from the network forever", "They wait in a queue until they can be sent"]
+    answer: 3
+    explanation: "A shaper buffers the extra packets and sends them at the set rate, so they wait rather than vanish. Sending over the limit or dropping them are different behaviours."
+  - id: traffic-shaping-b3
+    level: beginner
+    text: "Why give voice calls priority over bulk file copies on a busy link?"
+    options: ["Calls are sensitive to delay, so they need to go first", "Calls use more bytes than file copies, so they need more room", "Files cannot be sent on a busy link at all", "Priority makes the cable carry more light"]
+    answer: 0
+    explanation: "Voice breaks up when packets wait too long, while a file copy only takes longer. The other options are not true of traffic or cables."
+  - id: traffic-shaping-i1
+    level: intermediate
+    text: "A backup fills a link at full rate, and a voice call starts to stutter. What is the most useful fix?"
+    options: ["Turn the voice call off until the backup ends", "Ask the backup to run slower at night only and rest by day", "Give voice traffic a priority queue and shape the backup", "Replace the desk phones with a newer model"]
+    answer: 2
+    explanation: "A priority queue for voice and a rate limit on the bulk flow keep voice packets moving. The other fixes do not change how the link treats the two kinds of traffic."
+  - id: traffic-shaping-i2
+    level: intermediate
+    text: "Two customers share a link, and one of them fills it. Which control keeps the other fair?"
+    options: ["Remove the second customer's network card", "Turn off all queues on the link and let everyone share", "Fair queueing or a per-customer rate limit", "Ask the first customer to upload at night"]
+    answer: 2
+    explanation: "Per-customer limits or fair queueing stop one flow taking the whole link. Removing cards or queues makes the problem worse, and asking politely is not a control."
+  - id: traffic-shaping-i3
+    level: intermediate
+    text: "Why does a shaper often need a buffer?"
+    options: ["To stop packets reaching the destination", "To hold packets briefly so the output matches the set rate", "To store the routing table for each router", "To count the bytes sent by each user for the monthly bill and report"]
+    answer: 1
+    explanation: "Bursts arrive faster than the set rate, so the shaper holds the excess for a short time. A buffer does not stop packets, store routes or count bytes."
+  - id: traffic-shaping-a1
+    level: advanced
+    text: "Why can a shaper with a very deep buffer hurt interactive traffic?"
+    options: ["It removes all packets from the queue", "It makes the link run faster than its physical speed", "It stops the routers from forwarding any data", "It adds delay, so keystrokes and calls lag"]
+    answer: 3
+    explanation: "A deep queue holds packets for longer, so latency grows even when nothing is lost. A buffer does not raise physical speed or stop forwarding."
+  - id: traffic-shaping-a2
+    level: advanced
+    text: "How does shaping differ from policing?"
+    options: ["Policing delays packets while shaping drops them, and both use the same queue for traffic", "Shaping and policing are the same thing with two names", "Shaping delays excess packets to fit a rate, while policing drops packets over it", "Policing sets the speed of the cable, shaping sets its colour"]
+    answer: 2
+    explanation: "A shaper queues the excess so it can be sent later, while a policer drops what goes over the rate. The other options swap the two or describe unrelated settings."
+  - id: traffic-shaping-a3
+    level: advanced
+    text: "Why set the shaping rate below the physical link speed?"
+    options: ["It leaves headroom so queues stay short and delay stays low", "It makes the physical link run at a lower voltage", "It stops the cable from carrying any data at all", "It allows the router to forget its neighbours and restart its queues"]
+    answer: 0
+    explanation: "A rate below line speed keeps the queue from filling, so delay stays low. The other options describe changes that a rate limit does not cause."

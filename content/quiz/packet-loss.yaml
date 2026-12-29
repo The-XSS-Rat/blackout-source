@@ -1,0 +1,56 @@
+concept: packet-loss
+questions:
+  - id: packet-loss-b1
+    level: beginner
+    text: "What is packet loss?"
+    options: ["Packets that arrive out of order and are put back in sequence by the receiver", "Packets sent across a network that never arrive at their destination", "A fall in the voltage supplied to a network switch in the cabinet", "The time it takes for a reply to come back from a server on the network"]
+    answer: 1
+    explanation: "Packet loss means some packets that were sent never arrive. Out-of-order delivery and round-trip time are different measures."
+  - id: packet-loss-b2
+    level: beginner
+    text: "A file download is slow on a link with a little loss. Why?"
+    options: ["The file is stored on a slow disk at the far end of the link", "The DNS server holds the file back until it has been checked fully", "The router has run out of IP addresses for the whole session", "TCP resends the lost packets and slows its sending rate for a while"]
+    answer: 3
+    explanation: "TCP treats loss as a sign of congestion, resends the missing data and reduces its rate. Disk speed, DNS and addressing do not cause this pattern."
+  - id: packet-loss-b3
+    level: beginner
+    text: "Which tool is commonly used to check loss to a host?"
+    options: ["Ping, which counts the replies that do not come back", "A calendar app that shows the next meeting on the screen", "A photo editor that resizes images for the company website", "A spreadsheet that totals the rows of a table in a report"]
+    answer: 0
+    explanation: "Ping sends echo requests and shows which replies are missing, which gives a loss percentage. The other tools have no link to network traffic."
+  - id: packet-loss-i1
+    level: intermediate
+    text: "Video calls freeze every few seconds, and a ping shows 3 percent loss. What is the next step?"
+    options: ["Buy a faster internet plan without checking where the loss starts", "Turn off the camera for all calls on the whole network", "Test each hop along the path to find where the loss starts", "Restart every laptop in the building one after another"]
+    answer: 2
+    explanation: "Testing hop by hop shows where loss begins, so you can fix that link. A faster plan or a restart does not address a fault on the path."
+  - id: packet-loss-i2
+    level: intermediate
+    text: "Why does loss hurt a live video stream more than a file download?"
+    options: ["Video uses fewer packets than a file of the same length does", "A live stream cannot wait for resends, so the picture stalls", "Files always use a faster port number than video streams use", "Downloads are stored twice on the disk as they arrive from the server"]
+    answer: 1
+    explanation: "Live media needs data in time, so late resends cause stalls. A file download can wait for resends and simply take longer. Port numbers and disk copies are not the reason."
+  - id: packet-loss-i3
+    level: intermediate
+    text: "A tester sees 1 percent loss on a Wi-Fi link only at peak hours. Which is the most likely cause?"
+    options: ["The DNS names are too long for the resolver to handle", "The subnet mask is written in the wrong order in the config", "The switch fans are too quiet to be heard in the room", "Congestion or interference on the wireless link at busy times"]
+    answer: 3
+    explanation: "A fault that appears at peak times points to load or interference. Name length, mask order and fan noise do not cause loss."
+  - id: packet-loss-a1
+    level: advanced
+    text: "Why can a few percent of loss cut TCP throughput much more than the percentage suggests?"
+    options: ["TCP cuts its sending rate after each loss, so throughput falls sharply", "TCP ignores lost packets and keeps sending the rest at full speed", "Loss only damages the header, so the payload of the packet is untouched", "Loss makes the sending window grow, which speeds up the whole transfer"]
+    answer: 0
+    explanation: "Loss triggers congestion control, which shrinks the sending window, and recovery is slow on long paths. Ignoring loss, header-only damage and a growing window are all wrong."
+  - id: packet-loss-a2
+    level: advanced
+    text: "Why is it hard to find where loss happens using only end host counters?"
+    options: ["End hosts count every lost packet on every hop of the path", "Switches always report each dropped frame back to the sending host", "Loss can happen at any hop, and end counters may not show which one", "The sending host is the only place on the whole path where loss can happen"]
+    answer: 2
+    explanation: "Loss may happen at any hop, and endpoints only see missing data, not where it was dropped. Hosts do not count drops on remote hops, and switches do not report every drop."
+  - id: packet-loss-a3
+    level: advanced
+    text: "Why does retransmission make loss worse on a link that is already full?"
+    options: ["Retransmitted packets are always smaller than the originals that were sent", "Resends add load to a link that is already full, so more packets are lost", "Resends stop TCP from counting the data that was lost on the way", "Resends move the traffic onto a faster link automatically by themselves"]
+    answer: 1
+    explanation: "On a full link, resends join the queue and cause more drops, which feeds further resending. Resend size and automatic link changes do not help."

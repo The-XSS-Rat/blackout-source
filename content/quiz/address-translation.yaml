@@ -1,0 +1,56 @@
+concept: address-translation
+questions:
+  - id: address-translation-b1
+    level: beginner
+    text: "What does network address translation do?"
+    options: ["It rewrites addresses so many private hosts can share one public address", "It turns IPv6 addresses into IPv4 for every device on the site", "It gives each device its own permanent public address", "It converts domain names into hardware addresses on the local area network"]
+    answer: 0
+    explanation: "NAT rewrites addresses at the edge, so private hosts can share one public address. Giving every device its own public address is the opposite of what NAT does."
+  - id: address-translation-b2
+    level: beginner
+    text: "Why can a home router serve many devices with one public IPv4 address?"
+    options: ["Each device is given its own copy of the public address by the ISP", "The ISP sends a separate address for each cable run", "Port numbers tell the router which device each reply belongs to", "The public address changes for every web page visited"]
+    answer: 2
+    explanation: "The router records each outgoing connection with its port number, then uses that record to send each reply to the right device. Copies of one address are not made, and the address does not change per page."
+  - id: address-translation-b3
+    level: beginner
+    text: "What is a private IPv4 address?"
+    options: ["An address that only works with a paid plan from the provider", "An address from a reserved range that is not routed on the internet", "An address that the router keeps hidden from every other device", "An address that changes each time the device restarts or reconnects"]
+    answer: 1
+    explanation: "Private ranges are reserved for local networks and are not routed on the public internet, so translation is needed to reach outside. An address that changes on restart is a dynamic address, which is a different idea."
+  - id: address-translation-i1
+    level: intermediate
+    text: "A client behind NAT can reach a web server, but the server cannot start a connection to the client. Which is the most likely reason?"
+    options: ["The web server has no DNS record for its own name", "The client is using plain HTTP and not a newer protocol", "The client has a faster link than the server, which sits in the cloud", "The NAT device keeps no entry for unsolicited inbound traffic"]
+    answer: 3
+    explanation: "NAT tables hold entries for connections started from inside, so an unsolicited packet from outside has no match and is dropped. A DNS record or link speed would not change that."
+  - id: address-translation-i2
+    level: intermediate
+    text: "An ISP runs out of public IPv4 addresses. Which change lets more customers connect without buying more address blocks?"
+    options: ["Carrier-grade NAT shares one address between many customers", "Every customer is handed a second public IPv4 address for free", "Routers switch to longer subnet masks on every LAN segment", "DNS caches at the ISP are made larger than before today"]
+    answer: 0
+    explanation: "Carrier-grade NAT lets many customers share public addresses, which stretches the supply. A second address per customer uses more of the scarce stock, and larger DNS caches do not create addresses."
+  - id: address-translation-i3
+    level: intermediate
+    text: "A company has a few public IPv4 addresses but many staff. Which set-up suits outbound web access?"
+    options: ["Give each laptop a public address and leave every port open to the web", "Put each staff member on their own public address with a static route", "Use NAT at the edge so many private hosts share a few public addresses", "Turn off addressing entirely and rely on domain names for each device"]
+    answer: 2
+    explanation: "Outbound NAT at the edge lets many private hosts share a few public addresses, which fits a site with more staff than addresses. Giving each laptop a public address wastes scarce space and leaves every port reachable."
+  - id: address-translation-a1
+    level: advanced
+    text: "Why do some online services struggle with carrier-grade NAT?"
+    options: ["They make every connection faster by caching data in the middle of the network path", "Many customers share one address, so limits and logs keyed on it hit the wrong user", "They remove the need for port numbers in any protocol on the network", "They stop routers from forwarding IPv4 packets across the boundary"]
+    answer: 1
+    explanation: "When many customers share one public address, rate limits and logs keyed on that address can affect the wrong customer. Speed and port numbers are not the issue."
+  - id: address-translation-a2
+    level: advanced
+    text: "Why should an organisation release public addresses it no longer uses?"
+    options: ["The ISP removes unused addresses from every router on its network", "The address cannot be reassigned until the device has restarted", "Unused addresses cause routing loops in the table of every router", "Public addresses are scarce and are often charged for while held"]
+    answer: 3
+    explanation: "Public IPv4 space is limited and providers often charge for each address held, so idle ones waste money. Routing loops and restarts are not caused by holding an unused address."
+  - id: address-translation-a3
+    level: advanced
+    text: "A NAT device's port pool is nearly full. Which step is the best first move?"
+    options: ["Add public addresses to the pool to widen the port space", "Turn off DNS on the hosts so fewer ports are needed", "Change the subnet mask to a /8 on every host behind the device", "Lower the MTU on the internet link to fit more sessions"]
+    answer: 0
+    explanation: "Each public address offers tens of thousands of ports, so adding addresses widens the pool. Turning off DNS, changing masks or lowering the MTU does not create more ports."

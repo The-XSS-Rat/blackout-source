@@ -1,0 +1,56 @@
+concept: packet-capture
+questions:
+  - id: packet-capture-b1
+    level: beginner
+    text: "What does a packet capture record?"
+    options: ["A count of how many users are logged on to a server", "The power use of each switch in a rack over one full day", "Copies of the frames that pass across a network interface", "The list of all the domain names a company owns and renews"]
+    answer: 2
+    explanation: "A packet capture saves the frames seen on a link so you can read them, layer by layer. Power use, user counts and domain lists come from other tools."
+  - id: packet-capture-b2
+    level: beginner
+    text: "A host sends a request but gets no reply. Why might a capture help?"
+    options: ["It shows whether the request left the host and whether a reply came back", "It makes the remote server send a reply faster than before", "It changes the host's IP address to a free one on the subnet", "It fixes the cable speed setting automatically on the switch port at once"]
+    answer: 0
+    explanation: "The capture shows the frames on the wire, so you can see whether the request left and whether anything came back. It does not change the server, the addresses or the cable settings."
+  - id: packet-capture-b3
+    level: beginner
+    text: "Which of these is a packet capture tool?"
+    options: ["Notepad, the simple text editor that comes with Windows", "Calendar, the diary app that shows your meetings each day", "Calculator, the sums app for quick arithmetic", "Wireshark, a packet analyser"]
+    answer: 3
+    explanation: "Wireshark is a packet analyser that records and decodes frames. The other three are ordinary desktop applications with no link to network traffic."
+  - id: packet-capture-i1
+    level: intermediate
+    text: "A capture shows a client's first TCP packet but no reply from the server. What should you check next?"
+    options: ["Upgrade the client's web browser to the newest version available", "Check the path and whether the server port is listening", "Replace the client's keyboard and mouse with a new set", "Ask the user to restart the printer on the floor below"]
+    answer: 1
+    explanation: "No reply means the packet may not arrive, or the service may not be listening, so check the route and the port. Browser versions, keyboards and printers do not affect the handshake."
+  - id: packet-capture-i2
+    level: intermediate
+    text: "Why is a capture taken at more than one point on a path useful?"
+    options: ["Each capture gives the host a different IP address for testing", "It makes the traffic travel faster through the cable between devices", "It shows where a packet goes missing along the path between two points", "It deletes duplicate frames on the switch automatically during the test"]
+    answer: 2
+    explanation: "Comparing captures on either side of a device shows where frames are lost or changed. Captures do not change addresses, speed or stored frames."
+  - id: packet-capture-i3
+    level: intermediate
+    text: "A capture on a busy link produces a very large file. What is a common fix?"
+    options: ["Use a capture filter so that only the traffic you need is saved to the file", "Restart the PC every morning so the old capture file is cleared from the disk entirely", "Replace the cable, since a large file shows a broken cable", "Pad each frame so the file is easier to split into parts"]
+    answer: 0
+    explanation: "Storing every frame fills the disk quickly, so a capture filter should keep only the hosts or ports you need. Restarting or replacing cables does not change what is stored."
+  - id: packet-capture-a1
+    level: advanced
+    text: "Why can a capture on a switched network miss frames that the host sends to others?"
+    options: ["The switch delays frames so that captures always arrive late", "Captures never work on switched networks at any speed or setting", "The host cannot see its own frames because of its network driver", "A switch sends unicast frames only to the ports that need them, so a plain port misses others"]
+    answer: 3
+    explanation: "On a switch, a normal port only sees traffic for itself, so you need a mirror port to see more. Switches do not add delay, and hosts do see their own frames."
+  - id: packet-capture-a2
+    level: advanced
+    text: "Why might a capture show many TCP retransmissions while the local interface shows almost no errors?"
+    options: ["The interface counters always count every retransmission on the wire", "Loss may happen further along the path, beyond this link and this host", "Retransmissions only happen on the local laptop and never on the wider network", "The capture itself added the retransmissions to the traffic it recorded"]
+    answer: 1
+    explanation: "A local interface can look clean while loss happens on a later hop, which only captures further along reveal. Retransmissions come from the TCP stacks at each end, not from the capture."
+  - id: packet-capture-a3
+    level: advanced
+    text: "When is a capture a poor first step in fault finding?"
+    options: ["When a quick ping or link light check would answer the question sooner", "When you need to see the exact order of the TCP handshake packets", "When you need to confirm whether a DNS reply arrived at the host", "When two hosts exchange frames and you need the detail of each one"]
+    answer: 0
+    explanation: "Captures take time to read, so simple checks come first. The other three are cases where seeing the frames is exactly what you need."

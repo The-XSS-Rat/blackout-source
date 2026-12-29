@@ -1,0 +1,56 @@
+concept: routing-black-holes
+questions:
+  - id: routing-black-holes-b1
+    level: beginner
+    text: "What is a routing black hole?"
+    options: ["A cable that carries only broadcast traffic from the office switches to hosts", "A place where traffic is silently dropped because no route leads on", "A router that is faster than its neighbours", "A subnet that has no DHCP server at all"]
+    answer: 1
+    explanation: "A black hole is a point where packets go in and never come out, because no route leads onward. The other options describe a cable type, a fast router and a missing service, none of which is a black hole."
+  - id: routing-black-holes-b2
+    level: beginner
+    text: "A router keeps advertising a network it can no longer reach. What do users see?"
+    options: ["The network grows larger and faster", "Their hosts get new addresses automatically", "The router sends a warning to every switch on the floor and waits for their replies", "Packets for that network are lost and users see timeouts"]
+    answer: 3
+    explanation: "The router still claims the path works, so traffic is sent and lost, and applications wait until they time out. The other options describe effects that the advertisement does not cause."
+  - id: routing-black-holes-b3
+    level: beginner
+    text: "What is a good first step when you suspect a black hole?"
+    options: ["Trace the path hop by hop to find where replies stop", "Restart every switch in the building and then check whether the users are happy", "Change the subnet mask on every host", "Turn off the network monitoring system"]
+    answer: 0
+    explanation: "Tracing the path shows the last hop that still gets replies, which points to the router that lacks a route. Restarting switches or changing masks guesses at the cause and clears away the evidence."
+  - id: routing-black-holes-i1
+    level: intermediate
+    text: "Pings to a remote range fail. The next router answers, but traceroute stops at its neighbour. Where do you look first?"
+    options: ["The screen brightness on the support laptop, which has been flickering all week", "The cable colour on the office patch panel", "The routing table on the neighbour, for a route to that range", "The printer queue on the second floor"]
+    answer: 2
+    explanation: "If the neighbour has no route for the destination, it drops the packets silently. The other options have nothing to do with how packets are forwarded."
+  - id: routing-black-holes-i2
+    level: intermediate
+    text: "A router learns a route from a neighbour whose own path onward has failed. What can happen?"
+    options: ["The route is always corrected by DNS", "The router keeps forwarding into a dead end", "The subnet mask grows to match the failure in every router along the path", "The router stops forwarding all traffic"]
+    answer: 1
+    explanation: "If the advertisement is not withdrawn when the path breaks, traffic keeps flowing into a dead end. DNS and subnet masks do not repair routing."
+  - id: routing-black-holes-i3
+    level: intermediate
+    text: "Which step helps prevent a black hole after a link fails?"
+    options: ["Keep old routes in place for as long as possible, even when their next hop is gone", "Turn off the link's logging to save disk space", "Give each host a larger subnet mask", "Withdraw the advertised route as soon as the next hop is unreachable"]
+    answer: 3
+    explanation: "Removing a route once its next hop is gone stops traffic being sent into a dead end. Keeping stale routes or changing masks leaves the black hole in place."
+  - id: routing-black-holes-a1
+    level: advanced
+    text: "Why are black holes harder to spot than routing loops?"
+    options: ["Packets vanish quietly, so the fault looks like slowness or timeouts", "Black holes always generate loud error messages that point straight at the faulty device", "Loops never affect a single host", "Black holes only happen on wireless networks"]
+    answer: 0
+    explanation: "A black hole gives no clear signal, so users see timeouts rather than an error from the faulty device. The other options are either false or unrelated to black holes."
+  - id: routing-black-holes-a2
+    level: advanced
+    text: "Why should a route be withdrawn when its next hop fails, rather than kept in the table?"
+    options: ["Withdrawn routes reduce the size of the router's memory and speed up every lookup", "Routers only accept routes that are never withdrawn", "Keeping it sends traffic into a dead end that looks like a slow path", "Keeping it makes the next hop reply faster"]
+    answer: 2
+    explanation: "A stale route keeps sending traffic that cannot arrive, and the sender cannot tell that from a slow path. Withdrawing it lets the router choose a working alternative."
+  - id: routing-black-holes-a3
+    level: advanced
+    text: "Which design choice reduces the damage from a black hole?"
+    options: ["One long chain of routers with no alternatives", "Redundant paths with routing that detects failure and withdraws bad routes", "A single default route with no backup", "Static routes that never change, whatever happens to the links or the devices beside them"]
+    answer: 1
+    explanation: "Redundant paths plus fast failure detection let the network move traffic away from a broken route. Single chains or fixed routes leave no route around the fault."

@@ -1,0 +1,56 @@
+concept: maintenance-windows
+questions:
+  - id: maintenance-windows-b1
+    level: beginner
+    text: "What is a maintenance window?"
+    options: ["A glass panel in a server room", "A set time when planned work can disrupt a service", "A rule that blocks all changes at weekends", "A tool that measures how fast a link is"]
+    answer: 1
+    explanation: "A maintenance window is a planned slot for work that may cause an outage. It is agreed in advance so users know when to expect it."
+  - id: maintenance-windows-b2
+    level: beginner
+    text: "Why tell users about a planned window in advance?"
+    options: ["So they can stop using the service for good", "So the provider can charge more for the work", "So people can plan around the expected outage", "So the work is done without any record kept"]
+    answer: 2
+    explanation: "Advance notice lets users plan around an expected outage. Charges and missing records are not what notice is for."
+  - id: maintenance-windows-b3
+    level: beginner
+    text: "What is a maintenance overrun?"
+    options: ["A window that finishes early and saves money", "A test that runs twice without an error", "A notice sent to users a year in advance", "Work that runs past its planned end time"]
+    answer: 3
+    explanation: "An overrun is work that goes beyond its window, which can extend an outage. An early finish and an advance notice are not overruns."
+  - id: maintenance-windows-i1
+    level: intermediate
+    text: "Two of your internet lines use one provider, and that provider plans maintenance on both at once. What should you have checked earlier?"
+    options: ["That your two lines do not rely on one provider's network path", "The speed of the office router's wireless antennas", "The colour of the cables in the comms cupboard", "The number of staff who use the printer and the scanner each week"]
+    answer: 0
+    explanation: "Lines that share a provider or a route can go down together. Checking the provider's notices and choosing separate paths avoids that."
+  - id: maintenance-windows-i2
+    level: intermediate
+    text: "A provider notice lists work on a line from 22:00 to 02:00. What should you do?"
+    options: ["Ignore it, since the work will finish before users arrive", "Check the notice, plan the fallback and tell users", "Cancel the work with the provider by email", "Move the office to a new building that night"]
+    answer: 1
+    explanation: "Read the notice, prepare the way back and warn users before the window. Ignoring a notice leaves you unprepared."
+  - id: maintenance-windows-i3
+    level: intermediate
+    text: "Work in a window is almost finished at the planned end, but the way back is not tested. What is the sound choice?"
+    options: ["Keep working until the work is perfect, however late", "Skip the fallback because the work is nearly done", "Start the way back inside the window, on time", "Delay the start of the window to finish first"]
+    answer: 2
+    explanation: "Start the way back on time so the service returns inside the window, even if the work is nearly done. Working on past the window or skipping the fallback leaves users without service."
+  - id: maintenance-windows-a1
+    level: advanced
+    text: "Why might a maintenance plan include a go or no-go check before the window opens?"
+    options: ["So the change can be done without any notes or any records of the work", "So the team can avoid writing a rollback plan", "So the provider can switch off the notice", "So the team confirms backups, staff and rollback before starting"]
+    answer: 3
+    explanation: "A go or no-go check confirms the prerequisites before the window opens, so a risky change can be stopped early. The other options describe steps that weaken the plan."
+  - id: maintenance-windows-a2
+    level: advanced
+    text: "Why is a fallback plan that has never been tested risky?"
+    options: ["It may fail in the window, when the first try has already gone wrong", "It makes the provider's notice invalid", "It uses too little memory on the router", "It stops the maintenance from being recorded in the change log and the ticket"]
+    answer: 0
+    explanation: "An untested fallback may not work when it is needed, and the service may stay down. The other options have no link to how a rollback behaves."
+  - id: maintenance-windows-a3
+    level: advanced
+    text: "What trade-off comes with a longer maintenance window?"
+    options: ["Shorter outages but a higher chance of missing users' work", "More time for the change, but a longer outage for users", "Lower cost but no way to roll back", "Fewer notices but more staff needed"]
+    answer: 1
+    explanation: "A longer window gives room to finish safely, but users are offline for longer. A shorter window cuts that cost but leaves less time for problems."

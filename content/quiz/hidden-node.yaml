@@ -1,0 +1,56 @@
+concept: hidden-node
+questions:
+  - id: hidden-node-b1
+    level: beginner
+    text: "What is the hidden node problem in Wi-Fi?"
+    options: ["A device that cannot be seen on the network because its name field is left blank entirely", "A wireless link that uses an address that nobody has configured on the segment", "Two clients reach the access point but cannot hear each other, so they collide there", "A client that is switched off but still shows on the access point's list of devices"]
+    answer: 2
+    explanation: "Clients out of each other's range cannot sense the other's transmission, so both may send at once and collide at the access point. The other options describe naming or listing faults, not radio range."
+  - id: hidden-node-b2
+    level: beginner
+    text: "Why do two clients collide in the hidden node case?"
+    options: ["Each client senses a quiet channel and sends, unaware the other is already transmitting", "The access point forwards each frame to both clients at once without any queue or delay at all", "Both clients ask the router for a new address at the same moment", "Both clients use the same MAC address for their frames on the channel"]
+    answer: 0
+    explanation: "Each client checks the channel and hears nothing, because the other client is out of its range. The other options describe queuing, addressing or DHCP events that do not cause the collision."
+  - id: hidden-node-b3
+    level: beginner
+    text: "What does RTS/CTS do in Wi-Fi?"
+    options: ["It changes the channel width to match the distance between the clients on the floor", "It checks the cable for breaks before each frame is sent over the link", "It sends the current time to every device on the network at once", "The sender asks for the channel and the AP grants it, so others hold back"]
+    answer: 3
+    explanation: "RTS and CTS messages reserve the channel for one exchange, which warns hidden clients to wait. The other options describe width changes, cable tests or time sync, which RTS/CTS does not do."
+  - id: hidden-node-i1
+    level: intermediate
+    text: "Two laptops on opposite sides of a room lose frames when both send to an access point. What is the most likely cause?"
+    options: ["The laptops share one IP address, so the access point drops both sets of frames", "They cannot hear each other, so they transmit at the same time and collide", "The access point is set to a channel that no laptop supports at all", "The laptops are running the same version of their browser at the same time"]
+    answer: 1
+    explanation: "Laptops that cannot hear each other send without warning and collide at the access point. The other options describe addressing or version issues that do not cause collisions."
+  - id: hidden-node-i2
+    level: intermediate
+    text: "Which feature reduces hidden node collisions for large frames?"
+    options: ["A longer lease time on the DHCP server that serves the wireless clients", "A higher brightness setting on the access point's status light", "RTS/CTS, which reserves the channel before a large frame is sent", "A shorter cable between the access point and the switch on the floor"]
+    answer: 2
+    explanation: "RTS/CTS reserves the channel, so hidden clients hold back during a large exchange. The other options are settings that do not affect collisions on the air."
+  - id: hidden-node-i3
+    level: intermediate
+    text: "Why might you not switch on RTS/CTS for every frame?"
+    options: ["It adds overhead to every exchange, so use it mainly for large frames", "It turns off the access point's radio for ten seconds each time it is used", "It blocks all wireless clients from roaming between access points while active", "It removes the need for any channel plan in an office with many access points"]
+    answer: 0
+    explanation: "The handshake costs airtime, so it pays off mainly for large frames where a collision is costly. The other options describe radio shutdowns, roaming limits or planning changes that RTS/CTS does not cause."
+  - id: hidden-node-a1
+    level: advanced
+    text: "What is the trade-off of RTS/CTS?"
+    options: ["It removes the hidden node problem entirely, with no overhead for any exchange on the channel", "It increases collisions but makes every frame faster to send across the link", "It stops clients from hearing the access point at all, which speeds up the link", "It cuts collisions for large frames, but the handshake adds delay and airtime"]
+    answer: 3
+    explanation: "RTS/CTS protects large frames at the price of extra delay and airtime. The other options claim zero overhead, more collisions or deafness that the feature does not bring."
+  - id: hidden-node-a2
+    level: advanced
+    text: "Why is the hidden node problem harder to manage in a large Wi-Fi network with many access points?"
+    options: ["Large networks use only one channel, so nobody can hear the others on the air", "Clients in nearby cells on one channel can be hidden from each other", "Large networks have fewer clients, so collisions never occur in practice at all", "Large networks disable carrier sensing, which hides every collision from the access points"]
+    answer: 1
+    explanation: "Nearby cells that reuse a channel create more pairs of clients that cannot hear each other but can still interfere. The other options describe single-channel use, fewer clients or disabled sensing, none of which holds."
+  - id: hidden-node-a3
+    level: advanced
+    text: "Why does moving the access point closer to clients not always remove hidden nodes?"
+    options: ["Access points only hear clients that are very close to them, so distance matters little otherwise", "Closer access points always lose the signal from clients that sit at the far end", "Two clients on opposite sides of a large room may still be out of range of each other", "Clients always hear each other through the access point, so their distance does not matter"]
+    answer: 2
+    explanation: "Hidden nodes depend on the clients' range from each other, not only on their range from the access point. The other options describe signal rules that do not match how radio behaves."

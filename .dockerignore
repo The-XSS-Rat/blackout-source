@@ -1,0 +1,11 @@
+node_modules
+dist
+test-results
+.git
+.superpowers
+docs
+tests
+sim
+scripts
+*.md
+.env*

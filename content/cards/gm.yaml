@@ -1,0 +1,1080 @@
+# Game Master cards: the outage and its faults. Ids are stable keys stored in collections and decks (docs/THEME.md); names and text are what people see.
+- id: broadcast-storm
+  name: Broadcast Storm
+  side: gm
+  kind: snag
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Floods a network with messages meant for everyone until nothing else fits.
+  teaches: A broadcast reaches every device in its domain. Smaller domains keep one noisy device from bothering all.
+  ref: IEEE 802.1D
+  concept: broadcast-domains
+- id: shut-down-ports
+  name: Shut-Down Ports
+  side: gm
+  kind: snag
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 15]
+  duration: 3
+  does: Leaves switch ports disabled, so whatever you plug in stays silent.
+  teaches: A port can be down on purpose or because of a fault. Its status line tells you which.
+  ref: IEEE 802.3
+  concept: interface-troubleshooting
+- id: stale-mac-table
+  name: Stale MAC Table
+  side: gm
+  kind: snag
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [0, 15]
+  duration: 3
+  does: Lets a switch keep sending frames to the port where a device used to be.
+  teaches: A switch learns which address lives on which port and forgets it after a while, five minutes by default on many models.
+  ref: IEEE 802.1D
+  concept: mac-address-tables
+- id: cache-stampede
+  name: Cache Stampede
+  side: gm
+  kind: snag
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  snagPower: [11, 34]
+  duration: 3
+  does: Lets a popular page expire, so thousands of requests hit the server at the same moment.
+  teaches: Serving the old copy while one request fetches a new one keeps the crowd away from the server.
+  ref: RFC 5861
+  concept: http-caching
+- id: exhausted-address-pool
+  name: Exhausted Address Pool
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  snagPower: [11, 34]
+  duration: 4
+  does: Uses up all addresses, so new devices get none.
+  teaches: Long leases on a busy guest network keep addresses for devices that left hours ago.
+  ref: RFC 2131
+  concept: dhcp-leases
+- id: crowded-channel
+  name: Crowded Channel
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 25]
+  duration: 4
+  does: Puts all the neighbours on the same Wi-Fi channel.
+  teaches: Devices on one channel wait for each other, so more networks mean less time for each.
+  ref: IEEE 802.11
+  concept: wifi-channel-planning
+- id: regional-outage
+  name: Regional Outage
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  snagPower: [11, 34]
+  duration: 3
+  does: Takes a whole cloud region offline.
+  teaches: If everything runs in one region, its bad day is your bad day.
+  ref: ISO 22301
+  concept: multi-region-failover
+- id: cut-fibre-duct
+  name: Cut Fibre Duct
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  snagPower: [11, 34]
+  duration: 4
+  does: Lets a digger go through the cable that everybody relies on.
+  teaches: Construction work is a common cause of cable breaks, which is why routes should be apart from each other.
+  ref: TIA-942
+  concept: path-diversity
+- id: change-freeze
+  name: Change Freeze
+  side: gm
+  kind: snag
+  domain: any
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: freeze }]
+  snagPower: [6, 17]
+  duration: 3
+  does: Forbids changes during a critical period, including the one you had planned.
+  teaches: A freeze lowers risk in busy weeks, but needs a clear exception for urgent repairs.
+  ref: ISO/IEC 20000-1
+  concept: change-management
+- id: switching-loop-meltdown
+  name: Switching Loop Meltdown
+  side: gm
+  kind: snag
+  domain: routing
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  snagPower: [13, 29]
+  duration: 4
+  does: Sends frames round in a circle until all switches give up.
+  teaches: Ethernet frames have no time to live, so without spanning tree a loop never ends by itself.
+  ref: IEEE 802.1D
+  concept: spanning-tree
+- id: packet-loss
+  name: Packet Loss
+  side: gm
+  kind: counter
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixMinus: 10
+  does: Drops some of the packets on the way.
+  teaches: TCP sends lost packets again and slows down, so a little loss can cost a lot of speed.
+  ref: RFC 7680
+  concept: packet-loss
+- id: false-alarm
+  name: False Alarm
+  side: gm
+  kind: counter
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  fixMinus: 20
+  does: Sends the team to a fault that is not there.
+  teaches: Too many false alarms teach people to ignore the real one. Every alarm should ask for an action.
+  ref: ISO/IEC 20000-1
+  concept: alert-fatigue
+- id: the-fault-returns
+  name: The Fault Returns
+  side: gm
+  kind: repair
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  heal: 20
+  does: Brings back a problem that was only patched over.
+  teaches: Ask why until you find the cause. Fixing the symptom makes the next outage a matter of time.
+  ref: ISO/IEC 20000-1
+  concept: root-cause-analysis
+- id: traffic-surge
+  name: Traffic Surge
+  side: gm
+  kind: resource
+  tier: beginner
+  rarity: normal
+  cost: 2
+  gain: 5
+  does: Fills the links and gives the outage new energy.
+  teaches: Links are planned for peaks and not for averages, because users notice the busiest minute.
+  ref: RFC 5136
+  concept: bandwidth-planning
+- id: long-dns-lifetime
+  name: Long DNS Lifetime
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: lasting }]
+  snagPower: [5, 20]
+  duration: 3
+  does: Keeps the wrong address in memory everywhere for a full day.
+  teaches: Lower the time to live well before a planned move, and raise it again afterwards.
+  ref: RFC 1034
+  concept: dns-caching
+- id: approval-queue
+  name: Approval Queue
+  side: gm
+  kind: snag
+  domain: any
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: freeze }]
+  snagPower: [5, 15]
+  duration: 3
+  does: Holds one of your repairs because a signature is missing.
+  teaches: Low-risk standard changes can be approved in advance, so that review time goes to the risky ones.
+  ref: ISO/IEC 20000-1
+  concept: change-management
+- id: missing-cloud-route
+  name: Missing Cloud Route
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Leaves a subnet without a way out.
+  teaches: A subnet reaches the internet only if its table has a route to a gateway.
+  ref: RFC 1812
+  concept: cloud-route-tables
+- id: exhausted-connection-pool
+  name: Exhausted Connection Pool
+  side: gm
+  kind: snag
+  domain: web
+  tier: beginner
+  rarity: rare
+  cost: 3
+  snagPower: [8, 23]
+  duration: 4
+  does: Lets all connections to the database stay occupied while new requests wait.
+  teaches: A pool reuses connections because opening them takes time. One slow query can hold them all.
+  ref: RFC 9112
+  concept: connection-pooling
+- id: flooded-cable-chamber
+  name: Flooded Cable Chamber
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: beginner
+  rarity: ultra
+  cost: 4
+  snagPower: [12, 27]
+  duration: 4
+  does: Fills an underground cable chamber with water.
+  teaches: Outdoor cables need sealed joints and drained chambers, because water finds every gap.
+  ref: TIA-758
+  concept: outside-plant
+- id: hard-coded-address
+  name: Hard-Coded Address
+  side: gm
+  kind: snag
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: lockIn }]
+  snagPower: [5, 20]
+  duration: 3
+  does: Ties an application to one IP address that nobody can change.
+  teaches: Use names and not addresses in software, so that a service can move without a new release.
+  ref: RFC 5887
+  concept: hard-coded-addresses
+- id: stale-cache
+  name: Stale Cache
+  side: gm
+  kind: snag
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: "Keeps showing visitors yesterday's error page."
+  teaches: Set a short lifetime on error pages, or they stay after the repair.
+  ref: RFC 9111
+  concept: http-caching
+- id: duplicate-address
+  name: Duplicate Address
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Gives a second device an address that is already in use.
+  teaches: A fixed address inside the DHCP range asks for a double. Reserve it or keep it outside the range.
+  ref: RFC 5227
+  concept: address-conflicts
+- id: thick-concrete-walls
+  name: Thick Concrete Walls
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Swallows the Wi-Fi signal between two rooms.
+  teaches: "Every wall costs signal: a few decibels for plasterboard, many more for reinforced concrete."
+  ref: ITU-R P.1238
+  concept: signal-attenuation
+- id: microwave-oven-noise
+  name: Microwave Oven Noise
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 25]
+  duration: 4
+  does: Disturbs the 2.4 GHz band each time somebody heats up lunch.
+  teaches: Many devices share the 2.4 GHz band, and not all of them wait for Wi-Fi.
+  ref: IEEE 802.11
+  concept: wifi-interference
+- id: overlapping-cloud-ranges
+  name: Overlapping Cloud Ranges
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: lockIn }]
+  snagPower: [5, 20]
+  duration: 3
+  does: Uses the same addresses in two networks, so they can never be linked directly.
+  teaches: Hand out address ranges centrally before you build, because changing them later is a big job.
+  ref: RFC 1918
+  concept: vpc-peering
+- id: dirty-connector
+  name: Dirty Connector
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Blocks light with a fingerprint nobody can see.
+  teaches: Connectors that look clean often are not. Check with a microscope made for the task and never look into a live fibre.
+  ref: IEC 61300-3-35
+  concept: connector-cleaning
+- id: kinked-cable
+  name: Kinked Cable
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 20]
+  duration: 3
+  does: Squeezes a cable round a sharp corner until it no longer performs.
+  teaches: A bend that is too tight lets light escape from fibre and disturbs the pairs in copper.
+  ref: ISO/IEC 11801-1
+  concept: cable-bend-radius
+- id: flaky-power-supply
+  name: Flaky Power Supply
+  side: gm
+  kind: infrastructure
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: heal, n: 3}
+  does: Makes equipment restart again and again, so faults keep coming back.
+  teaches: Two power supplies help only if they are on two separate feeds.
+  ref: TIA-942
+  concept: power-redundancy
+- id: flat-network-design
+  name: Flat Network Design
+  side: gm
+  kind: infrastructure
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: routing}
+  does: Puts the whole organisation in a single network, so each fault spreads everywhere.
+  teaches: Splitting a network into parts keeps a fault small and easier to find.
+  ref: IEEE 802.1Q
+  concept: broadcast-domains
+- id: single-zone-design
+  name: Single-Zone Design
+  side: gm
+  kind: infrastructure
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: cloud}
+  does: Runs everything in one cloud data centre.
+  teaches: A second zone costs a little more every month and a lot less on the day one fails.
+  ref: ISO/IEC 22123-1
+  concept: cloud-availability-zones
+- id: slow-repair-queue
+  name: Slow Repair Queue
+  side: gm
+  kind: infrastructure
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: duration, n: 1}
+  does: Leaves faults waiting, so each one lasts longer.
+  teaches: Rank faults by impact and urgency, not by who calls the loudest.
+  ref: ISO/IEC 20000-1
+  concept: ticket-prioritisation
+- id: growing-demand
+  name: Growing Demand
+  side: gm
+  kind: infrastructure
+  tier: beginner
+  rarity: normal
+  cost: 4
+  effects:
+  - {e: income, n: 1}
+  does: Adds more traffic every month without adding capacity.
+  teaches: Draw the trend and order new capacity well before the line reaches the top.
+  ref: RFC 5136
+  concept: bandwidth-planning
+- id: change-rollback
+  name: Change Rollback
+  side: gm
+  kind: rollback
+  tier: beginner
+  rarity: normal
+  cost: 2
+  does: Undoes the preparations behind one of your repairs.
+  teaches: Decide before a change when you will go back and how, not in the middle of it.
+  ref: ISO/IEC 20000-1
+  concept: change-management
+- id: monitoring-blind-spot
+  name: Monitoring Blind Spot
+  side: gm
+  kind: blindSpot
+  tier: beginner
+  rarity: normal
+  cost: 2
+  does: Removes a probe from the map, so nobody is watching that site any more.
+  teaches: If a device stops reporting, that is news too. Set an alarm for missing data.
+  ref: RFC 3411
+  concept: snmp-monitoring
+- id: forgotten-dns-record
+  name: Forgotten DNS Record
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: redHerring }]
+  snagPower: [0, 10]
+  duration: 3
+  does: Points to a server that was removed long ago and sends the search the wrong way.
+  teaches: "Remove a service's records together with the service, or someone will chase a ghost later."
+  ref: RFC 1035
+  concept: dns-zone-records
+- id: misleading-status-page
+  name: Misleading Status Page
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: redHerring }]
+  snagPower: [0, 10]
+  duration: 3
+  does: Shows green lights while the service is down.
+  teaches: A status page should run apart from the service it reports on and be updated by real checks.
+  ref: ISO/IEC 20000-1
+  concept: status-communication
+- id: head-of-line-blocking
+  name: Head-of-Line Blocking
+  side: gm
+  kind: snag
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: lockIn }]
+  snagPower: [11, 34]
+  duration: 3
+  does: Makes all files wait behind a slow one.
+  teaches: With HTTP/1.1, replies on a connection come in order, so one slow reply holds up the rest.
+  ref: RFC 9113
+  concept: http2-multiplexing
+- id: retry-storm
+  name: Retry Storm
+  side: gm
+  kind: snag
+  domain: web
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: freeze }]
+  snagPower: [17, 34]
+  duration: 3
+  does: Lets every client try again at the same moment, so a recovering server falls over once more.
+  teaches: Wait longer after each failure and add a random delay, so that clients do not return together.
+  ref: RFC 9110
+  concept: retry-storms
+- id: native-vlan-mismatch
+  name: Native VLAN Mismatch
+  side: gm
+  kind: snag
+  domain: routing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  snagPower: [11, 34]
+  duration: 3
+  does: Lets two switches disagree about where untagged frames belong.
+  teaches: Both ends of a trunk must use the same native VLAN, or traffic ends up in the wrong one.
+  ref: IEEE 802.1Q
+  concept: vlan-trunking
+- id: route-flap-damping
+  name: Route Flap Damping
+  side: gm
+  kind: snag
+  domain: routing
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: freeze }]
+  snagPower: [8, 27]
+  duration: 3
+  does: Ignores a route that came and went too often, even now that it works.
+  teaches: Damping keeps a restless route out of the tables for a time, and can also punish a route that has recovered.
+  ref: RFC 2439
+  concept: route-flapping
+- id: route-leak
+  name: Route Leak
+  side: gm
+  kind: snag
+  domain: routing
+  tier: advanced
+  rarity: rare
+  cost: 4
+  snagPower: [17, 34]
+  duration: 4
+  does: Passes on routes that should have stayed private, and draws traffic to the wrong place.
+  teaches: Announce only your own networks and those of your customers. Filters on both sides stop mistakes.
+  ref: RFC 7908
+  concept: bgp-route-leaks
+- id: overlapping-subnets
+  name: Overlapping Subnets
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: lockIn }]
+  snagPower: [13, 27]
+  duration: 4
+  does: Gives two offices the same address range.
+  teaches: Routers cannot tell two equal networks apart, so check for overlap before you assign a range.
+  ref: RFC 4632
+  concept: subnetting
+- id: ipv4-exhaustion
+  name: IPv4 Exhaustion
+  side: gm
+  kind: snag
+  domain: addressing
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: lasting }]
+  snagPower: [17, 34]
+  duration: 5
+  does: Hides thousands of users behind the last few public addresses.
+  teaches: Address translation shares one public address through port numbers, and those run out as well.
+  ref: RFC 3022
+  concept: address-translation
+- id: sticky-client
+  name: Sticky Client
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: lockIn }]
+  snagPower: [11, 34]
+  duration: 3
+  does: Keeps a laptop on a distant access point while a near one is free.
+  teaches: The client decides when it moves. Lower power and higher minimum speeds encourage it.
+  ref: IEEE 802.11
+  concept: wifi-roaming
+- id: hidden-node
+  name: Hidden Node
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  snagPower: [13, 27]
+  duration: 3
+  does: Lets two devices that cannot hear each other talk at the same time.
+  teaches: Both reach the access point but not each other, so their signals collide. RTS/CTS asks for the turn first.
+  ref: IEEE 802.11
+  concept: hidden-node
+- id: radar-channel-shutdown
+  name: Radar Channel Shutdown
+  side: gm
+  kind: snag
+  domain: wireless
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: lasting }]
+  snagPower: [17, 34]
+  duration: 4
+  does: Makes access points leave their channel because radar was heard.
+  teaches: Some 5 GHz channels are shared with radar. Wi-Fi must listen first and leave when radar appears.
+  ref: IEEE 802.11h
+  concept: dynamic-frequency-selection
+- id: provider-maintenance-window
+  name: Provider Maintenance Window
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: freeze }]
+  snagPower: [8, 27]
+  duration: 3
+  does: Picks this very night to work on the line you need.
+  teaches: "Read your providers' notices and make sure two of them do not work on both your lines at once."
+  ref: ISO/IEC 20000-1
+  concept: maintenance-windows
+- id: asymmetric-routing
+  name: Asymmetric Routing
+  side: gm
+  kind: snag
+  domain: cloud
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: lockIn }]
+  snagPower: [22, 43]
+  duration: 3
+  does: Sends replies back along a different path from the requests.
+  teaches: This is normal on the internet, but devices that track connections must see both directions.
+  ref: RFC 1812
+  concept: asymmetric-routing
+- id: tripped-power-feed
+  name: Tripped Power Feed
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: freeze }]
+  snagPower: [6, 22]
+  duration: 3
+  does: Cuts the power in the cabinet at the moment you begin.
+  teaches: Add up the load per feed. If one fails, the other must carry everything.
+  ref: TIA-942
+  concept: power-redundancy
+- id: aged-cable-plant
+  name: Aged Cable Plant
+  side: gm
+  kind: snag
+  domain: cabling
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: lasting }]
+  snagPower: [17, 34]
+  duration: 4
+  does: Holds new equipment back with cabling from decades ago.
+  teaches: Cabling stays for fifteen years or more. The weakest part of a link sets its speed.
+  ref: ISO/IEC 11801-1
+  concept: cable-categories
+- id: missing-documentation
+  name: Missing Documentation
+  side: gm
+  kind: snag
+  domain: any
+  tier: beginner
+  rarity: normal
+  cost: 2
+  snagPower: [5, 15]
+  duration: 3
+  does: Leaves the team without a map in a building full of cables.
+  teaches: Update drawings as part of every change, or nobody will trust them during an outage.
+  ref: ISO/IEC 20000-1
+  concept: patch-panel-management
+- id: automatic-config-restore
+  name: Automatic Config Restore
+  side: gm
+  kind: snag
+  domain: any
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: freeze }]
+  snagPower: [8, 22]
+  duration: 3
+  does: Puts the old settings back right after you corrected them.
+  teaches: Tools that enforce settings undo changes made by hand. Change the source and not the device.
+  ref: RFC 6241
+  concept: infrastructure-as-code
+- id: noisy-links
+  name: Noisy Links
+  side: gm
+  kind: infrastructure
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: cost, n: 1, kind: counter}
+  does: Makes damaged frames so common that trouble comes cheap.
+  teaches: Every frame carries a checksum. A receiver silently drops a frame that does not match.
+  ref: IEEE 802.3
+  concept: interface-counters
+- id: recurring-memory-leak
+  name: Recurring Memory Leak
+  side: gm
+  kind: infrastructure
+  tier: intermediate
+  rarity: rare
+  cost: 4
+  effects:
+  - {e: heal, n: 6}
+  does: "Fills a router's memory day after day until it falls over again."
+  teaches: A regular restart hides a leak. Only a corrected software version takes it away.
+  ref: ISO/IEC 20000-1
+  concept: software-upgrades
+- id: no-spare-parts
+  name: No Spare Parts
+  side: gm
+  kind: infrastructure
+  tier: advanced
+  rarity: rare
+  cost: 4
+  effects:
+  - {e: cost, n: 1, kind: snag}
+  does: Leaves broken equipment in place because nothing is in stock.
+  teaches: Compare the price of a spare with that of a day without service.
+  ref: ISO 22301
+  concept: spares-management
+- id: single-load-balancer
+  name: Single Load Balancer
+  side: gm
+  kind: infrastructure
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: web}
+  does: Puts one device in front of all servers, with nothing beside it.
+  teaches: A load balancer protects against failing servers, but who protects against a failing load balancer? Use a pair.
+  ref: RFC 9110
+  concept: load-balancing
+- id: untuned-timeouts
+  name: Untuned Timeouts
+  side: gm
+  kind: infrastructure
+  domain: web
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  effects:
+  - {e: cost, n: 1, domain: web, kind: snag}
+  does: Lets every part wait so long that small faults become big ones.
+  teaches: An outer timeout should be longer than the inner ones, or the caller gives up while the work goes on.
+  ref: RFC 9293
+  concept: timeout-tuning
+- id: single-dns-server
+  name: Single DNS Server
+  side: gm
+  kind: infrastructure
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: addressing}
+  does: Lets all names depend on a single machine.
+  teaches: Have at least two name servers, in different places and on different networks.
+  ref: RFC 1034
+  concept: resolver-redundancy
+- id: spreadsheet-address-plan
+  name: Spreadsheet Address Plan
+  side: gm
+  kind: infrastructure
+  domain: addressing
+  tier: advanced
+  rarity: rare
+  cost: 4
+  effects:
+  - {e: snagPower, n: 5, domain: addressing}
+  does: Keeps the address plan in a file with seven versions.
+  teaches: A spreadsheet knows nothing of the network. A shared system can check and warn.
+  ref: RFC 1918
+  concept: ip-address-management
+- id: unmeasured-radio-space
+  name: Unmeasured Radio Space
+  side: gm
+  kind: infrastructure
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: wireless}
+  does: Hangs access points where they looked nice, without measuring anything.
+  teaches: Measure before the installation and after it. Furniture and people change the signal.
+  ref: IEEE 802.11
+  concept: wifi-site-survey
+- id: unlabelled-cabinet
+  name: Unlabelled Cabinet
+  side: gm
+  kind: infrastructure
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: snagPower, n: 3, domain: cabling}
+  does: Hides the right cable among two hundred identical ones.
+  teaches: Label both ends of each cable, on the day you lay it.
+  ref: TIA-606
+  concept: patch-panel-management
+- id: shared-cable-duct
+  name: Shared Cable Duct
+  side: gm
+  kind: infrastructure
+  domain: cabling
+  tier: advanced
+  rarity: normal
+  cost: 4
+  effects:
+  - {e: snagPower, n: 4, domain: cabling}
+  does: Puts the main line and the backup side by side in one duct.
+  teaches: Ask your provider for the exact route. Two contracts do not guarantee two paths.
+  ref: TIA-942
+  concept: path-diversity
+- id: dropped-connection
+  name: Dropped Connection
+  side: gm
+  kind: counter
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixMinus: 5
+  does: Breaks off a connection halfway through the work.
+  teaches: "TCP opens with three messages: SYN, SYN-ACK and ACK. A reset ends it at once."
+  ref: RFC 9293
+  concept: tcp-connections
+- id: high-latency
+  name: High Latency
+  side: gm
+  kind: counter
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  fixMinus: 12
+  does: Makes every answer take ages.
+  teaches: "Distance alone costs time: light in fibre needs about 5 milliseconds for 1,000 kilometres."
+  ref: RFC 7679
+  concept: latency
+- id: clock-drift
+  name: Clock Drift
+  side: gm
+  kind: counter
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixMinus: 18
+  does: Sets the clocks apart, so nobody can match the logs.
+  teaches: NTP keeps clocks equal. Without it you cannot tell which event came first.
+  ref: RFC 5905
+  concept: time-synchronisation
+- id: oversized-packets
+  name: Oversized Packets
+  side: gm
+  kind: counter
+  tier: advanced
+  rarity: normal
+  cost: 3
+  fixMinus: 20
+  does: Sends packets that do not fit through the next link.
+  teaches: Small packets work and large ones vanish? Then think of the MTU and of missing ICMP messages.
+  ref: RFC 1191
+  concept: mtu-and-fragmentation
+- id: bufferbloat
+  name: Bufferbloat
+  side: gm
+  kind: counter
+  tier: advanced
+  rarity: rare
+  cost: 3
+  fixMinus: 25
+  does: Lets packets queue in oversized buffers for seconds.
+  teaches: Large buffers prevent loss but add delay. Smart queues keep the waiting time short.
+  ref: RFC 8289
+  concept: bufferbloat
+- id: intermittent-fault
+  name: Intermittent Fault
+  side: gm
+  kind: counter
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  fixMinus: 35
+  does: Vanishes as soon as an engineer looks, and returns when they leave.
+  teaches: Log for a longer time and compare with the clock, the weather and the load, to find a pattern.
+  ref: ISO/IEC 20000-1
+  concept: root-cause-analysis
+- id: lapsed-leases
+  name: Lapsed Leases
+  side: gm
+  kind: repair
+  tier: beginner
+  rarity: normal
+  cost: 1
+  heal: 6
+  does: Lets addresses expire, so devices drop off one by one.
+  teaches: A device tries to renew at half of the lease time, so a dead DHCP server shows only later.
+  ref: RFC 2131
+  concept: dhcp-leases
+- id: unsaved-configuration
+  name: Unsaved Configuration
+  side: gm
+  kind: repair
+  tier: beginner
+  rarity: normal
+  cost: 2
+  heal: 12
+  does: Loses the repair at the next restart, because nobody saved it.
+  teaches: Many devices keep running and stored settings apart. Save after the check, and make a copy.
+  ref: RFC 6241
+  concept: configuration-backups
+- id: cascading-overload
+  name: Cascading Overload
+  side: gm
+  kind: repair
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  heal: 25
+  does: Pushes the load of one failed site onto the next until that fails too.
+  teaches: Leave enough room for the failure of a neighbour, and drop unimportant traffic in time.
+  ref: ISO 22301
+  concept: cascading-failures
+- id: firmware-regression
+  name: Firmware Regression
+  side: gm
+  kind: repair
+  tier: advanced
+  rarity: normal
+  cost: 4
+  heal: 30
+  does: Brings an old fault back in a new software version.
+  teaches: Read the release notes, upgrade a few devices first and keep the old version within reach.
+  ref: ISO/IEC 20000-1
+  concept: software-upgrades
+- id: holiday-traffic
+  name: Holiday Traffic
+  side: gm
+  kind: resource
+  tier: beginner
+  rarity: rare
+  cost: 1
+  gain: 4
+  does: Brings a whole country online on the same evening.
+  teaches: Busy days are often known in advance. Look at last year and plan for more.
+  ref: RFC 5136
+  concept: bandwidth-planning
+- id: single-vendor-estate
+  name: Single-Vendor Estate
+  side: gm
+  kind: resource
+  tier: intermediate
+  rarity: normal
+  cost: 1
+  gain: 3
+  does: Buys everything from one maker, so one fault affects all.
+  teaches: Open standards let equipment from different makers work together and keep your choice open.
+  ref: RFC 1122
+  concept: interoperability
+- id: winter-storm
+  name: Winter Storm
+  side: gm
+  kind: resource
+  tier: advanced
+  rarity: normal
+  cost: 3
+  gain: 7
+  does: Brings down lines and blocks the roads to them.
+  teaches: A continuity plan states what must return first, who decides and how to reach each other.
+  ref: ISO 22301
+  concept: disaster-readiness
+- id: solar-storm
+  name: Solar Storm
+  side: gm
+  kind: resource
+  tier: advanced
+  rarity: rare
+  cost: 2
+  gain: 7
+  does: Disturbs satellites, radio and long power lines at once.
+  teaches: Rare events hit many things together. Plan for the effect, such as a day without satellite time.
+  ref: ISO 22301
+  concept: disaster-readiness
+- id: routing-black-hole
+  name: Routing Black Hole
+  side: gm
+  kind: rollback
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  does: Lets packets vanish without a word of warning.
+  teaches: A router may announce a network it can no longer reach. Follow the path hop by hop to find it.
+  ref: RFC 1812
+  concept: routing-black-holes
+- id: maintenance-overrun
+  name: Maintenance Overrun
+  side: gm
+  kind: rollback
+  tier: advanced
+  rarity: rare
+  cost: 1
+  does: Lets planned work run on into the morning rush.
+  teaches: Plan the way back inside the window, and start it on time, even if the work is almost done.
+  ref: ISO/IEC 20000-1
+  concept: maintenance-windows
+- id: full-log-disk
+  name: Full Log Disk
+  side: gm
+  kind: blindSpot
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  does: Stops the logging, so a probe goes silent.
+  teaches: Rotate old logs and watch the free space. A full disk often stops more than logging.
+  ref: RFC 5424
+  concept: syslog-collection
+- id: telemetry-blackout
+  name: Telemetry Blackout
+  side: gm
+  kind: blindSpot
+  tier: advanced
+  rarity: rare
+  cost: 1
+  does: Cuts off the measurements exactly when you need them.
+  teaches: Send monitoring data along another path from the traffic it measures.
+  ref: RFC 8641
+  concept: streaming-telemetry

@@ -1,0 +1,56 @@
+concept: dynamic-frequency-selection
+questions:
+  - id: dynamic-frequency-selection-b1
+    level: beginner
+    text: "What is dynamic frequency selection in Wi-Fi?"
+    options: ["A way to switch off the 2.4 GHz band automatically at night to save power on the network", "A rule that lets access points use 5 GHz channels shared with radar, then move if needed", "A method that shares one channel between two offices by turns across the day", "A protocol that sends radar data over a separate Wi-Fi channel to each client"]
+    answer: 1
+    explanation: "DFS lets access points use 5 GHz channels that radar also uses, provided they detect radar and move away. The other options describe band switching or sharing that DFS does not do."
+  - id: dynamic-frequency-selection-b2
+    level: beginner
+    text: "Why do some 5 GHz channels need special handling?"
+    options: ["Those channels carry only data, while the others carry voice and video traffic for every user", "Those channels are reserved for old 802.11b clients that no longer exist", "Those channels are the only ones with enough power to reach a whole room", "Radar systems use those channels too, so Wi-Fi must give way when radar is present"]
+    answer: 3
+    explanation: "Radar systems share these channels, and Wi-Fi must listen for them and avoid interfering. The other options are invented differences between channels."
+  - id: dynamic-frequency-selection-b3
+    level: beginner
+    text: "What does an access point do when it spots radar on its channel?"
+    options: ["It moves to another channel and stays off the radar channel for a set time", "It raises its transmit power to drown out the radar signal on the channel it uses", "It shuts down the whole network for a full day to let the radar finish", "It asks the radar operator to change the frequency of the radar system"]
+    answer: 0
+    explanation: "An access point must vacate a DFS channel when radar is detected, and it then avoids that channel for a period. Raising power and asking the radar operator are not part of the rule."
+  - id: dynamic-frequency-selection-i1
+    level: intermediate
+    text: "An access point on a DFS channel waits a while after starting before it sends. Why?"
+    options: ["It is waiting for the DHCP server to hand out its address before it can start", "It is loading a new firmware image from the vendor's cloud before it can transmit", "It is checking the channel for any radar before it is allowed to transmit on it", "It is searching for a 2.4 GHz neighbour to use as a backup channel for clients"]
+    answer: 2
+    explanation: "Before using a DFS channel, the access point must listen for radar for a set period. The other waits are for address, firmware or backup tasks, which are different steps."
+  - id: dynamic-frequency-selection-i2
+    level: intermediate
+    text: "Clients lose Wi-Fi on a DFS channel every few hours. What is the likely cause?"
+    options: ["Radar was detected, so the access point left the channel and clients reconnected", "The access point's clock drifted by one hour each time it rebooted", "The Ethernet cable to the switch is too long for the access point to use", "The DHCP lease on the access point expired at the same moment each time it went down"]
+    answer: 0
+    explanation: "A radar detection forces the access point off the channel, and clients must reconnect. Clock drift, cable length and lease expiry do not cause a regular move to another channel."
+  - id: dynamic-frequency-selection-i3
+    level: intermediate
+    text: "Why might a planner avoid DFS channels in a crowded office?"
+    options: ["Because DFS channels are only available to devices made by one single vendor in the market", "Because DFS channels can be used only on wired links to the access point", "Because DFS channels need a licence for each client before they can join", "Because radar detection forces the access point to leave, which can drop clients"]
+    answer: 3
+    explanation: "A radar hit makes the access point leave at short notice, and clients drop. The other reasons are false, since DFS channels do carry traffic and need no licence per client."
+  - id: dynamic-frequency-selection-a1
+    level: advanced
+    text: "What is the trade-off of using DFS channels for more capacity?"
+    options: ["Less spectrum and more crowding, but no risk of any change, since radar never appears", "More free spectrum and less crowding, but a risk that radar forces a sudden move", "Faster links on every client, but a shorter range for each access point", "Cheaper hardware, but clients cannot connect to the DFS channels at all"]
+    answer: 1
+    explanation: "DFS opens extra spectrum that is often less crowded, but radar can force a move at any time. The other options either contradict how DFS works or invent a speed and range trade-off."
+  - id: dynamic-frequency-selection-a2
+    level: advanced
+    text: "Why does a DFS channel usually need a wait before use, not just a quick scan?"
+    options: ["The access point must download the list of radar frequencies before any scan can start", "The waiting lets the clients update their drivers before they connect to the channel", "Radar can appear at any time, so the access point must listen for a set period first", "The waiting protects the access point's transmitter from heat while it starts up"]
+    answer: 2
+    explanation: "A radar check needs a full listening period before transmitting, since radar may be present but not yet heard. The other options describe needs that the rule does not have."
+  - id: dynamic-frequency-selection-a3
+    level: advanced
+    text: "Why must the access point keep listening even after it has started on a DFS channel?"
+    options: ["Radar can appear later, so it must keep checking and move off if it hears radar", "Listening only checks the temperature of the radio chip on the card", "Listening is needed only to find 2.4 GHz neighbours for the clients to roam to", "Listening stops clients from roaming to other access points on the same network"]
+    answer: 0
+    explanation: "Radar can start at any time, so the access point keeps watching the channel and must leave if it is detected. The other options describe checks that DFS does not perform."

@@ -1,0 +1,56 @@
+concept: http-redirects
+questions:
+  - id: http-redirects-b1
+    level: beginner
+    text: "What does an HTTP redirect tell the browser to do?"
+    options: ["Stop loading the page and show a blank screen to the visitor", "Send the same request again to the same address without any change", "Ask for a different address that serves the same resource instead", "Close the connection and open a new one with another server"]
+    answer: 2
+    explanation: "A redirect reply points the client at another address through the Location header, and the client then requests that address. Repeating the same request is not what a redirect does."
+  - id: http-redirects-b2
+    level: beginner
+    text: "Which status class holds the redirect codes?"
+    options: ["The 3xx class, which includes codes such as 301 and 302 for moved addresses", "The 1xx class, which is used for interim replies while a request is handled", "The 4xx class, which is used when the request itself has a fault in it", "The 5xx class, which is used when the server cannot complete a valid request"]
+    answer: 0
+    explanation: "Redirects use the 3xx codes, which tell the client to look elsewhere. The 4xx and 5xx classes signal client and server errors, and 1xx covers interim replies."
+  - id: http-redirects-b3
+    level: beginner
+    text: "Which response header carries the new address in a redirect?"
+    options: ["Content-Type, which says what kind of body the response holds", "Location, which gives the address the client should request next", "Accept, which lists the formats the client is willing to read", "Host, which names the site the client wants to reach in a request"]
+    answer: 1
+    explanation: "The Location header holds the target address for a redirect. Content-Type describes the body, while Accept and Host are request headers that do not point to a new address."
+  - id: http-redirects-i1
+    level: intermediate
+    text: "A page keeps redirecting to itself and the browser stops with a loop error. What is the likely cause?"
+    options: ["The page is too large to be sent in a single response packet", "The browser has too many extensions installed and is overloaded", "The server's clock is set to the wrong time zone for the site", "Two redirect rules send the request back to each other in turn"]
+    answer: 3
+    explanation: "A loop forms when rules point at each other, so each reply sends the browser back to an address it has already tried. Fixing the rules that disagree removes the loop."
+  - id: http-redirects-i2
+    level: intermediate
+    text: "Which response tells clients that a page has moved for good?"
+    options: ["A 301 response with the new address in the Location header", "A 307 response that asks the client to repeat the request", "A 503 response telling clients to retry once maintenance is over", "A 404 response that gives a link back to the home page"]
+    answer: 0
+    explanation: "A 301 means moved permanently, so clients may update stored links and cache the move. A 307 is temporary, a 503 means unavailable, and a 404 means nothing was found at the address."
+  - id: http-redirects-i3
+    level: intermediate
+    text: "Why does a long chain of redirects slow a page load?"
+    options: ["The browser decodes a fresh image at every hop before following the next", "Each hop needs its own request and round trip before the final page loads", "The server must lock the page to stop other users changing it at each hop", "Every hop resets the cookies, so the visitor must sign in again"]
+    answer: 1
+    explanation: "Every redirect is a separate request and reply, so the delay adds up at each hop. A single direct redirect to the final address avoids the extra round trips."
+  - id: http-redirects-a1
+    level: advanced
+    text: "Why does 307 suit a form post better than 302?"
+    options: ["307 makes browsers always cache the response for a full year", "302 keeps the original request method, so a POST stays a POST", "307 keeps the original method, so a POST is repeated as a POST", "302 is always cached by browsers for a full year"]
+    answer: 2
+    explanation: "307 keeps the original method, so a POST stays a POST. Browsers often switch a POST to a GET after a 301 or 302, which is why 307 suits form submissions."
+  - id: http-redirects-a2
+    level: advanced
+    text: "Why is a 301 risky to set up in haste during a site move?"
+    options: ["Browsers may cache it for a long time, so a reversal is slow to arrive", "Search engines refuse to read any page that has ever sent a 301 response", "The server stops logging requests while a 301 response is being sent", "Visitors must type the new address again every time they open the site"]
+    answer: 0
+    explanation: "Browsers may keep a 301 for a long time, so a later change of mind reaches visitors slowly. The other options describe effects that a 301 does not have."
+  - id: http-redirects-a3
+    level: advanced
+    text: "What do well-behaved clients do when a redirect chain grows very long?"
+    options: ["They keep following it without limit until the page finally loads", "They send the whole chain back to the browser for the user to choose", "They skip the redirects and fetch the body from the first address", "They stop at a set number of hops and report a clear redirect error"]
+    answer: 3
+    explanation: "Clients cap how many redirects they follow, so a loop or runaway chain ends with an error. Following forever would hang the page, and skipping redirects would fetch the wrong content."

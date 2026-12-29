@@ -1,0 +1,56 @@
+concept: cascading-failures
+questions:
+  - id: cascading-failures-b1
+    level: beginner
+    text: "What is a cascading failure in a network?"
+    options: ["A cable that is cut in two places at the same time", "One failed part shifts its load onto others, which then overload and fail in turn", "A set of routers that all share the same firmware version and default settings, so one bug hits them all", "A long chain of links that each add a little delay"]
+    answer: 1
+    explanation: "In a cascade, the load of a failed part moves to its neighbours, and they may fail too. A cut cable is a single fault, not a chain reaction."
+  - id: cascading-failures-b2
+    level: beginner
+    text: "A busy link fails and its traffic moves to a second link. Why might the second link then fail?"
+    options: ["It was already near full, so the extra traffic overloads it", "It uses a different cable colour that cannot carry the data at all", "It is always switched off until the first link is repaired and tested", "It was set to a higher speed than the first link"]
+    answer: 0
+    explanation: "A backup link that is already busy has no room for extra traffic, so it overloads too. Cable colour has no effect on capacity."
+  - id: cascading-failures-b3
+    level: beginner
+    text: "What is one simple way to limit the risk of a cascade?"
+    options: ["Run every service on one large server with no backup, so one fault takes everything down", "Turn off all monitoring so alarms do not add load", "Keep spare capacity on each path so a neighbour's failure can be absorbed", "Connect every device to the same switch port"]
+    answer: 2
+    explanation: "Spare capacity lets traffic move without overload, so one failure does not spread. One large server with no backup puts everything at a single point of failure."
+  - id: cascading-failures-i1
+    level: intermediate
+    text: "A link is near capacity and a fault pushes it over. Which action best protects the traffic that matters most?"
+    options: ["Turn on every file sync to use the spare bandwidth", "Let all traffic share the link equally with no priority, so every application slows down together", "Add a second IP address to the busy host", "Prioritise important traffic with QoS so bulk transfers are dropped first"]
+    answer: 3
+    explanation: "QoS queues and drops low-priority traffic first, so critical traffic survives congestion. Equal sharing lets bulk backups crowd out important traffic."
+  - id: cascading-failures-i2
+    level: intermediate
+    text: "Three switches each run at 80 per cent load, and one of them fails. Why might the other two fail next?"
+    options: ["Traffic from the failed switch is always sent back to its source, which then reboots to make room", "The failed switch sends a warning that makes the others reboot", "If load is shared evenly, each survivor carries about 120 per cent of its capacity", "Switches at 80 per cent always stop forwarding frames"]
+    answer: 2
+    explanation: "Three switches at 80 per cent carry 240 per cent of one switch's capacity, so two survivors each carry about 120 per cent. The other options describe effects that do not happen in a load-sharing failure."
+  - id: cascading-failures-i3
+    level: intermediate
+    text: "After an outage, clients resend requests at once and the server is flooded. What helps stop the overload?"
+    options: ["Back-off, where each client waits longer before each retry", "Every client retries at once, with no pause, so the outage ends sooner for everyone", "Clients send requests in larger bursts to clear the queue", "Retries are turned off so the server never sees repeats"]
+    answer: 0
+    explanation: "Back-off spreads retries out, so a recovering service is not hit by a surge. Synchronised retries make the overload worse."
+  - id: cascading-failures-a1
+    level: advanced
+    text: "Why can a cascade occur even when each link has enough capacity for normal load?"
+    options: ["Each link has a fixed limit that ignores the traffic it carries", "Failures shift load to survivors, so a path sized for normal traffic can overload in a fault", "Cascades only happen on wireless links, which lose capacity at night and in heavy rain or heat", "Normal load and capacity are measured in different units and never meet"]
+    answer: 1
+    explanation: "Capacity planned for normal load has no margin left when a neighbour fails. The extra load moves to the survivors, which can then overload and fail in turn."
+  - id: cascading-failures-a2
+    level: advanced
+    text: "Why might a network drop a few low-priority packets rather than delay everything during congestion?"
+    options: ["Dropped packets are always re-sent at no cost to the link, so drops are free and nothing is lost for good", "Delay has no effect on applications that use voice or video", "Buffers never fill, so nothing is ever lost in a network", "Dropping early frees capacity for critical flows, so the whole network does not collapse"]
+    answer: 3
+    explanation: "Early, deliberate drops signal senders to slow down and keep queues short, which protects critical flows. Re-sent packets still use capacity, and buffers do fill during congestion."
+  - id: cascading-failures-a3
+    level: advanced
+    text: "Which design trade-off most reduces the cost of cascades?"
+    options: ["Removing all redundancy keeps the bill low and the network fast", "Spare capacity costs money every month but limits how far a single failure can spread", "Running one large device avoids the need for any monitoring at all, because a single box cannot fail", "Buying the cheapest switches means fewer failures to plan for"]
+    answer: 1
+    explanation: "Spare capacity and redundancy cost money but stop one failure spreading. Removing redundancy saves money now but raises the risk of a wide outage."

@@ -1,0 +1,56 @@
+concept: wlan-controllers
+questions:
+  - id: wlan-controllers-b1
+    level: beginner
+    text: "What does a wireless LAN controller do?"
+    options: ["It sends the radio signal from the access point to the client directly", "It is a cable that carries power to each access point in the ceiling of every floor", "It is a client device that joins the wireless network to test the speed", "It manages many access points from one place and keeps their settings consistent"]
+    answer: 3
+    explanation: "A controller holds shared settings and pushes them to access points, so the network acts as one system. Radio, power cables and test clients are separate roles."
+  - id: wlan-controllers-b2
+    level: beginner
+    text: "Why do clients roam more smoothly with a controller in the design?"
+    options: ["Because the controller changes each client's network name at every door they pass", "Because the controller stops clients from using the 5 GHz band altogether", "Because the controller keeps the client's session state across access points", "Because the controller turns off the wired switch whenever a client moves"]
+    answer: 2
+    explanation: "With a controller, session information can follow the client between access points, so a move needs less setup. Name changes and band rules do not help the handover."
+  - id: wlan-controllers-b3
+    level: beginner
+    text: "What is a benefit of one shared configuration across many access points?"
+    options: ["Every access point gets the same settings, so the network acts the same everywhere", "Each access point must be set by hand one at a time, which gives more control over each individual site", "The network can only have one access point, so no settings are needed", "Shared settings mean the access points never need a firmware update again"]
+    answer: 0
+    explanation: "One configuration reduces mistakes and keeps the client experience the same across the site. Hand setting each point and skipping firmware updates are not benefits of shared configuration."
+  - id: wlan-controllers-i1
+    level: intermediate
+    text: "A controller fails in a site with centrally managed access points. What is the main effect?"
+    options: ["Every access point becomes a wired switch and Wi-Fi stops entirely", "Access points that depend on it may lose management and some features until it returns", "Clients are moved to the 6 GHz band automatically so they keep working", "Nothing changes, because the access points never use the controller at all, even during an outage"]
+    answer: 1
+    explanation: "Centralised designs rely on the controller for configuration and some roaming functions, so an outage affects them. Local designs keep running, which is why planners weigh this risk."
+  - id: wlan-controllers-i2
+    level: intermediate
+    text: "A large site has two controllers. What is the main reason to plan for redundancy?"
+    options: ["To give each controller its own network name for the building", "To make the access points wired to each controller separately", "To multiply the licence cost without any gain in service", "To keep wireless service running if one controller fails"]
+    answer: 3
+    explanation: "A standby or clustered controller lets access points carry on when the primary fails. Separate names or doubled costs add no service continuity."
+  - id: wlan-controllers-i3
+    level: intermediate
+    text: "Which change should be made through the controller rather than on one access point?"
+    options: ["Replacing a dead access point's ceiling bracket", "Adding a cable label to a single patch panel port", "Changing the network name and channel plan used across the whole site", "Cleaning the dust filter on an access point during a routine visit to the ceiling void"]
+    answer: 2
+    explanation: "Site-wide settings such as network names and channel plans belong in the controller, so every access point matches. Brackets, labels and dust are physical tasks."
+  - id: wlan-controllers-a1
+    level: advanced
+    text: "Why is centralised forwarding a trade-off in a controller-based design?"
+    options: ["User traffic may tunnel through the controller, adding load and a point to plan for", "User traffic can never leave the access point, so the controller adds no path", "The controller must sit on every floor, which doubles the cable needs", "Clients cannot use the 5 GHz band when a controller is present, so their speed falls for good"]
+    answer: 0
+    explanation: "Centralised forwarding sends user traffic through the controller, which adds load and a point of failure to plan for. Local forwarding keeps traffic at the access point instead."
+  - id: wlan-controllers-a2
+    level: advanced
+    text: "What is the main trade-off of a controller-based design against standalone access points?"
+    options: ["Standalone access points cannot change channel at all, so a controller is always needed on every site", "Central management gives consistency but depends on a controller that must be designed for", "Standalone access points need no power, so they are cheaper to run for years", "Central management stops all roaming between access points on the site"]
+    answer: 1
+    explanation: "Controllers give one policy and easier change control, but they add a system to design, power and back up. Standalone points avoid that dependency but need more work per point."
+  - id: wlan-controllers-a3
+    level: advanced
+    text: "How should a planner decide the size of a controller?"
+    options: ["By counting the network names the company has ever used on all of its sites and its old buildings", "By counting the wired switch ports in the building and nothing else", "By counting access points and clients, plus peak traffic, with room to grow", "By buying the largest model the vendor sells, whatever the site needs"]
+    answer: 2
+    explanation: "Size follows the number of access points and clients to manage, plus peak traffic, with headroom for growth. Name counts and port counts do not size a controller."

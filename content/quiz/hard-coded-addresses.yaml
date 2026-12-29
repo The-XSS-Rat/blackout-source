@@ -1,0 +1,56 @@
+concept: hard-coded-addresses
+questions:
+  - id: hard-coded-addresses-b1
+    level: beginner
+    text: "What is a hard-coded address?"
+    options: ["An address that a DHCP server hands out for a fixed time before it must be renewed", "The address printed on the router's label for its management page", "An IP address typed straight into software or a config file, not a name", "The address range reserved for private use on every local network in the world"]
+    answer: 2
+    explanation: "A hard-coded address is written into the code or config itself, so changing it means changing the software. The other options describe lease, label or reserved range ideas, not a fixed value in software."
+  - id: hard-coded-addresses-b2
+    level: beginner
+    text: "Why is hard-coding an address a problem when a service moves?"
+    options: ["Every copy of the software must change, and the old address fails until then", "The address locks the service to one vendor's hardware, which cannot be replaced", "The software stops working in every time zone as soon as the address changes", "The address expires after one day, so the software must renew it on its own"]
+    answer: 0
+    explanation: "Each copy of the software has to be updated, and until then clients keep using the old address. The other options describe vendor, time zone or expiry effects that an address does not cause."
+  - id: hard-coded-addresses-b3
+    level: beginner
+    text: "What is usually better than a hard-coded address?"
+    options: ["A fixed list of every address the company has ever used on its networks", "A name looked up through DNS, so the address can change without a release", "A paper note with the address stuck to each desk for quick reference in the office", "A random address picked each time the software starts up on the device"]
+    answer: 1
+    explanation: "A name lets the address change in DNS without any software release. The other options keep the address fixed or make it random, which does not help a move."
+  - id: hard-coded-addresses-i1
+    level: intermediate
+    text: "A client app has an old server address in its code, and the server moved. What is the best long-term fix?"
+    options: ["Ship a new app build each time the server moves to a new address", "Ask every user to type the new address into their settings by hand", "Keep the old server running forever with its old address to avoid change", "Use the server's name in the app, and update its DNS record on a move"]
+    answer: 3
+    explanation: "A name in the app means future moves need only a DNS change. Rebuilding for each move, typing addresses by hand or keeping old servers alive are slower or harder to maintain."
+  - id: hard-coded-addresses-i2
+    level: intermediate
+    text: "A team wants to change a database address without a new release. Which approach allows that?"
+    options: ["Read the database name from a configuration setting that can be changed later", "Compile the address into the binary and rebuild the app for every single change", "Print the address in the user manual and ask people to memorise it", "Store the address in the source code and restart the operating system every day"]
+    answer: 0
+    explanation: "A configuration setting can change without rebuilding the software. The other options keep the address fixed in the build or rely on people or restarts to change it."
+  - id: hard-coded-addresses-i3
+    level: intermediate
+    text: "Why do names and records need to stay up to date when software relies on them?"
+    options: ["A stale record makes the software faster, because the old address is kept in a cache", "A stale record rebuilds the software automatically with the newest address in it", "A name that points to a stale record still sends clients to the old address too", "A stale record removes the need for any network, because the name answers itself"]
+    answer: 2
+    explanation: "A name is only as good as the record behind it, so a stale record keeps the old address alive. The other options describe speed, rebuilds or network removal that stale records do not cause."
+  - id: hard-coded-addresses-a1
+    level: advanced
+    text: "What is the trade-off of using names instead of addresses in software?"
+    options: ["Names are faster than addresses, so every request is quicker for every user on the network", "Software now relies on name lookups, so a DNS fault can break a healthy service", "Names remove the need for any server, since the name itself can answer the request", "Names stop the service from ever moving to a new address, which keeps it stable"]
+    answer: 1
+    explanation: "Names add a lookup step, so a DNS fault can cut off a healthy server. The other options claim speed, no server need or no movement, which are not true."
+  - id: hard-coded-addresses-a2
+    level: advanced
+    text: "Why might a hard-coded address still exist somewhere after a move?"
+    options: ["DNS copies every address into a permanent file that cannot be changed afterwards", "Routers keep a permanent memory of every address that has ever been used on them", "Addresses are copied to a vendor database automatically and then kept for good", "Old config files, scripts or devices can still hold it and keep using it quietly"]
+    answer: 3
+    explanation: "Addresses hide in old scripts, configs and devices that nobody remembers to update. The other options describe permanent copies that DNS and routers do not keep."
+  - id: hard-coded-addresses-a3
+    level: advanced
+    text: "How can a team find hard-coded addresses before a move?"
+    options: ["Search the code and configs for the old address, and check traffic logs", "Wait for the old address to expire, since addresses clear themselves after a week", "Ask the router to delete every address it has ever seen on the network", "Rename every server so the old address stops working for all software at once"]
+    answer: 0
+    explanation: "Searching code and configs finds the direct uses, and traffic logs show anything missed. The other options rely on expiry, deletion or renaming, which do not find hidden uses and would cause outages."

@@ -1,0 +1,56 @@
+concept: internet-peering
+questions:
+  - id: internet-peering-b1
+    level: beginner
+    text: "What is internet peering?"
+    options: ["A network paying a provider to carry all of its traffic to every country in the world", "Two networks swapping traffic directly, usually without paying transit fees", "A cable laid on the sea floor to join two continents together", "A rule that stops a network from sending traffic to a rival network"]
+    answer: 1
+    explanation: "Peering links two networks directly so they can swap traffic, usually without paying each other for transit. A paid provider or a sea cable is a different thing."
+  - id: internet-peering-b2
+    level: beginner
+    text: "What does a traditional transit provider charge for?"
+    options: ["Writing the domain names that a customer uses to reach its own website", "Sending a monthly report on the number of pages a site has published", "Carrying a customer's traffic across the internet for a fee, often by capacity", "Leasing a single room in a data centre with no network connection at all, just power"]
+    answer: 2
+    explanation: "Transit providers carry traffic for a fee, often priced by capacity. Peering differs because networks swap traffic directly, usually without that fee."
+  - id: internet-peering-b3
+    level: beginner
+    text: "Why do networks use an internet exchange point?"
+    options: ["So many networks can meet and peer in one place, without a link to each one", "So that every domain name is stored in one place for the whole internet", "So that all traffic must pass through one company's data centre to reach users", "So that each device gets its own IP address from the exchange"]
+    answer: 0
+    explanation: "An exchange lets many networks connect once and peer with many others. Names and addresses are not stored there, and traffic need not pass through one company."
+  - id: internet-peering-i1
+    level: intermediate
+    text: "Two networks in one city send traffic to each other through a distant transit provider. What is the best improvement?"
+    options: ["Shut down one of the networks so that the other has more capacity", "Move every user onto a single VLAN so that all of the traffic stays local to the city", "Ask the transit provider to raise its monthly price for the route", "Set up a direct peering link, or join a local exchange where both are present"]
+    answer: 3
+    explanation: "A direct link or a shared exchange keeps traffic local and avoids a long detour. Shutting a network or changing VLANs does not shorten the path."
+  - id: internet-peering-i2
+    level: intermediate
+    text: "A peering link is saturated at peak times. Which step is most likely to help?"
+    options: ["Add capacity to the peering link, or move some traffic to another route", "Reduce the number of colours on the router's front panel status lights, if any", "Turn off all DNS servers until the peak has passed for the day", "Change the speed setting of every laptop to its lowest available"]
+    answer: 0
+    explanation: "A saturated link needs more capacity or other routes for some traffic. Light colours, DNS shutdowns and laptop speeds do not change the load on the link."
+  - id: internet-peering-i3
+    level: intermediate
+    text: "Why might a peering arrangement come to an end?"
+    options: ["The other network has too many users to fit inside a single VLAN", "Traffic or cost no longer suits both sides, so the agreement may be ended", "Peering requires a new IP address each time the link is restarted by the engineer", "The provider's DNS server has been moved to a different building"]
+    answer: 1
+    explanation: "Peering is a business and technical agreement, and it can end when it stops suiting both sides. VLAN size, addresses on restart and the location of a DNS server do not end a peering."
+  - id: internet-peering-a1
+    level: advanced
+    text: "What is a main trade-off of settlement-free peering?"
+    options: ["It removes the need for any router, so every link becomes a single cable", "It makes the traffic visible to every provider on the internet at once", "It cuts transit cost but ties traffic to the peer, so capacity must be planned", "It guarantees a fixed speed of one gigabit to every destination on the internet"]
+    answer: 2
+    explanation: "Peering saves transit fees for traffic exchanged with that peer, but only for the routes it carries. Links must be sized for that load, and the other options are not true of peering."
+  - id: internet-peering-a2
+    level: advanced
+    text: "Why do large networks often peer in several places rather than one?"
+    options: ["A single peering point would make the domain names change on every single visit to the site", "Several points add resilience and bring traffic closer to users in each region", "Peering in one place makes the IP addresses of each user change daily", "Several points cut the number of routers needed to carry traffic to zero"]
+    answer: 1
+    explanation: "Several points give backup paths if one fails and shorten routes for users in each region. Names, user addresses and router counts do not change because of where peering happens."
+  - id: internet-peering-a3
+    level: advanced
+    text: "Why can a peering arrangement lower latency for a service?"
+    options: ["The peering link is always faster than the server's own disk storage and memory", "Peering replaces the need for DNS, so names resolve in one step", "Peering removes all packet loss from every path across the internet", "Traffic takes a shorter path with fewer hops, so the round trip is quicker"]
+    answer: 3
+    explanation: "Fewer hops and a shorter physical path reduce round-trip time. Peering does not remove packet loss or replace DNS, and link speed alone does not cut delay."

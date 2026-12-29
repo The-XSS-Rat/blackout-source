@@ -1,0 +1,56 @@
+concept: content-compression
+questions:
+  - id: content-compression-b1
+    level: beginner
+    text: "What does compression do to a web response?"
+    options: ["Makes the page's text larger so it is easier to read on small screens and in bright sunlight", "Makes the data smaller on the wire, so it arrives in fewer bytes", "Stores the response on the server so it is never sent", "Changes the page language to a shorter one"]
+    answer: 1
+    explanation: "Compression shrinks the bytes sent, so a response takes less time to arrive. It does not change text size, store responses or alter the language."
+  - id: content-compression-b2
+    level: beginner
+    text: "Which kinds of content compress well?"
+    options: ["Text such as HTML, CSS and JavaScript", "Photos and videos that are already compressed", "Files that are already zipped in an archive", "Random data from a random number generator"]
+    answer: 0
+    explanation: "Text has many repeated patterns, so it shrinks a lot. Photos, videos and archives are already compressed, and random data has no pattern to squeeze out."
+  - id: content-compression-b3
+    level: beginner
+    text: "A web server sends a 100 KB HTML page without compression. Why might switching on compression help?"
+    options: ["HTML files turn into images when compressed, so browsers can show them without any parsing", "Compression makes the page run on the server only", "HTML is text with many repeats, so a compressed copy can be much smaller", "Compression removes all the links from the page"]
+    answer: 2
+    explanation: "Repeated tags and words compress well, so the bytes sent fall. The other options describe changes that compression does not make."
+  - id: content-compression-i1
+    level: intermediate
+    text: "A site serves large JPEG photos, and compression is switched on for everything. What is the likely effect?"
+    options: ["The photos stop loading because compression blocks images, so every photo on the site fails", "The text grows to match the size of the photos", "The photos shrink by half, with no loss in any case", "Little gain on the photos, which are already compressed, but the text still shrinks"]
+    answer: 3
+    explanation: "JPEG photos are already compressed, so a second pass gains little, though text responses still benefit. Claims of halved photos or blocked images are wrong."
+  - id: content-compression-i2
+    level: intermediate
+    text: "A response is compressed on the server, but the browser still receives raw bytes. What is a likely cause?"
+    options: ["The client did not ask for compression, so the server sent the uncompressed copy", "The server compresses only after the page has finished loading in the browser, which is too late to help", "The compressed copy is stored on the user's disk instead", "Compressed responses are always sent without a header"]
+    answer: 0
+    explanation: "Compression is normally agreed in the request headers, so a client that does not ask gets the plain copy. The other options describe timing, storage or headers that do not match how it works."
+  - id: content-compression-i3
+    level: intermediate
+    text: "Why might a team set a minimum size before compressing a response?"
+    options: ["Small responses are always faster to compress than large ones, by a wide margin", "Compression only works on responses bigger than one gigabyte", "Very small responses can grow after compression, because of the format overhead", "A minimum size stops the response from being sent at all"]
+    answer: 2
+    explanation: "Compression adds a little overhead, so tiny bodies can end up larger. A minimum size skips compressing them, and the other options are false."
+  - id: content-compression-a1
+    level: advanced
+    text: "Why does compression trade server CPU for network bytes?"
+    options: ["Compression uses no processing at all, so it is always free to run on any server, however busy", "Compressing and decompressing take processing time, so a busy server may pay more than it saves", "Compression needs a separate network for every byte", "Compression moves the work to the user's printer"]
+    answer: 1
+    explanation: "Each compression costs CPU, which matters on a busy server, even though fewer bytes travel. The other options claim no cost or unrelated hardware."
+  - id: content-compression-a2
+    level: advanced
+    text: "Why cache a compressed copy of static content instead of compressing it on every request?"
+    options: ["Each request gets a different compressed copy, so caching is wasteful for the server and the client", "Cached copies cannot be sent over the network to clients", "Compression on every request is required by the browser", "Compressing once and reusing the result saves CPU on each later request for the same content"]
+    answer: 3
+    explanation: "Identical content compresses the same way each time, so one compression can serve many requests. The other options misstate how caching works or what browsers need."
+  - id: content-compression-a3
+    level: advanced
+    text: "A streamed response is compressed in chunks. What trade-off does that bring?"
+    options: ["Larger total bytes, because chunks cannot be compressed", "Smaller total bytes, but the client may wait for more data before it can show anything", "No effect on bytes or timing at all", "The client never gets the first chunk until the last chunk is sent, which defeats any streaming"]
+    answer: 1
+    explanation: "Compressors often buffer data, so a client may wait longer for the first visible bytes, though fewer bytes are sent overall. Chunks can still be compressed, so the larger-bytes option is wrong."

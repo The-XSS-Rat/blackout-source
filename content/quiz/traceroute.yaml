@@ -1,0 +1,56 @@
+concept: traceroute
+questions:
+  - id: traceroute-b1
+    level: beginner
+    text: "What does traceroute show?"
+    options: ["The path packets take, one router at a time", "The speed of every cable on the path", "The amount of memory in each router and its uptime", "The list of users logged on to a server"]
+    answer: 0
+    explanation: "Traceroute lists the routers a packet passes through on its way to a destination. Cable speed, memory and user lists are not part of its output."
+  - id: traceroute-b2
+    level: beginner
+    text: "What does the time-to-live field do in a packet?"
+    options: ["It sets the time of day on the packet", "It sets how long the cable can run before it needs a repeater", "It drops by one at each router and stops the packet at zero", "It counts the number of bytes sent"]
+    answer: 2
+    explanation: "Each router reduces the time-to-live by one, and a router that drops a packet at zero reports back. The field does not hold a clock time, a cable length or a byte count."
+  - id: traceroute-b3
+    level: beginner
+    text: "Why does a traceroute show a star for one hop?"
+    options: ["The router is painted in a special colour", "The cable at that hop is broken for good and cannot be fixed", "The router has been turned off at the wall", "The router did not send back a reply in time"]
+    answer: 3
+    explanation: "Some routers are set not to answer such probes, or they reply too slowly, so the tool shows no address. A star alone does not mean the path is broken beyond that point."
+  - id: traceroute-i1
+    level: intermediate
+    text: "A traceroute shows stars from the third hop onwards, all the way to the destination. What is the likely next step?"
+    options: ["Replace the destination's cable at once", "Check the path past that hop with another test, such as ping", "Turn off the traceroute tool and try again tomorrow", "Rename the destination host in the DNS and then flush its cache"]
+    answer: 1
+    explanation: "Stars that run on to the destination suggest a filter, a break or a silent router past that hop, so another test must confirm which. Changing cables, tools or names does not test the path itself."
+  - id: traceroute-i2
+    level: intermediate
+    text: "Why does traceroute send probes with increasing time-to-live values?"
+    options: ["To make each probe faster", "To count the bytes each router handles", "To make each router reveal itself in turn", "To check the colour of each router's lights"]
+    answer: 2
+    explanation: "Each probe expires one hop further along, so the router that drops it sends back a reply with its address. The other options are not what the time-to-live steps are for."
+  - id: traceroute-i3
+    level: intermediate
+    text: "Why might a traceroute path differ from the path your data usually takes?"
+    options: ["Traceroute ignores the destination entirely", "Traffic can be routed differently for each probe or by policy", "Packets always go by the shortest route only", "Each router keeps just one path forever, whatever the policy says"]
+    answer: 1
+    explanation: "Load balancing and routing policy can send probes and data along different paths. The other options are false claims about how routing works."
+  - id: traceroute-a1
+    level: advanced
+    text: "Why might traceroute show a different router at the same hop number in two runs?"
+    options: ["The routing changed, or load balancing spread the probes", "The tool counts hops by the clock time and the cable colour", "The hop number is set by the cable colour", "Routers take turns to be the first hop"]
+    answer: 0
+    explanation: "Paths can change between runs, and load balancing can send probes down different links. The other options are false claims about how hops are counted."
+  - id: traceroute-a2
+    level: advanced
+    text: "Why does a traceroute from one side of a network not prove that the return path is fine?"
+    options: ["Traceroute is only ever sent from one side of a network", "Replies follow their own route, which can differ from the outward path", "The path back is always the same as the path forward", "Traceroute cannot measure any path at all in a network made up entirely of routers"]
+    answer: 1
+    explanation: "Routing is set per direction, so the return path can differ, and fault finding may need tests from both ends. The other options are false claims about routing."
+  - id: traceroute-a3
+    level: advanced
+    text: "What is the main limit of traceroute as a fault tool?"
+    options: ["It shows the full contents of every packet", "It sets the time on each router, keeps a copy of its clock and resets its counters", "It proves that every hop is healthy", "It shows the route taken, but not whether traffic flows well along it"]
+    answer: 3
+    explanation: "Traceroute shows the route the probes took, but a route is not proof of good service. The other options are not what the tool does."

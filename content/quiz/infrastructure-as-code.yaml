@@ -1,0 +1,56 @@
+concept: infrastructure-as-code
+questions:
+  - id: infrastructure-as-code-b1
+    level: beginner
+    text: "What does infrastructure as code mean?"
+    options: ["Building network cables by hand, one connection at a time in the field, on site", "Describing servers and network setup in files that tools can apply again", "Writing the source code of the apps that run on the servers only", "Buying hardware in bulk from a single supplier each year"]
+    answer: 1
+    explanation: "Infrastructure as code keeps the setup in definition files, so the same result can be produced again. Hand-built cabling and bulk buying are not what the term means."
+  - id: infrastructure-as-code-b2
+    level: beginner
+    text: "Why is version control useful for infrastructure definitions?"
+    options: ["It makes cables run faster between the racks in the server room and the offices", "It removes the need to test any change before it is applied", "It stops engineers from reading the configuration at all", "It records each change, so you can see who changed what and go back"]
+    answer: 3
+    explanation: "Version control keeps a history of definitions, so changes can be reviewed and reverted. It does not change cable speed, remove testing or hide the files."
+  - id: infrastructure-as-code-b3
+    level: beginner
+    text: "What does a declarative tool do with a desired state?"
+    options: ["It compares the desired state with the real one and changes what differs", "It writes the desired state onto paper for an engineer to follow by hand each time", "It deletes the desired state after the first run to save storage", "It sends the desired state to a random device on the network"]
+    answer: 0
+    explanation: "A declarative tool works out the gap between the definition and the live system, then applies only what is needed. The other options describe manual or unsafe steps."
+  - id: infrastructure-as-code-i1
+    level: intermediate
+    text: "An engineer changes a switch setting by hand, and the next tool run puts it back. Why?"
+    options: ["The tool keeps a backup of the device and restores it at every restart and reboot", "The switch rejected the manual change, so no change was made to it", "The tool enforces the defined state, so a manual difference is overwritten", "The change was made in a different time zone, so the tool ignores it"]
+    answer: 2
+    explanation: "Declarative tools compare the device with the definition and correct any drift. The lasting fix is to change the source definition and run the tool again."
+  - id: infrastructure-as-code-i2
+    level: intermediate
+    text: "A team needs a test environment that matches production. What does code make easier?"
+    options: ["Copying each server's disk image by hand onto a spare drive every week", "Building the same environment again from the same definitions", "Running production traffic through the test servers without any plan", "Avoiding any review of the setup before it goes live"]
+    answer: 1
+    explanation: "Applying the same definitions again gives a matching environment. Manual disk copies drift from the source, and skipping review or mixing in live traffic adds risk."
+  - id: infrastructure-as-code-i3
+    level: intermediate
+    text: "Why should a change to network definitions go through review before it is applied?"
+    options: ["Reviews make the devices faster to start after each power cut", "Reviews replace the need for version control in the team's workflow", "Reviews remove the need to keep a record of what was changed", "One mistake in a definition can reach many devices in a single run"]
+    answer: 3
+    explanation: "A single run can change many devices at once, so an early check limits the damage a mistake can cause. Review does not replace version control or the change record."
+  - id: infrastructure-as-code-a1
+    level: advanced
+    text: "What is the main trade-off of applying one definition to many devices at once?"
+    options: ["A single mistake spreads widely, so changes need stages to limit reach", "Devices stop working entirely whenever a definition is written in YAML", "The definitions become unreadable for any engineer who reads plain text", "Each device needs a separate copy of the tool, which doubles the cost"]
+    answer: 0
+    explanation: "Fast, uniform change is the benefit, and a bad change reaches everything at once. Staged rollouts limit that reach, while the other options are not real trade-offs of the method."
+  - id: infrastructure-as-code-a2
+    level: advanced
+    text: "Why is drift a problem in a network managed by code?"
+    options: ["Drift makes the code run more slowly on the engineers' laptops", "Drift means the code is written in a different programming language each day and each team", "The definition no longer describes what is really running, so it cannot be trusted", "Version control stops storing the older versions of the files"]
+    answer: 2
+    explanation: "Drift means the live network has moved away from the code. The code is then no longer a reliable record, and the next run may change things unexpectedly."
+  - id: infrastructure-as-code-a3
+    level: advanced
+    text: "Why is it useful to split a definition into modules that each change independently?"
+    options: ["Modules make every device reboot at once so that the change completes sooner", "Smaller modules let teams change one part without touching the others", "Modules remove the need for any version control of the module files", "Modules force every device in the estate to share a single IP address"]
+    answer: 1
+    explanation: "Separate modules limit the reach of each change and make review simpler. Splitting does not remove version control, and it does not force devices onto one address."

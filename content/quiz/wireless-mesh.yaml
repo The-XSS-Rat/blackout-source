@@ -1,0 +1,56 @@
+concept: wireless-mesh
+questions:
+  - id: wireless-mesh-b1
+    level: beginner
+    text: "What is a wireless mesh network?"
+    options: ["A network where every device must be wired to one central switch", "Access points that link to each other wirelessly and relay traffic for one another", "A network that uses only the 5 GHz band and no other radio band at all", "A single router with one antenna that serves a whole large building from one central spot in the hall"]
+    answer: 1
+    explanation: "In a mesh, nodes pass traffic along a path, so coverage grows without running a cable to every node. A single router with one antenna is not a mesh, which needs several linked nodes."
+  - id: wireless-mesh-b2
+    level: beginner
+    text: "Why is a wired backhaul link preferred for mesh nodes?"
+    options: ["A wired link does not use the radio airtime that the mesh needs for relaying", "A wired link has no latency at all, so nodes never hold any packets even under heavy load", "A wired link makes each node use a larger number of network names", "A wired link means the nodes no longer need any power from the wall"]
+    answer: 0
+    explanation: "Wireless backhaul uses the same airtime for relaying and client traffic, which cuts throughput. A wired link frees that airtime so the nodes keep their speed."
+  - id: wireless-mesh-b3
+    level: beginner
+    text: "What is backhaul in a Wi-Fi network?"
+    options: ["The part of a room where the signal is weakest", "The name of the client that connects to a remote access point across the building", "The link that carries traffic between access points and the wider network", "The cable that connects a laptop to its power adapter"]
+    answer: 2
+    explanation: "Backhaul is the link from an access point back into the network core, whether wired or wireless. The other options describe coverage, clients and power cables."
+  - id: wireless-mesh-i1
+    level: intermediate
+    text: "A mesh node three hops from the wired network is slow. What is the likely cause?"
+    options: ["The node's network name is too long for the mesh to carry properly across all its hops", "The node has too many clients plugged into a single wall socket", "The node's cable from the switch is the wrong colour for its port", "Each radio hop uses airtime, so throughput falls with every extra hop"]
+    answer: 3
+    explanation: "Each relay uses airtime to receive and then send again, so throughput drops over more hops. Name length, cable colour and socket counts do not reduce throughput this way."
+  - id: wireless-mesh-i2
+    level: intermediate
+    text: "Which design lets a mesh add capacity without slowing every hop?"
+    options: ["Use one channel for every node so the mesh stays simple to manage", "Drop all wired links and run the backhaul only on the 2.4 GHz band", "Use a separate backhaul radio on its own channel, or wire the nodes together", "Set every node to maximum power and skip the channel plan altogether, so they all share"]
+    answer: 2
+    explanation: "A separate backhaul radio or wired links keep relaying out of the client airtime. One shared channel and maximum power make contention worse."
+  - id: wireless-mesh-i3
+    level: intermediate
+    text: "What is a sensible step when adding a mesh node to a dense site?"
+    options: ["Plan channels and node positions with a survey, then check the backhaul link", "Place the node as far from the main router as possible to extend coverage into the far rooms", "Turn off the existing access points so the new node is the only one left", "Give the new node the same channel and power as all of its neighbours"]
+    answer: 0
+    explanation: "A survey and a backhaul check place the node where it can relay well. Long hops and a shared channel cut the gain that the extra node should bring."
+  - id: wireless-mesh-a1
+    level: advanced
+    text: "Why must a mesh's hop count be planned with care?"
+    options: ["Because each hop needs a different network name for the relay to work", "Because the mesh needs at least five hops to form a stable tree", "Because a node cannot relay traffic unless it is wired to the internet connection at the edge", "Because every extra hop adds delay and uses airtime that clients would otherwise get"]
+    answer: 3
+    explanation: "Each relay adds delay and takes airtime from clients, so deep trees hurt speed and reliability. Planning keeps most nodes within a hop or two of a good backhaul."
+  - id: wireless-mesh-a2
+    level: advanced
+    text: "What is the main trade-off of wireless backhaul compared with wired backhaul in a mesh?"
+    options: ["Wireless backhaul gives faster links than any wired cable can carry in a building today", "Wireless backhaul is quick to fit but loses throughput as the hops grow", "Wireless backhaul removes all latency, so calls never break up", "Wireless backhaul needs no power, so the nodes can run on batteries"]
+    answer: 1
+    explanation: "Wireless backhaul is quick to install but shares airtime with clients, so throughput falls over hops. Wired backhaul costs cabling but keeps speed steady."
+  - id: wireless-mesh-a3
+    level: advanced
+    text: "Why does channel choice matter for mesh backhaul radios?"
+    options: ["Because channel numbers set the length of each hop in metres, exactly, for every building", "Because the mesh node must use channel 1 for its wired uplink to work", "Because a clear channel for backhaul stops relays competing with client traffic", "Because clients can only roam on the channel that the backhaul uses"]
+    answer: 2
+    explanation: "A clear channel lets relays move traffic without waiting for clients on the same air. Shared channels cause contention, which slows every hop."

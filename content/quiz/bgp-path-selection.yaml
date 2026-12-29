@@ -1,0 +1,56 @@
+concept: bgp-path-selection
+questions:
+  - id: bgp-path-selection-b1
+    level: beginner
+    text: "What does BGP choose for each destination prefix?"
+    options: ["One best path, chosen by attributes such as local preference", "The fastest link measured in megabits per second on the route", "Every path at once, sent in turn to each user of the network", "The path with the most hops, to spread the load more evenly"]
+    answer: 0
+    explanation: "BGP selects one best path per prefix using policy attributes, not measured speed. Sending every path at once or picking the longest path is not how it works."
+  - id: bgp-path-selection-b2
+    level: beginner
+    text: "Which BGP attribute is used to prefer one exit over another inside your own AS?"
+    options: ["Origin code, which is set by the ISP for each route", "The router's serial number used in the router ID field", "Local preference, which is passed around inside the AS", "Hop limit, which counts the TTL seen by each router"]
+    answer: 2
+    explanation: "Local preference is exchanged inside an AS and lets operators prefer one exit. Origin code, router IDs and hop limits do not steer the choice of exit in the same way."
+  - id: bgp-path-selection-b3
+    level: beginner
+    text: "What does a shorter AS path mean in BGP path selection?"
+    options: ["The route is slower because it crosses fewer networks on the way", "Fewer autonomous systems to cross, so it is usually preferred", "The route uses less bandwidth on each link it crosses in total", "The route is always the one with the cheapest transit contract"]
+    answer: 1
+    explanation: "All else equal, BGP prefers the path that crosses fewer autonomous systems. Shorter does not mean slower, and the AS path does not consider bandwidth or price."
+  - id: bgp-path-selection-i1
+    level: intermediate
+    text: "A customer wants traffic to leave via link A, not B, and both links reach the same destination. What is the usual approach?"
+    options: ["Shorten the cable to link A so that BGP sees it as faster", "Turn off BGP and use static routes for every prefix in use", "Let the ISP choose the exit on the customer's behalf each time", "Set higher local preference on the routes learned via link A"]
+    answer: 3
+    explanation: "Higher local preference on routes learned from link A makes it the preferred exit inside the AS. Cable length does not matter to BGP, and static routes or ISP choice are not the usual method."
+  - id: bgp-path-selection-i2
+    level: intermediate
+    text: "Why might an operator prepend its own AS number to a route?"
+    options: ["To make that path look longer so others prefer another one", "To make the route faster on the local link to the next hop", "To remove the route from the global routing table immediately", "To hide the operator's address range from the public internet"]
+    answer: 0
+    explanation: "Repeating the AS number lengthens the AS path, which can push others toward another route. It does not change link speed, remove routes or hide addresses."
+  - id: bgp-path-selection-i3
+    level: intermediate
+    text: "After local preference and AS path length tie, which attribute comes next in the usual order?"
+    options: ["Largest packet size that the route can carry on its link", "Origin type, with IGP preferred over EGP and incomplete", "The name of the ISP that sold the route to the customer", "A random pick made by each router when it first boots up"]
+    answer: 1
+    explanation: "After the AS path, BGP compares the origin type, preferring IGP over EGP and incomplete. Packet size, provider names and random picks are not BGP tie-breaks."
+  - id: bgp-path-selection-a1
+    level: advanced
+    text: "Why is BGP path selection based on policy and not on measured speed?"
+    options: ["BGP cannot read link speeds from any of the routers it runs on", "Policy reflects contracts and costs that speed alone cannot show", "Speed changes too rarely to be useful to a routing protocol at all", "Route speed is hidden by the IP protocol version that is in use"]
+    answer: 1
+    explanation: "Operators choose exits by contracts and costs, which speed measurements cannot capture. The other options are not reasons, and speed is not hidden by the IP version."
+  - id: bgp-path-selection-a2
+    level: advanced
+    text: "What is a risk of relying on one preferred provider for most routes?"
+    options: ["Every destination is reached at the same flat speed of ten megabits", "The provider can no longer carry traffic for its own customers at all", "Its outage can cut off many destinations, with reroutes taking time", "Routers must store two full copies of the table in memory always"]
+    answer: 2
+    explanation: "If most traffic leaves through one provider, its outage can cut off many destinations until routes converge elsewhere. Flat speeds and storage copies are not the risk here."
+  - id: bgp-path-selection-a3
+    level: advanced
+    text: "Why does BGP converge slowly after a link failure compared with a link-state IGP?"
+    options: ["BGP only runs on links that are not yet installed in the network", "BGP uses broadcast frames that are slower than unicast frames", "The IGP has no timers at all in its own design for failures", "BGP updates pass between many peers, each re-checking its paths"]
+    answer: 3
+    explanation: "BGP changes ripple through many peers, each re-running its selection and often waiting on timers. BGP uses TCP unicast, not broadcast, and link-state IGPs do use timers."

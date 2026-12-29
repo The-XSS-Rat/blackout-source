@@ -1,0 +1,14 @@
+# Chat only: terms refused anywhere inside a word, so compounds ("motherfucker", "bullshit", "dumbass") are caught. Only terms that do not
+# occur inside innocent words. NOT here: cunt (Scunthorpe), nigg (niggle, snigger), ass, cock, hit, tit. Lower-case, one per line.
+fuck
+shit
+bitch
+bastard
+asshole
+arsehole
+faggot
+dickhead
+dumbass
+fatass
+jackass
+cocksuck

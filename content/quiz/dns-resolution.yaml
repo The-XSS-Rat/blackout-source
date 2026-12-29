@@ -1,0 +1,56 @@
+concept: dns-resolution
+questions:
+  - id: dns-resolution-b1
+    level: beginner
+    text: "What does DNS do for a network user?"
+    options: ["It assigns each device its address when it first joins the network", "It turns a name, such as a web address, into the IP address a device connects to", "It sends each packet to the nearest router for the next hop", "It measures the speed and quality of the link between two devices on that network"]
+    answer: 1
+    explanation: "DNS maps names to addresses so people can use names and devices can still connect. Address assignment is the job of DHCP, a different protocol."
+  - id: dns-resolution-b2
+    level: beginner
+    text: "Which server gives the first hint in a DNS lookup chain?"
+    options: ["The mail server for the domain, which holds all of its addresses and its mail routing", "The web server that hosts the page the user is trying to reach", "The local printer, which keeps a copy of the zone file", "A root server, which points the resolver to the right top-level domain servers"]
+    answer: 3
+    explanation: "A resolver starts at the root, which refers it to the servers for each top-level domain. The mail and web servers hold only their own records, not the start of the chain."
+  - id: dns-resolution-b3
+    level: beginner
+    text: "What is a recursive resolver?"
+    options: ["A server that does the full lookup for a client and returns the final answer", "A server that holds the official records for one domain and nothing else", "A device that forwards every packet to the next router on the path it takes through the network", "A cache that stores copies of web pages so they load faster for users"]
+    answer: 0
+    explanation: "A recursive resolver follows the chain on the client's behalf and returns one answer. An authoritative server holds the official records for a zone, which is a different role."
+  - id: dns-resolution-i1
+    level: intermediate
+    text: "A user can reach a site by its IP address but not by name. Which check shows where the lookup breaks?"
+    options: ["Pinging the site by its IP address again, to check the route to the server", "Checking the speed of the user's internet connection with a full speed test run", "Querying each server in the chain, from the root to the authoritative server", "Restarting the user's browser to clear its history and any saved settings"]
+    answer: 2
+    explanation: "Asking each server in turn shows where answers stop coming back, which pins down the broken step. Testing the IP address or the connection speed does not touch the name lookup at all."
+  - id: dns-resolution-i2
+    level: intermediate
+    text: "Name lookups are slow on one network but fast on another. Which log is most useful first?"
+    options: ["The query log from the local resolver, which shows failing lookups and slow answers", "The battery log from the user's laptop, which tracks charge cycles", "The print queue on the office network, which shows waiting jobs", "The billing log from the internet provider, which lists monthly usage for every account"]
+    answer: 0
+    explanation: "A resolver query log shows which names fail or answer slowly, so the fault can be traced. The other logs do not record DNS queries at all."
+  - id: dns-resolution-i3
+    level: intermediate
+    text: "Some clients still get an old answer after a zone update. Which setting explains that?"
+    options: ["The number of hops the packets take to reach the resolver on the path", "The speed of the link between the client and the router on its floor", "The MTU size set on the client's network card for large frames", "The time to live that resolvers were told to hold the old answer for"]
+    answer: 3
+    explanation: "Resolvers keep an answer until its time to live runs out, even after the zone changes. Hop count, link speed and MTU do not affect how long a name answer is cached."
+  - id: dns-resolution-a1
+    level: advanced
+    text: "Why do most networks use a recursive resolver rather than letting each client query authoritative servers directly?"
+    options: ["It makes every name resolve to the same address for all clients on the network", "It caches answers for many clients, so lookups are fast and authorities get fewer queries", "It removes the need for any authoritative server in a zone at all, since caches hold everything", "It stops clients from needing to know any server address, since the resolver finds it"]
+    answer: 1
+    explanation: "A shared cache serves many clients, so the authoritative servers are queried far less often. Clients still need the resolver's address, and authoritative servers remain necessary for every zone."
+  - id: dns-resolution-a2
+    level: advanced
+    text: "Why can a name resolve on one resolver but not on another, when both reach the same root servers?"
+    options: ["The root servers return a different answer to each resolver for the same name", "The root servers answer only the first resolver that asks during each day", "They may hold different cached answers, so one may still have an old copy", "The two resolvers never share the same list of root servers at all"]
+    answer: 2
+    explanation: "Each resolver keeps its own cache, so an old or missing entry in one does not appear in the other. Root servers answer the same way for everyone, which rules out the first and second options."
+  - id: dns-resolution-a3
+    level: advanced
+    text: "Why do authoritative servers answer only for the zones they hold?"
+    options: ["So each zone has one place where its records are changed, which keeps answers consistent", "So they can cache answers for every other domain on the internet at once", "So they can forward mail for every other domain on the internet in turn", "So that clients can skip the resolver and query them directly, with no cache in the path at all"]
+    answer: 0
+    explanation: "Keeping a zone with one authoritative source means its records have one owner and one set of answers. Authoritative servers do not cache other domains, and they do not forward mail."

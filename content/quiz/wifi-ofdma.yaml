@@ -1,0 +1,56 @@
+concept: wifi-ofdma
+questions:
+  - id: wifi-ofdma-b1
+    level: beginner
+    text: "What does OFDMA do in Wi-Fi 6?"
+    options: ["It turns the access point into a wired switch that every client plugs into directly", "It splits one channel into smaller parts so several devices can use it at once", "It doubles every channel to 160 MHz for each client that connects", "It moves all Wi-Fi traffic from the 2.4 GHz band to the 6 GHz band"]
+    answer: 1
+    explanation: "OFDMA gives each device a small block of the channel, so many small transfers share one transmission. It is a Wi-Fi 6 feature, not a switch function or a change of band."
+  - id: wifi-ofdma-b2
+    level: beginner
+    text: "Why do small packets benefit most from OFDMA?"
+    options: ["Because small packets always take up the full 160 MHz width of the channel each time", "Because small packets skip the radio layer and go straight to the switch", "Because small packets are larger than the channel can carry in one go", "Because each small packet otherwise pays the full overhead of a transmission"]
+    answer: 3
+    explanation: "Without OFDMA each tiny packet needs its own wait and radio header, which can take longer than the data. Sharing one transmission spreads that cost across devices."
+  - id: wifi-ofdma-b3
+    level: beginner
+    text: "What is a resource unit in OFDMA?"
+    options: ["A block of subcarriers, given to one device for one transmission", "A unit that measures how much power the access point draws from the mains", "The full set of channels a router is allowed to use in a given country", "A type of cable used between the access point and the wired switch"]
+    answer: 0
+    explanation: "A resource unit is a group of subcarriers that the access point assigns to one station for a transmission. Power draw, national channel rules and cables are different things."
+  - id: wifi-ofdma-i1
+    level: intermediate
+    text: "A busy office has many laptops sending tiny chat messages. Which Wi-Fi 6 feature helps the access point most?"
+    options: ["Adding a second access point on the same channel, close to the first", "Raising the cable speed of the uplink to the switch in the cupboard", "OFDMA, so several laptops send small frames in the same transmission", "Turning off all clients but one for a period of the working day"]
+    answer: 2
+    explanation: "OFDMA lets several stations share one transmission, so small frames stop wasting airtime. A second access point on the same channel adds interference rather than capacity."
+  - id: wifi-ofdma-i2
+    level: intermediate
+    text: "What does the access point send to tell clients when to transmit in uplink OFDMA?"
+    options: ["A DHCP lease that gives each client its address for one day, renewed each morning", "A trigger frame that schedules which stations send, and on which resource units", "A beacon that carries only the time of day and nothing else", "A DNS query that resolves the name of each resource unit in turn"]
+    answer: 1
+    explanation: "In trigger-based uplink OFDMA the access point sends a trigger frame that gives each station its resource unit and timing. The other options are unrelated services or frames."
+  - id: wifi-ofdma-i3
+    level: intermediate
+    text: "A network engineer wants to know whether OFDMA is working. Which measure shows the effect best?"
+    options: ["The brand of the access point's power adapter", "The number of cables in the ceiling space above the office", "The length of the Ethernet cable from the switch to a printer on the far side of the room", "How often multi-user transmissions occur and how much airtime they use"]
+    answer: 3
+    explanation: "Counters for multi-user transmissions show how often OFDMA runs, and airtime shows whether it saves time. Adapters, cable counts and cable lengths say nothing about how the channel is used."
+  - id: wifi-ofdma-a1
+    level: advanced
+    text: "Why does OFDMA need a scheduler inside the access point?"
+    options: ["Because the access point must decide which devices share a transmission, and when", "Because clients cannot read the channel number without help from the switch and the router together", "Because the access point must copy every frame to the switch for logging", "Because OFDMA works only on wired links, which need a separate clock source"]
+    answer: 0
+    explanation: "The access point holds the queue, so it can pack several stations into one transmission and give each a slice. Without that control, stations would collide on the same slices."
+  - id: wifi-ofdma-a2
+    level: advanced
+    text: "What is the main trade-off of OFDMA on a channel where a few clients send large files?"
+    options: ["It makes large file transfers faster than any other feature in Wi-Fi", "It adds a fixed delay that stops any device from sending at all", "Its gain is small, because big transfers already fill a whole channel", "It removes the need for a radio, so the access point becomes a wired device"]
+    answer: 2
+    explanation: "Large transfers already fill most of a channel, so splitting it brings little gain. OFDMA helps most when many stations send small amounts of data."
+  - id: wifi-ofdma-a3
+    level: advanced
+    text: "Why does OFDMA reduce latency for many clients in a busy cell?"
+    options: ["It makes each client wait for a full free channel before it sends even one bit", "Stations get short, scheduled slots, so no one waits long for a free channel", "It stops all uplink traffic, so downlink is always faster for every station", "It moves traffic off Wi-Fi onto the wired switch whenever the cell is busy"]
+    answer: 1
+    explanation: "Short scheduled slots cut the waiting time for each station, which lowers latency under load. Scheduling does not stop uplink traffic, and it does not move traffic onto the wired switch."

@@ -1,0 +1,56 @@
+concept: reverse-dns
+questions:
+  - id: reverse-dns-b1
+    level: beginner
+    text: "What is reverse DNS used for?"
+    options: ["Turning a domain name into an IP address for the client to use", "Turning a MAC address into an IP address on the local segment", "Turning an IP address back into a name", "Counting the hops between two sites on the route"]
+    answer: 2
+    explanation: "Reverse DNS looks up a name from an address, using PTR records. Forward lookups, MAC mapping and hop counts are other jobs."
+  - id: reverse-dns-b2
+    level: beginner
+    text: "Which record type holds a reverse DNS answer?"
+    options: ["PTR, a pointer record that maps an address to a name", "MX, a record that names the mail servers for a domain on the internet", "CNAME, a record that makes one name an alias of another name", "TXT, a record that holds free text for a domain set by its owner"]
+    answer: 0
+    explanation: "Reverse answers are held as PTR records in a special reverse zone. MX, CNAME and TXT serve other purposes."
+  - id: reverse-dns-b3
+    level: beginner
+    text: "Why does a mail server often check reverse DNS for a sender?"
+    options: ["To choose the colour of the message that appears in the inbox", "To find the speed of the sender's cable connection to the internet", "To count how many emails the sender has sent during the whole day", "To check that the sending host has a name for its address on the internet"]
+    answer: 3
+    explanation: "Many mail servers look for a name behind the sender's address, and a missing name can get mail rejected or flagged. Colour, cable speed and counts are not checked this way."
+  - id: reverse-dns-i1
+    level: intermediate
+    text: "A logging tool shows raw IP addresses instead of names. What is the likely cause?"
+    options: ["The logging tool has a faulty colour setting on its dashboard screen", "The address has no PTR record, or the resolver cannot answer reverse lookups", "The MAC address table on the switch is full of stale entries from before", "The VLAN ID in the frame is set too large for the port on the switch"]
+    answer: 1
+    explanation: "With no PTR record or no reverse answer, the tool can only show the address. Colour, MAC tables and VLAN IDs do not affect name lookups."
+  - id: reverse-dns-i2
+    level: intermediate
+    text: "Who must set the PTR record for an address block?"
+    options: ["Any user, by editing it from a web browser on their own laptop", "Only the switch vendor, through its management page on the device", "The party that holds the address block, because it delegates the reverse zone", "The local printer, when it is first connected to the network in the office and set up by its installer"]
+    answer: 2
+    explanation: "Reverse zones follow address allocation, so the holder of the block delegates and edits those records. A browser, a vendor or a printer cannot change them."
+  - id: reverse-dns-i3
+    level: intermediate
+    text: "A new server needs a reverse name. What should you check first?"
+    options: ["That its forward name points to its address, and the PTR record matches it", "That its keyboard layout is set to British English on the console and its time zone", "That its wallpaper does not hide the clock on the desktop screen", "That its screen brightness is set above 50 per cent on the console"]
+    answer: 0
+    explanation: "A matching forward and reverse pair is what checks expect. Keyboard layout, wallpaper and brightness have no bearing on DNS."
+  - id: reverse-dns-a1
+    level: advanced
+    text: "Why do many organisations find reverse DNS hard to keep in step?"
+    options: ["Reverse DNS is stored only in the switch's flash memory on the device", "Reverse zones never change, so updates to them are never needed at all", "Reverse lookups are blocked by default on every network the organisation runs", "Each PTR record sits in a zone the address owner runs, so it can drift"]
+    answer: 3
+    explanation: "PTR and forward records live in different zones, so they can get out of step after a change. Switch memory, fixed zones and blocked lookups are not the reason."
+  - id: reverse-dns-a2
+    level: advanced
+    text: "A cloud provider assigns addresses that change often. What is a sensible design for reverse DNS?"
+    options: ["Turn off reverse DNS and hope that nothing on the network depends on it", "Automate PTR updates when addresses change, so the names stay in step", "Give every host the same PTR record to keep the zone simple to manage", "Use reverse DNS only for the printers that sit on the site network"]
+    answer: 1
+    explanation: "Automating updates keeps names current when addresses move. Disabling reverse DNS or sharing one record breaks checks that depend on accurate names."
+  - id: reverse-dns-a3
+    level: advanced
+    text: "Why is one PTR record shared by many hosts poor practice?"
+    options: ["It makes ping faster than a single record per host on the network", "It removes the need for a forward record for each host on the network, in any zone at all, ever", "Logs and checks then show the same name for different machines, so the names mislead", "It stops the reverse zone from being delegated to anyone else in future"]
+    answer: 2
+    explanation: "A shared name hides which host sent what, which confuses logs and mail checks. Ping speed and forward records are not improved by it."

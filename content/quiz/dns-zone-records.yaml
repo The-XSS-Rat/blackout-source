@@ -1,0 +1,56 @@
+concept: dns-zone-records
+questions:
+  - id: dns-zone-records-b1
+    level: beginner
+    text: "Which record type holds the IPv4 address for a name?"
+    options: ["MX record, which names the mail server that accepts mail for a domain", "CNAME record, which makes one name an alias of another name", "A record, which holds the IPv4 address for a host name in the zone", "TXT record, which holds free text that can be read for a domain"]
+    answer: 2
+    explanation: "An A record maps a name to an IPv4 address. MX records name mail servers and CNAME records create aliases, so both are different jobs."
+  - id: dns-zone-records-b2
+    level: beginner
+    text: "Which record names the mail servers that accept mail for a domain?"
+    options: ["MX, which names the servers that accept mail for the domain", "AAAA, which holds the 128-bit IPv6 address that a host name maps to", "NS, which names the servers that answer for the zone", "PTR, which maps an address back to a name"]
+    answer: 0
+    explanation: "MX records tell other servers where to deliver mail for the domain, with a preference value for each. AAAA holds IPv6 addresses, NS names the zone's servers, and PTR runs the other way."
+  - id: dns-zone-records-b3
+    level: beginner
+    text: "What does a CNAME record do?"
+    options: ["It gives a name a second IPv4 address so that traffic is shared between two servers", "It makes one name an alias for another name, which is then looked up in turn", "It stores the mail priority value for the domain's mail servers", "It sets the lifetime of every other record in the zone at once"]
+    answer: 1
+    explanation: "A CNAME points a name at another name, and the resolver then looks that name up. Sharing traffic across two addresses uses several A records, not a CNAME."
+  - id: dns-zone-records-i1
+    level: intermediate
+    text: "A website stopped loading after a typing error in its A record. What is the best fix?"
+    options: ["Add a second A record with the same wrong address, to balance the load", "Delete the whole zone file and start again from a blank copy", "Change the web server to a new model so the old address is ignored", "Correct the address in the A record's address field, then wait for the old answer to expire"]
+    answer: 3
+    explanation: "Fixing the record is the real repair, and caches clear once the old answer expires. Duplicating a wrong address or replacing hardware does not change what the name returns."
+  - id: dns-zone-records-i2
+    level: intermediate
+    text: "A user cannot send mail to a domain, but its website loads. Which record should you check first?"
+    options: ["The MX record for the domain, which names the servers that take its mail", "The PTR record for the web server's own address, used for reverse lookups", "The AAAA record for the web server, which holds its IPv6 address", "The CNAME record for the office printer, which is an alias for its name"]
+    answer: 0
+    explanation: "Mail routing depends on MX records, so a broken or missing MX stops mail while the website still works. The other records serve the web or printing, not mail delivery."
+  - id: dns-zone-records-i3
+    level: intermediate
+    text: "A service was retired, but its name still resolves to the old address. What should the team do?"
+    options: ["Leave the records in place, since removing them breaks the zone file", "Raise the time to live so that the name stops resolving sooner", "Remove the records for that service from the zone, along with the service itself", "Add a new record for the same name that points at the retired address, just in case"]
+    answer: 2
+    explanation: "Records left behind after a service ends send people to a dead address and make the zone harder to read. Removing a record cleanly does not break the zone, and a higher time to live keeps old answers longer."
+  - id: dns-zone-records-a1
+    level: advanced
+    text: "Why can a CNAME not sit at the zone apex alongside the other records the zone needs?"
+    options: ["Apex names are cached forever by every resolver, so a CNAME there would never be refreshed", "A CNAME may not share a name with other records, and the apex needs NS and SOA", "Root servers refuse any alias at the apex that points outside its own zone", "A CNAME is slower than an A record, so the apex must avoid any alias at all"]
+    answer: 1
+    explanation: "A name with a CNAME may hold no other record type, and the apex always carries NS and SOA records. The other options invent caching, root or speed rules that do not decide this."
+  - id: dns-zone-records-a2
+    level: advanced
+    text: "Why should an MX record point at a host name, not at a bare IP address?"
+    options: ["Mail servers refuse any connection made to a raw address that appears in the record", "The DNS root servers hold a copy of every MX record in the world", "Resolvers ignore any MX record that contains an address, so mail is never routed", "So the mail server's address can change without editing the MX record itself"]
+    answer: 3
+    explanation: "The MX record names a host, and that host has its own address record, so the address can change behind the name. The other options describe rules that do not exist in DNS or mail delivery."
+  - id: dns-zone-records-a3
+    level: advanced
+    text: "Why does a stale PTR record cause trouble for mail delivery?"
+    options: ["Some receiving servers check that a sender's reverse lookup gives a matching name", "PTR records set the time to live on the MX record for the whole domain", "PTR records store the list of root servers that the mail server should use", "PTR records are read only by printers on the network, so mail servers never check them"]
+    answer: 0
+    explanation: "Many receiving servers check reverse DNS on the sending address, and a stale PTR can make the check fail. The other options assign PTR records jobs they do not have."

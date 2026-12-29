@@ -1,0 +1,56 @@
+concept: cable-testing
+questions:
+  - id: cable-testing-b1
+    level: beginner
+    text: "What does a link light on a network port tell you?"
+    options: ["That the cable is free of any errors at all speeds", "That a physical link has been detected at the port", "That the cable is the correct length for the route", "That the device on the far end has a valid IP address"]
+    answer: 1
+    explanation: "A link light shows that the port has detected a physical connection. It does not prove the cable is free of errors, which needs a cable tester."
+  - id: cable-testing-b2
+    level: beginner
+    text: "A technician must show that a new copper run can carry gigabit traffic. Which tool gives that evidence?"
+    options: ["A cable tester that reports the rated speed and any error results", "A torch that checks the outer jacket for cracks", "A label printer that marks each end of the cable", "A ping that sends one packet to the far switch and waits for a reply from it"]
+    answer: 0
+    explanation: "A cable tester measures the run against its rated category and reports errors. A ping only shows that one packet came back, not that the cable can carry gigabit speeds reliably."
+  - id: cable-testing-b3
+    level: beginner
+    text: "Why test a cable after it is installed, not only when users report faults?"
+    options: ["A cable must be replaced every year to keep its speed", "A tester can repair a damaged cable while it is still in place, so no replacement is needed", "A cable can show a good link light yet still lose frames under load", "A new cable always carries less data than an old one"]
+    answer: 2
+    explanation: "A good link light does not prove the run is clean, so a test after installation catches faults early. A tester finds faults but cannot repair a cable."
+  - id: cable-testing-i1
+    level: intermediate
+    text: "Users on one floor report slow file copies, although the link light is green. What is the best next step?"
+    options: ["Replace the switch at once, because the port light shows the switch is faulty and must be swapped", "Ask users to restart their computers each morning", "Set the port to the highest speed it can offer", "Test the cable run for errors and check that it meets its rated speed"]
+    answer: 3
+    explanation: "A green light only shows a link, so testing the run for errors finds out whether the cable is the cause. Forcing a higher speed on a poor cable tends to cause more errors, not fewer."
+  - id: cable-testing-i2
+    level: intermediate
+    text: "A new copper run fails certification because one pair is untwisted near the jack. What is the usual fix?"
+    options: ["Tape the pairs together as tightly as possible at the far end", "Add a second cable in parallel to double the capacity, using the same jack and patch panel", "Re-terminate the jack and keep each pair twisted up to its contacts", "Lengthen the run so the signal has time to settle"]
+    answer: 2
+    explanation: "Pairs must stay twisted right up to the contacts, or crosstalk rises. Taping the pairs together does not restore the twists."
+  - id: cable-testing-i3
+    level: intermediate
+    text: "When is a cable tester most useful in fault finding?"
+    options: ["When a link is up but users see frame errors or poor speeds", "When a device is switched off at the wall socket", "When a switch needs a new firmware image", "When a DNS server returns the wrong address for a name that other clients resolve fine"]
+    answer: 0
+    explanation: "A link that is up but slow or error-prone points to the cabling, which a tester can check. The other cases are not cable faults."
+  - id: cable-testing-a1
+    level: advanced
+    text: "Why can a cable pass a simple continuity check and still fail at gigabit speed?"
+    options: ["The continuity tests use a voltage higher than the cable is rated for", "Continuity shows only that wires connect, not that pairs and terminations meet signal limits", "Gigabit links cannot run over copper at all, so every such link must be rebuilt with a fibre core", "Continuity testers measure the speed of light through the copper"]
+    answer: 1
+    explanation: "Continuity checks only that each conductor connects. Crosstalk, return loss and termination quality decide whether gigabit signals survive, and gigabit Ethernet does run over copper."
+  - id: cable-testing-a2
+    level: advanced
+    text: "Why do installers test fibre with an optical power meter or OTDR, not a copper cable tester?"
+    options: ["Fibre carries electricity, so it needs a higher test voltage", "Copper testers damage the glass core when they clip on", "Optical meters are cheaper to buy, so many teams use them for every job, whatever the cable", "Copper testers cannot read light loss or reflections in a glass core"]
+    answer: 3
+    explanation: "Fibre carries light, so loss and reflections need optical measurement. An OTDR can also locate a break along the fibre, which a copper tester cannot do."
+  - id: cable-testing-a3
+    level: advanced
+    text: "A cable passes its bench test but shows errors once fitted above a light fitting full of power cables. Why?"
+    options: ["Copper ages so quickly that any cable fails within a year", "Noise from nearby power cables can reach the installed run and cause errors", "Bench tests always use longer cables than the ceiling route, so they overstate the length loss", "Patch leads should never be tested because they are short"]
+    answer: 1
+    explanation: "A bench test does not show the installed route, where noise from nearby cables can reach the run. Testing the cable in place shows whether the route causes the errors."

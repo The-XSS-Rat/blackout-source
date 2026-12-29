@@ -1,0 +1,56 @@
+concept: path-diversity
+questions:
+  - id: path-diversity-b1
+    level: beginner
+    text: "What is path diversity?"
+    options: ["Using one very fast cable for all of a site's traffic in the building and on every floor", "Giving each device a different subnet mask on the network segment", "A mix of cable colours on the patch cords in a rack of equipment", "Having more than one route between two places, so one break does not cut them off"]
+    answer: 3
+    explanation: "Diverse paths mean a fault on one route leaves the other working. Speed, masks and cable colour have nothing to do with route choice."
+  - id: path-diversity-b2
+    level: beginner
+    text: "Two leased links to a site both fail on the same day. What is a likely cause?"
+    options: ["Both are managed from the same monitoring server in the head office", "Both run in the same duct or trench along the same road", "Both are on IPv6 rather than IPv4 addressing on the site network", "Both have a 1 Gbps port speed on the router at the site"]
+    answer: 1
+    explanation: "Two cables in one duct can be cut by the same digging. Protocol version and port speed do not link two physical failures."
+  - id: path-diversity-b3
+    level: beginner
+    text: "Why does a second contract with a provider not always give a second path?"
+    options: ["The second contract may use the same physical route underneath the network", "Contracts can only share one IP address between them on the link", "The provider must switch one contract off during business hours each week", "Two contracts always need two different domain names for the same site"]
+    answer: 0
+    explanation: "Providers often lease the same ducts, so two contracts can still meet at one break. Addresses, opening hours and domain names do not decide the route."
+  - id: path-diversity-i1
+    level: intermediate
+    text: "A provider says its backup link is diverse. How do you check that claim?"
+    options: ["Trust the sales sheet and sign the contract without further checks", "Count how many ports the router has free on the spare shelf", "Ask for the exact route of both links and compare where they meet", "Ping the provider's public website from home to see the response time"]
+    answer: 2
+    explanation: "A route list shows where the two links share a duct or a building entry. A sales sheet, free ports or a website ping say nothing about physical paths."
+  - id: path-diversity-i2
+    level: intermediate
+    text: "A new site needs two links. What design step helps most against a single dig?"
+    options: ["Buy the largest bandwidth that both links can offer on the price list", "Use the same carrier for both links, each on the cheapest route available", "Put both links into one spare duct to save time during the installation", "Choose routes that enter the building from different sides of the site"]
+    answer: 3
+    explanation: "Entry points on different sides keep a dig on one road from cutting both links. Bandwidth, one carrier and one shared duct all bring the links back together."
+  - id: path-diversity-i3
+    level: intermediate
+    text: "A spare link carries no traffic normally and may fail unnoticed. What should you check?"
+    options: ["Whether it is the same colour as the main link in the rack", "Whether it still comes up and carries traffic after a test failover", "Whether the spare cable is longer than the main cable in the duct", "Whether the spare link has exactly the same name as the main link"]
+    answer: 1
+    explanation: "A failover test proves the spare works when it is needed. Colour, cable length and names do not show whether a link will carry traffic."
+  - id: path-diversity-a1
+    level: advanced
+    text: "A spare route is much longer than the main route. What is the trade-off?"
+    options: ["Higher delay on the spare, but the site stays reachable when the main path breaks", "Lower delay on the spare, and no change to the uptime of the site", "The same delay, and the spare costs nothing to keep in service at all", "The spare route cannot carry any traffic at all while the main path is working normally in the network"]
+    answer: 0
+    explanation: "A longer path adds delay, but it keeps the site reachable during a break. Lower delay, zero cost and zero capacity are not true of a longer spare."
+  - id: path-diversity-a2
+    level: advanced
+    text: "Why might two diverse links still fail together during an outage?"
+    options: ["Diverse links always share the same IP prefix on the network", "The routers on both links ignore all of the route updates they receive from the network", "Both may depend on one upstream device or one exchange building in the city", "Both links must share the same fibre colour code on the patch panel"]
+    answer: 2
+    explanation: "A shared upstream device or building means one failure can still cut both paths. Prefixes, route updates and fibre colour are not shared causes."
+  - id: path-diversity-a3
+    level: advanced
+    text: "A company wants to design for diverse paths. Which trade-off matters most?"
+    options: ["Colour of the cable jackets against the amount of power used by the switch", "Cost of extra routes against the cost of an outage to the business", "Speed of the switch against the length of the subnet mask on the site", "Number of staff in the team against the number of DNS names in use"]
+    answer: 1
+    explanation: "Extra routes cost money, and an outage costs money too, so the design balances the two. Cable colour, mask length and staff numbers are not the trade."

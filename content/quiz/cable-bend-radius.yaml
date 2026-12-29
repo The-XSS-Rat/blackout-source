@@ -1,0 +1,56 @@
+concept: cable-bend-radius
+questions:
+  - id: cable-bend-radius-b1
+    level: beginner
+    text: "What does bend radius mean for a cable?"
+    options: ["The total weight a cable can hold on a rack shelf without sagging", "The tightest curve that a cable can bend through without damage", "The distance between two cable ties placed along a cable tray", "The speed a cable is rated to carry in one direction at most"]
+    answer: 1
+    explanation: "Bend radius is the tightest curve a cable can take without damage to its conductors or fibre. Weight, tie spacing and speed rating are different properties."
+  - id: cable-bend-radius-b2
+    level: beginner
+    text: "Why must a fibre patch cord not be bent sharply in a tray?"
+    options: ["A sharp bend lets light leak from the core and weakens the signal", "A sharp bend changes the cable's colour code in a permanent way", "A sharp bend makes the switch port negotiate a wrong speed at once", "A sharp bend makes the IP address on the attached device change"]
+    answer: 0
+    explanation: "A tight bend lets light leak out of the fibre, which raises loss. Colour codes, port speeds and addresses are not changed by bending a cable."
+  - id: cable-bend-radius-b3
+    level: beginner
+    text: "What is a typical effect of kinking a copper twisted-pair cable?"
+    options: ["The cable becomes faster, because the twisted pairs are tighter", "The cable gains a higher rated frequency automatically from the kink", "The twisted pairs are disturbed, causing errors and signal loss", "The sheath becomes a radio antenna that drops the switch port"]
+    answer: 2
+    explanation: "A kink upsets the twist and spacing of the pairs, so crosstalk and loss rise and errors follow. A kink never raises speed or rating, and it does not turn the sheath into an antenna."
+  - id: cable-bend-radius-i1
+    level: intermediate
+    text: "A cable tie pulls a patch cord into a tight loop behind a panel, and a link then shows CRC errors. What is the best action?"
+    options: ["Turn up the switch port speed to clear the errors on that link", "Replace the switch because the errors come from its ports", "Change the VLAN name so that the errors are not counted any more", "Loosen the tie, then reroute the cable with a gentle curve"]
+    answer: 3
+    explanation: "The tight loop is a likely source of damage, so easing the tie and rerouting the cable is the first fix. Port speed, switch replacement and VLAN names do not repair a damaged cable."
+  - id: cable-bend-radius-i2
+    level: intermediate
+    text: "How should a fibre run be routed to protect it from bend damage?"
+    options: ["Use radius guides and keep bends gentler than the cable's minimum", "Pull the fibre around the tightest corner to save some cable length", "Leave loops tight in the cabinet to keep the tray looking tidy", "Bend it in the same spot every day so that it keeps a set shape"]
+    answer: 0
+    explanation: "Radius guides and gentle bends keep the cable within its minimum radius. Tight corners, tight loops and repeated bends all risk damage to the fibre."
+  - id: cable-bend-radius-i3
+    level: intermediate
+    text: "Why does cable tension matter alongside bend radius?"
+    options: ["Tension only affects the colour of the outer jacket over time", "Tension has no effect at all once the cable is in its tray", "Pulling hard can stretch or damage the cable where it bends", "Tension changes the IP address that the cable carries to devices"]
+    answer: 2
+    explanation: "Pulling stresses the cable, and that stress concentrates at bends, which can damage the fibre or conductors. Jacket colour and addresses are not affected by tension."
+  - id: cable-bend-radius-a1
+    level: advanced
+    text: "Why is a bend radius rule for fibre often stricter under tension than at rest?"
+    options: ["Tension reduces the temperature rating of the cable in the rack", "Pulling adds stress at a bend, so the same curve can break the fibre", "Tension raises the rated speed of the link above its specification", "The bend rule is written only for copper cable and not for fibre"]
+    answer: 1
+    explanation: "Tension adds stress at the bend, so a curve that is safe at rest can break fibre during pulling. Temperature ratings, speed and copper-only rules are unrelated."
+  - id: cable-bend-radius-a2
+    level: advanced
+    text: "Why do installers leave spare length in a cabinet?"
+    options: ["Spare fibre lets the cable reach a faster switch later on", "Spare length increases the attenuation so the link is safer", "Spare coils make the cable rated for higher speeds than before", "Spare length lets a cable be moved or re-ended without tight bends"]
+    answer: 3
+    explanation: "Spare length lets engineers re-terminate or move a cable without forcing tight bends. Spare coils do not raise the speed rating, and extra attenuation would harm the link rather than make it safer."
+  - id: cable-bend-radius-a3
+    level: advanced
+    text: "A long copper run loops tightly to fit a tray. What problem might appear first?"
+    options: ["Pair crosstalk and return loss rise where the loop is tightest", "The cable runs faster in the loop, so the switch drops it", "The loop reduces the cable's MTU, which then breaks ARP", "The loop changes the VLAN tag written on each frame that passes"]
+    answer: 0
+    explanation: "Tight loops disturb the pair geometry, which raises crosstalk and return loss at the tightest point. Loops do not raise speed, change MTU or rewrite VLAN tags."

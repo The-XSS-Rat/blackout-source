@@ -1,0 +1,56 @@
+concept: retry-storms
+questions:
+  - id: retry-storms-b1
+    level: beginner
+    text: "What is a retry storm?"
+    options: ["Clients flooding a struggling service with repeated requests after a failure", "A burst of rain that damages the cables in an outdoor duct network on the site", "A set of spare switch ports that all power up at the same time after a reboot", "A new DNS record that spreads quickly to every resolver on the site network"]
+    answer: 0
+    explanation: "Many clients retry at once, so the load grows just as the service needs relief. Rain, spare ports and DNS records are unrelated to this pattern."
+  - id: retry-storms-b2
+    level: beginner
+    text: "Why do clients all retry at the same moment after an outage?"
+    options: ["They each have the same IP address and collide on the wire in the office", "A switch clock sends a reset signal to all of them at one time", "They all use the same timeout, so their retries line up with each other", "Each client has its own power supply, and they all reboot together after the outage"]
+    answer: 2
+    explanation: "Identical timeouts make clients wait the same time and retry together. Shared addresses, a switch clock and separate power supplies do not produce this pattern."
+  - id: retry-storms-b3
+    level: beginner
+    text: "Which fix helps most against a retry storm?"
+    options: ["Retry as fast as possible to clear the backlog of waiting requests", "Turn off all retries across the whole network at once for every client", "Add a second copy of every cable in the building for the same service", "Wait longer after each failure, with a random delay added to each wait"]
+    answer: 3
+    explanation: "Increasing back-off with jitter spreads retries over time so the service can recover. Fast retries add load, and extra cables do not cut the number of requests."
+  - id: retry-storms-i1
+    level: intermediate
+    text: "An API is overloaded, and clients retry every second. What is the problem with a fixed one second retry?"
+    options: ["One second is too short for a DNS lookup to finish on a slow network", "Every failed client retries on the same beat, so the load stays high on the service", "A one second timer stops the API from writing its logs to the disk on the server", "Switches cannot set a timer that short on any port of the network device"]
+    answer: 1
+    explanation: "A fixed beat means many clients come back together, so each wave hits the service again. DNS timing, logs and switch timers are not the issue."
+  - id: retry-storms-i2
+    level: intermediate
+    text: "Why cap the number of retries a client makes?"
+    options: ["A cap stops one client's requests piling up without end and adding load", "A cap makes each request faster on the first try the client makes", "A cap lets clients skip DNS for the next hour while the service recovers", "A cap stops packets from crossing a switch on their way to the server"]
+    answer: 0
+    explanation: "A limit gives up after a point, so the queue of work does not grow without end. Speed on the first try, DNS skipping and switch crossing are not affected by a cap."
+  - id: retry-storms-i3
+    level: intermediate
+    text: "A team adds jitter to its retries. What does jitter change?"
+    options: ["The size of each request that is sent to the service over the network", "The number of hops a request crosses on its path through the network", "The spacing of retries, so they arrive spread out over a window of time", "The colour code used in the response headers that come back from the server"]
+    answer: 2
+    explanation: "Random spacing breaks up the waves, so the server sees a smoother load. Packet size, hop count and response colour codes are not changed by jitter."
+  - id: retry-storms-a1
+    level: advanced
+    text: "What is the trade-off of long back-off times?"
+    options: ["Users see faster recovery, but the server takes more load while it is struggling", "Users wait longer after a short failure, but the service gets room to recover", "Clients never send any request again after the first failure they see", "The network needs more copper cable for each retry that is sent by a client"]
+    answer: 1
+    explanation: "Longer waits slow individual recovery but protect the service from overload. Faster recovery with more load, and copper use, are not the trade-off."
+  - id: retry-storms-a2
+    level: advanced
+    text: "Why is a retry budget useful across a whole fleet of clients?"
+    options: ["It lets every client retry in parallel without any limit on the count", "It removes the need for timeouts in each client on the fleet", "It makes the server ignore failed requests automatically without any logging", "It caps the share of extra retries, so a partial outage does not become a full one"]
+    answer: 3
+    explanation: "A budget limits how many retries a fleet adds, which stops a small fault growing into a larger one. Unlimited parallel retries and no timeouts make things worse."
+  - id: retry-storms-a3
+    level: advanced
+    text: "A short network blip causes a retry storm that lasts far longer than the blip. Why?"
+    options: ["The network stays broken until the users reboot their machines one by one", "The switch keeps the failed frames in memory for hours after the blip", "Queued retries arrive after recovery and keep the service overloaded", "The DNS cache holds the failure in place for a whole week on every client"]
+    answer: 2
+    explanation: "Backlogged retries arrive after the network recovers and keep the load high, so the outage outlasts the blip. Reboots, frame memory and DNS caching are not the cause."

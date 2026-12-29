@@ -1,0 +1,56 @@
+concept: arp-resolution
+questions:
+  - id: arp-resolution-b1
+    level: beginner
+    text: "What is the job of ARP on an Ethernet segment?"
+    options: ["It maps an IP address to the hardware address of that host", "It sends mail between two networks across the public internet", "It converts a domain name into an IP address for the client", "It measures the speed of a wireless link between two devices"]
+    answer: 0
+    explanation: "ARP maps an IPv4 address to a MAC address on the same segment. Name lookups are DNS work, and mail and link speed have nothing to do with ARP."
+  - id: arp-resolution-b2
+    level: beginner
+    text: "A host wants to send to another host on its subnet but has no ARP entry. What happens first?"
+    options: ["It sends the packet to the default gateway without asking first", "It drops the packet and waits for the user to retry the request", "It broadcasts an ARP request asking who has the target IP now", "It asks the DNS server for the hardware address of the target"]
+    answer: 2
+    explanation: "With no cached entry, the host broadcasts an ARP request, and the owner of that address replies with its hardware address. A same-subnet lookup does not go via DNS or the gateway."
+  - id: arp-resolution-b3
+    level: beginner
+    text: "Why does ARP work only on the local network?"
+    options: ["Broadcasts are routed across the whole internet by default in use", "Broadcast frames stop at a router, so the lookup stays on one segment", "The hardware address changes as soon as the packet leaves a switch port", "IP addresses are only assigned inside a single building on a site"]
+    answer: 1
+    explanation: "Broadcast frames do not cross routers, so an ARP request stays on its segment. Broadcasts are not routed across the internet, and hardware addresses do not change at a switch."
+  - id: arp-resolution-i1
+    level: intermediate
+    text: "A host reaches most servers on its subnet but not one, after that server was replaced. What is the most likely cause?"
+    options: ["The server has a new DNS name in the zone file", "The router's routing table has too many static routes set", "The client uses the wrong speed setting on its Ethernet port", "The client's ARP cache still holds the old hardware address"]
+    answer: 3
+    explanation: "A cached entry keeps pointing at the old network card until it times out or is cleared. A new DNS name or routing table does not affect a same-subnet lookup in this way, and port speed does not cause it."
+  - id: arp-resolution-i2
+    level: intermediate
+    text: "How do you clear one stale ARP entry on a Linux host?"
+    options: ["Delete that neighbour entry with the ip neighbour command", "Run a DNS cache flush on the local resolver service", "Reboot the core switch and wait for its cache to clear", "Change the subnet mask on the local interface and back again"]
+    answer: 0
+    explanation: "The ip neighbour command can delete one entry without a reboot. Flushing DNS, rebooting a switch or changing masks does not touch the ARP cache of this host."
+  - id: arp-resolution-i3
+    level: intermediate
+    text: "Two hosts on one segment both claim the same IP address. What symptom does ARP show?"
+    options: ["The default gateway replies with its own hardware address for all", "Replies for the address arrive from two different hardware addresses", "The switch stops forwarding frames to both hosts at the same time for a while", "DNS returns two IP addresses for the same name in every query"]
+    answer: 1
+    explanation: "Two hosts answering for one address show up as replies from two hardware addresses, and the ARP cache flips between them. The gateway and DNS are not involved in a clash on one segment."
+  - id: arp-resolution-a1
+    level: advanced
+    text: "Why do ARP cache entries have timeouts?"
+    options: ["So the switch can count how many frames each host sends", "So the DHCP server renews the IP address for each host daily", "So devices forget hardware addresses that are no longer used", "So broadcast traffic reaches routers across the whole network"]
+    answer: 2
+    explanation: "Entries expire so that a host that has moved or been replaced is learned again rather than trusted forever. Switch counts, DHCP renewal and broadcast reach have nothing to do with the timeout."
+  - id: arp-resolution-a2
+    level: advanced
+    text: "Why does a host send a gratuitous ARP after its address changes?"
+    options: ["It asks every host to resend its DNS records to the server", "It tells the router to stop forwarding traffic for that subnet", "It assigns a new hardware address to the network interface card", "It refreshes neighbours' caches so they learn the new mapping"]
+    answer: 3
+    explanation: "An unsolicited ARP announcement tells neighbours the new address-to-hardware mapping, so their caches update. It does not change any hardware address or alter DNS."
+  - id: arp-resolution-a3
+    level: advanced
+    text: "A large flat VLAN has heavy ARP traffic. Which design change most reduces that load?"
+    options: ["Split the large VLAN into smaller subnets with routers between them", "Raise the MTU on every host so that frames carry more data", "Turn off ARP on all hosts and rely on static entries for each", "Replace all cables in the building with a faster standard"]
+    answer: 0
+    explanation: "Smaller broadcast domains mean each ARP request reaches fewer hosts. A larger MTU, static entries for every host or faster cable does not shrink the broadcast reach."

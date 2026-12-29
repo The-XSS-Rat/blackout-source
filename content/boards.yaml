@@ -1,0 +1,69 @@
+templates:
+  - id: small
+    minPlayers: 2
+    maxPlayers: 5
+    assets:
+      - { id: portal, zone: edge, baseHp: 108 }
+      - { id: mail, zone: edge, baseHp: 108 }
+      - { id: vpn, zone: edge, baseHp: 108 }
+      - { id: api, zone: access, baseHp: 134 }
+      - { id: directory, zone: distribution, baseHp: 162 }
+      - { id: grid, zone: core, baseHp: 214 }
+    links:
+      - [portal, api]
+      - [mail, api]
+      - [vpn, api]
+      - [api, directory]
+      - [directory, grid]
+  - id: large
+    minPlayers: 6
+    maxPlayers: 20
+    assets:
+      - { id: portal, zone: edge, baseHp: 108 }
+      - { id: mail, zone: edge, baseHp: 108 }
+      - { id: vpn, zone: edge, baseHp: 108 }
+      - { id: api, zone: access, baseHp: 134 }
+      - { id: transfer, zone: access, baseHp: 134 }
+      - { id: directory, zone: distribution, baseHp: 162 }
+      - { id: hr, zone: distribution, baseHp: 162 }
+      - { id: ledger, zone: core, baseHp: 214 }
+    links:
+      - [portal, api]
+      - [mail, api]
+      - [vpn, transfer]
+      - [api, directory]
+      - [transfer, hr]
+      - [directory, ledger]
+      - [hr, ledger]
+
+# Site names by zone and domain: at least two each; no name is used twice on one board.
+# Zones: edge (Internet edge on screen), access, distribution and core.
+assetNames:
+  edge:
+    web: [Public news portal, City services website, National weather site]
+    routing: [Internet exchange port, Border router, Regional ISP uplink]
+    addressing: [Public DNS resolver, Home router DHCP pool, Provider address pool]
+    wireless: [Rural cell tower, City square hotspot, Coastal microwave link]
+    cloud: [Content delivery node, Public cloud on-ramp, Streaming edge cache]
+    cabling: [Cable landing station, Street fibre cabinet, Roadside splice point]
+  access:
+    web: [Front-end load balancer, Web cache cluster, Ticketing kiosk site]
+    routing: [Branch office router, Access switch stack, Metro ring node]
+    addressing: [Guest DHCP server, Branch DNS forwarder, Address translation gateway]
+    wireless: [Campus Wi-Fi, Airport access points, Stadium wireless network]
+    cloud: [Edge compute node, SD-WAN gateway, Remote backup gateway]
+    cabling: [Office patch panel, Building fibre riser, Outdoor PoE switch]
+  distribution:
+    web: [Application server farm, Staff intranet site, Message queue cluster]
+    routing: [Distribution switch pair, Route reflector, Inter-VLAN router]
+    addressing: [Internal DNS servers, Regional DHCP cluster, IP address manager]
+    wireless: [Wireless LAN controller, Mobile backhaul hub, Private 5G core]
+    cloud: [Virtual machine cluster, Container platform, Storage network]
+    cabling: [Data hall cable trays, Main distribution frame, Regional fibre hub]
+  core:
+    web: [National booking platform, Emergency alert portal, Central API platform]
+    routing: [National backbone router, Data centre spine switch, Core exchange fabric]
+    addressing: [Root DNS mirror, National numbering registry, National time server]
+    wireless: [Mobile core network, Satellite ground station, Emergency radio hub]
+    cloud: [National cloud region, Central data centre, National storage vault]
+    cabling: [Long-haul fibre trunk, Subsea cable terminal, Optical core switch]

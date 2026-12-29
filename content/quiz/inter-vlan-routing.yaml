@@ -1,0 +1,56 @@
+concept: inter-vlan-routing
+questions:
+  - id: inter-vlan-routing-b1
+    level: beginner
+    text: "What does a VLAN do on a switch?"
+    options: ["It converts copper cables into fibre so that the distances grow longer", "It sends traffic between two different countries across a wide link", "It splits one switch into separate logical networks at the second layer", "It sets the speed of each port to match the device connected to it"]
+    answer: 2
+    explanation: "A VLAN gives a group of ports its own broadcast domain on the same physical switch. Cable type, long-distance links and port speed are separate matters."
+  - id: inter-vlan-routing-b2
+    level: beginner
+    text: "Why can a device on VLAN 10 not reach a device on VLAN 20 directly?"
+    options: ["Each VLAN is its own broadcast domain, so traffic between them must be routed", "Switches only forward frames to devices that share an even VLAN number on the same port", "VLAN 20 always runs at a lower speed than VLAN 10 on the same switch", "Devices in different VLANs must share one MAC address to talk at all"]
+    answer: 0
+    explanation: "Switching works within a VLAN, so traffic between VLANs needs a layer three device such as a router or layer three switch. The other options are invented rules."
+  - id: inter-vlan-routing-b3
+    level: beginner
+    text: "What is a router-on-a-stick?"
+    options: ["A router mounted on a wall bracket that holds a single cable", "A switch that keeps its routing table in a small paper folder", "A router with one port wired only to a single user's laptop", "One router link that carries several VLANs as tagged traffic"]
+    answer: 3
+    explanation: "One physical link carries several VLANs with tags on the frames, so the router can route between them. The other options do not describe a VLAN design."
+  - id: inter-vlan-routing-i1
+    level: intermediate
+    text: "A host in VLAN 10 has a default gateway that sits in VLAN 20's subnet. What is the likely problem?"
+    options: ["The gateway is not in the host's own subnet, so the host cannot reach it directly", "Switches cannot carry any frames that belong to more than one VLAN on a trunk link at all", "The host's MAC address must be changed to match the VLAN 20 router", "VLAN 10 has too few ports, so the host cannot send any traffic out"]
+    answer: 0
+    explanation: "A host reaches its gateway directly only when the gateway is in its own subnet. The other options describe things that are not true of VLANs or MAC addresses."
+  - id: inter-vlan-routing-i2
+    level: intermediate
+    text: "Which setting lets one switch port carry several VLANs to another switch?"
+    options: ["A single access VLAN set to the highest number on the switch", "A port set to the maximum speed the switch supports for copper", "Tagging each frame with a VLAN ID on a trunk, such as 802.1Q", "A static route that sends all traffic to the first port on the switch"]
+    answer: 2
+    explanation: "A trunk tags each frame with its VLAN ID, so the far end knows which VLAN it belongs to. An access port carries one VLAN untagged, and routes or speed settings do not separate VLANs."
+  - id: inter-vlan-routing-i3
+    level: intermediate
+    text: "After a new VLAN is added, its hosts cannot reach the internet. Which check comes first?"
+    options: ["Check the speed of the monitor used to view the switch's status page on screen", "Check that the VLAN is on the trunk and the router has an interface for it", "Check the cable colour used on the patch panel in the server room", "Check that the hosts have the same font version installed on them"]
+    answer: 1
+    explanation: "The VLAN must be allowed on the trunk, and the router needs an interface or subinterface for its subnet. Monitor speed, cable colour and fonts do not affect routing."
+  - id: inter-vlan-routing-a1
+    level: advanced
+    text: "Why does a router-on-a-stick make the trunk a potential bottleneck?"
+    options: ["The trunk drops every frame with an odd VLAN number before it reaches the router", "The trunk is limited to one VLAN, so the router must handle all traffic alone", "The router must store each frame on disk before it is sent onward again", "Inter-VLAN packets cross the same trunk twice, to the router and back again"]
+    answer: 3
+    explanation: "Traffic between two VLANs goes up the trunk to the router and back down it, so one link carries both crossings. The other options are false claims about how trunks or routers behave."
+  - id: inter-vlan-routing-a2
+    level: advanced
+    text: "Why might a layer three switch be preferred to router-on-a-stick in a large campus?"
+    options: ["A layer three switch cannot carry VLAN tags on any of its ports, whatever its model", "It removes the need for a default gateway on the hosts entirely", "It routes between VLANs on the switch itself, with no single trunk to a router", "It stops all unicast traffic from leaving the switch at all"]
+    answer: 2
+    explanation: "Routing inside the switch avoids sending all inter-VLAN traffic over one trunk to an external router. Hosts still need a default gateway, and a layer three switch does carry tags."
+  - id: inter-vlan-routing-a3
+    level: advanced
+    text: "Why do designers pick the subnet size for each VLAN carefully?"
+    options: ["A larger subnet makes the switch convert frames into packets sooner", "Too large wastes addresses and widens the broadcast domain; too small runs out", "Subnet size only changes the colour of the status lights on the router", "Smaller subnets increase the speed of every host's ping test by a fixed amount"]
+    answer: 1
+    explanation: "Oversized subnets waste addresses and give every broadcast more hosts to reach. Undersized subnets run out of room for growth, while the other options describe effects that subnet size does not have."

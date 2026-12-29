@@ -1,0 +1,56 @@
+concept: synthetic-monitoring
+questions:
+  - id: synthetic-monitoring-b1
+    level: beginner
+    text: "What is synthetic monitoring?"
+    options: ["Recording every user's keystrokes and mouse clicks for later review by staff", "Waiting for users to report faults before anyone looks", "Monitoring that counts only the hardware temperature", "Scripted checks that run on a schedule to test a service as a user would"]
+    answer: 3
+    explanation: "Synthetic monitoring runs planned checks that act like a user, so faults show up before real users are affected. The other options describe recording, waiting or hardware-only checks."
+  - id: synthetic-monitoring-b2
+    level: beginner
+    text: "Why run checks from outside the data centre?"
+    options: ["They see what remote users see, including the path into the network", "They are cheaper because they never leave the building and need no network at all", "They replace the need for any internal monitoring", "They stop the service from being checked at night"]
+    answer: 0
+    explanation: "A check from outside follows the same path as a user, so it catches faults on the way in. The other options make cost claims or describe stopping checks, which are not the reason."
+  - id: synthetic-monitoring-b3
+    level: beginner
+    text: "What does a synthetic check show that a server log may miss?"
+    options: ["How many users have bookmarked the page and shared it with their colleagues", "The colour of the server's front panel", "Whether a user journey works end to end, even with no real users online", "The number of fans spinning in each rack"]
+    answer: 2
+    explanation: "A scripted journey proves the path works, even at quiet times when logs show little traffic. The other options describe facts that the check does not test."
+  - id: synthetic-monitoring-i1
+    level: intermediate
+    text: "A synthetic check fails at 03:00 but no users complain. What should you do?"
+    options: ["Ignore it, because nobody was using the service at that hour and the team was asleep", "Investigate, because the check may have found a real fault before users did", "Turn off the check so it stops alerting", "Delete the check's script and start again at once"]
+    answer: 1
+    explanation: "A failing check at a quiet hour can reveal a real fault before the users arrive. The other options dismiss or remove the signal, which lets a fault grow unseen."
+  - id: synthetic-monitoring-i2
+    level: intermediate
+    text: "After a fix, why re-run synthetic checks?"
+    options: ["Because the check results are always wrong after any change to the service or its hosts", "Because re-running clears the old logs from the server", "To confirm the fix really works, not just that the change was made", "To add more users to the test account"]
+    answer: 2
+    explanation: "A change being applied does not prove it works, so a fresh check shows the outcome. The other options describe effects that re-running a check does not have."
+  - id: synthetic-monitoring-i3
+    level: intermediate
+    text: "A check tests only the home page. Why is that weak?"
+    options: ["The home page can load while login or checkout is broken", "A home page never changes, so there is nothing to test", "Home pages are always served from a separate network", "Checks should only ever test the server's clock and the time zone on each host"]
+    answer: 0
+    explanation: "A page that loads says little about whether users can complete tasks. The other options make claims that are not true about home pages or checks."
+  - id: synthetic-monitoring-a1
+    level: advanced
+    text: "What is the trade-off of very frequent synthetic checks?"
+    options: ["They cost no load at all on the target service, even when run every few seconds", "They remove the need for any alert tuning", "Earlier detection at the cost of more load and more alerts to tune", "They make the service's own logs unnecessary"]
+    answer: 2
+    explanation: "Frequent checks spot faults sooner but add load and noise that must be tuned. The other options claim checks are free, need no tuning or replace logs."
+  - id: synthetic-monitoring-a2
+    level: advanced
+    text: "Why keep check scripts simple and stable?"
+    options: ["Simple scripts let the service skip every real request", "Complex scripts are always more accurate than simple ones, and they never break at all", "Stable scripts remove the need for any alerting at all", "Fragile scripts raise false alarms and teach people to ignore alerts"]
+    answer: 3
+    explanation: "Brittle checks break often, and repeated false alarms train staff to ignore the real ones. The other options either claim the wrong effect or describe a problem that simple scripts do not cause."
+  - id: synthetic-monitoring-a3
+    level: advanced
+    text: "Why might a synthetic check pass while a real user still fails?"
+    options: ["Synthetic checks always run on the users' own devices, with the same settings as the user", "The check takes a different path or device than the user, so it misses that case", "The service never changes after a check passes", "Users never reach the service at the same time as a check"]
+    answer: 1
+    explanation: "A check using another browser, network or account may miss a fault that a real user meets. The other options make claims that are false about how checks and users work."

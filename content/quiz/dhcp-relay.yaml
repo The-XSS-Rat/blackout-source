@@ -1,0 +1,56 @@
+concept: dhcp-relay
+questions:
+  - id: dhcp-relay-b1
+    level: beginner
+    text: "What does a DHCP relay agent do?"
+    options: ["It hands out IP addresses from its own local pool to every device it can reach", "It forwards DHCP requests from a client subnet to a DHCP server on another subnet", "It turns domain names into IP addresses for the clients on its network segment", "It translates private addresses into public addresses when clients reach the internet"]
+    answer: 1
+    explanation: "A relay listens for the broadcast request and passes it on to the server, so one server can serve many subnets. Handing out the addresses is the job of the server, not the relay."
+  - id: dhcp-relay-b2
+    level: beginner
+    text: "Why does a new DHCP client start by sending a broadcast?"
+    options: ["It wants to look up the DNS server by name before it has any address of its own to use", "It must announce its MAC address to the router before it can send", "It does not yet know the address of any DHCP server, so it asks every device nearby", "It is asking the router to set its default gateway before any server is known"]
+    answer: 2
+    explanation: "A new client has no address and no server address, so it broadcasts on the local segment. Routers do not forward that broadcast, which is why a relay is needed across subnets."
+  - id: dhcp-relay-b3
+    level: beginner
+    text: "Where is a DHCP relay normally configured?"
+    options: ["On the router or layer 3 switch at the edge of the client subnet", "On the DHCP server, which lists every subnet it should answer for", "On each client, pointing at the nearest DHCP server by address", "On the DNS server, which maps client names to their addresses"]
+    answer: 0
+    explanation: "The relay sits on the router interface that faces the client subnet. Scopes live on the DHCP server, but the relay itself is set on the router."
+  - id: dhcp-relay-i1
+    level: intermediate
+    text: "Clients on VLAN 30 get no address, while the DHCP server sits on VLAN 10. Which step should you take first?"
+    options: ["Point the client DNS setting at the server address on VLAN 10, which the clients can then reach", "Add a static route on every client that points at the DHCP server", "Enable a DHCP relay on the VLAN 30 gateway that points at the server", "Raise the lease time so clients keep the address they already have"]
+    answer: 2
+    explanation: "The broadcast from VLAN 30 does not cross the router, so the gateway must relay it to the server. Raising the lease time does nothing for a new client that has no lease yet."
+  - id: dhcp-relay-i2
+    level: intermediate
+    text: "A relay is set up on a new subnet, but the server log shows no request from it. What is the most likely cause?"
+    options: ["The DNS server has no record for the router, so the relay stays switched off", "The cable to the client is longer than the relay supports, so requests are dropped", "The server holds an address for every device, so it ignores any new request", "The relay aims at the wrong server address, so forwarded requests never arrive"]
+    answer: 3
+    explanation: "A relay that aims at the wrong address sends its requests nowhere useful, so the server never sees them. The DNS record and cable length do not switch off a relay."
+  - id: dhcp-relay-i3
+    level: intermediate
+    text: "Which change cuts the number of DHCP servers you must run and patch?"
+    options: ["Relaying requests from each subnet to one shared server", "Giving each subnet a static address for its gateway", "Switching every client to link-local addresses only, with no server involved at all", "Turning off DHCP and typing addresses into each client"]
+    answer: 0
+    explanation: "Relays let every subnet use one central server, so there is one set of pools to run. Static gateways and manual typing add work instead of removing it."
+  - id: dhcp-relay-a1
+    level: advanced
+    text: "What is the main benefit of one central DHCP server reached through relays, rather than a server on every subnet?"
+    options: ["Clients then use IPv6 automatically, so no address pool needs defining", "Pools and leases sit in one place, so scopes cannot overlap and reporting is simple", "Renewals stop, because every client keeps its first address for life", "The router no longer needs any route, because the server carries the traffic itself"]
+    answer: 1
+    explanation: "One server holds all the scopes, so the pools cannot clash and the records sit in one place. Leases still expire and renew, so the claim that clients keep addresses for life is wrong."
+  - id: dhcp-relay-a2
+    level: advanced
+    text: "A relay works for most subnets, but one subnet gets no address. Which fault is the best first check?"
+    options: ["The switch uses a faster link speed than the router supports, so frames are dropped", "The DNS server holds too many zones to answer relayed requests in time", "The server has no pool defined for that subnet, so it has nothing to offer", "The relay on that subnet has a lower priority number than the other relays"]
+    answer: 2
+    explanation: "A scope must exist on the server for each subnet that gets addresses, so a missing pool gives exactly this symptom. The other faults would affect many subnets or are not how relays work."
+  - id: dhcp-relay-a3
+    level: advanced
+    text: "How does the server know which pool to use for a request that arrived through a relay?"
+    options: ["The client writes its pool name into the broadcast before the relay sees the request", "The server asks the router for a list of free addresses before each reply", "The relay copies its whole pool from the server into the router's memory", "The relay stamps its own address on the request, and the server picks that pool"]
+    answer: 3
+    explanation: "The relay records the subnet it serves in the request, so the server can choose the right scope. Clients do not know the pool name, and the server does not query the router."

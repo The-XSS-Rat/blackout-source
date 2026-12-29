@@ -1,0 +1,56 @@
+concept: microwave-links
+questions:
+  - id: microwave-links-b1
+    level: beginner
+    text: "What is a microwave link?"
+    options: ["A radio link that carries data between two fixed points", "A cooking appliance used in a server room", "A cable that carries data under the ground in a buried duct", "A type of fibre that uses sound waves"]
+    answer: 0
+    explanation: "A microwave link uses high-frequency radio beams between two fixed antennas. It is not a cable or a cooking device."
+  - id: microwave-links-b2
+    level: beginner
+    text: "What must a microwave link have between its two antennas?"
+    options: ["A wall of metal to block other signals", "A clear line of sight with no major obstacles", "A cable running alongside the path, buried to a set depth", "A road sign showing the way"]
+    answer: 1
+    explanation: "The beam needs a clear path between the antennas, so trees, hills and buildings must stay out of the way. A metal wall would block the beam, and a cable is not needed."
+  - id: microwave-links-b3
+    level: beginner
+    text: "Why does heavy rain weaken a microwave link?"
+    options: ["Rain adds electrical noise to the cable wires that run to the dish", "Rain cools the antenna and stops it", "Water absorbs and scatters radio energy, worst at high frequencies", "Rain makes the antennas move"]
+    answer: 2
+    explanation: "Water droplets absorb and scatter the signal, and higher frequencies suffer most. Cable noise and moving antennas are different faults."
+  - id: microwave-links-i1
+    level: intermediate
+    text: "A link runs well on dry days but drops in heavy storms. What is the best first design change?"
+    options: ["Add a second Wi-Fi access point to the whole office building", "Replace the copper cable inside the building", "Turn up the speed of the office laptops", "Use a lower-frequency band, with extra fade margin"]
+    answer: 3
+    explanation: "Lower frequencies suffer less from rain, and a fade margin keeps the link up in storms. Office cables and laptop speeds do not affect the radio path."
+  - id: microwave-links-i2
+    level: intermediate
+    text: "Before installing dishes, what should the engineer check first?"
+    options: ["The path between the two sites for trees and buildings", "The colour of the dish casing and the name of its installer", "The name of the building's receptionist", "The brand of the office kettle"]
+    answer: 0
+    explanation: "Obstacles on the path can block the beam, so a path survey comes first. Casing colour and staff names have no bearing on the radio path."
+  - id: microwave-links-i3
+    level: intermediate
+    text: "A link's signal is weak on a clear day. Which problem is most likely?"
+    options: ["The microwave link is too short to carry data", "Antennas are misaligned on the mount", "The router's clock shows the wrong time", "The office printer is out of paper"]
+    answer: 1
+    explanation: "Misaligned antennas send their beam away from the other dish, so the signal drops even in clear weather. Clock and printer faults do not affect the radio signal."
+  - id: microwave-links-a1
+    level: advanced
+    text: "Why does a designer keep a clearance zone around the direct line between antennas?"
+    options: ["So the antennas can be mounted higher than the trees and the nearby hills", "So birds can nest between the dishes", "So the beam spreads out, and objects near the direct path cut the signal", "So the link can be moved without any realignment"]
+    answer: 2
+    explanation: "The beam spreads into an elliptical zone, and objects inside it reduce the received signal even when the direct path looks clear. Clearing that zone keeps the signal strong."
+  - id: microwave-links-a2
+    level: advanced
+    text: "Why do operators often prefer a lower frequency band for a long microwave hop in a rainy region?"
+    options: ["Lower bands carry more data than higher ones", "Lower bands need no antenna alignment", "Lower bands are cheaper to buy in every case", "Lower bands suffer less rain fade over distance"]
+    answer: 3
+    explanation: "Rain fade grows with frequency, so lower bands keep the link up longer in wet weather. The usual cost is less capacity, which makes this a trade-off."
+  - id: microwave-links-a3
+    level: advanced
+    text: "What is the main trade-off of a very narrow beam on a microwave link?"
+    options: ["Precise aiming is needed, and wind can drift the beam off target", "The beam can reach any side without alignment", "Heavy rain stops affecting the signal", "The link gets a longer range with no other cost to the operator at all"]
+    answer: 0
+    explanation: "Narrow beams reach far with strong gain, but they must stay aimed, so wind and mount movement matter. The other options are not true of narrow beams."

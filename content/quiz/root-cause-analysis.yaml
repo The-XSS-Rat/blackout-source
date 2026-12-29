@@ -1,0 +1,56 @@
+concept: root-cause-analysis
+questions:
+  - id: root-cause-analysis-b1
+    level: beginner
+    text: "What is root cause analysis?"
+    options: ["Looking up the DNS root servers on the internet when a site is slow to load", "Finding the underlying reason a fault happened, not only the symptom", "Ranking the switches in a rack by their port speed and their age in years", "Counting how many users a site has each day from its access logs"]
+    answer: 1
+    explanation: "Root cause analysis looks past the visible fault to the reason it occurred, so the same fault does not return. DNS root servers and port rankings are different topics."
+  - id: root-cause-analysis-b2
+    level: beginner
+    text: "A switch reboots at 2am every night. What is a sensible first step?"
+    options: ["Replace the switch without looking at its logs or its schedule first", "Change the switch's name so that the problem goes away from the reports", "Tell all users to restart their PCs at 2am each night to clear it", "Check the logs and schedules at that time for a job or power event"]
+    answer: 3
+    explanation: "A fault at a fixed time often points to a scheduled job, backup or power event. Replacing hardware, renaming it or asking users to restart does not find the trigger."
+  - id: root-cause-analysis-b3
+    level: beginner
+    text: "What is the 5 whys method used for?"
+    options: ["Asking why repeatedly, so each answer digs closer to the cause", "Counting five symptoms in every incident report that is filed", "Setting five rules for the cabinet doors in the server room", "Ranking five staff members by their experience with the network"]
+    answer: 0
+    explanation: "Repeating why moves from the symptom towards the underlying reason. It is not a count of symptoms, a rule for doors or a staff ranking."
+  - id: root-cause-analysis-i1
+    level: intermediate
+    text: "A link drops every few days. Engineers reset the port each time and the link comes back. What is missing?"
+    options: ["A faster cable for the port, since the old one must be too slow", "A new IP address for the port's switch on the management VLAN", "A check for the underlying cause, such as a faulty cable, optic or port", "A new VLAN for the port's users to stop the drops from happening"]
+    answer: 2
+    explanation: "A reset clears the symptom, but the fault returns, so the cable, optic or port needs testing. A faster cable, new addresses and new VLANs do not explain the drops."
+  - id: root-cause-analysis-i2
+    level: intermediate
+    text: "Why should you check the time of each fault in a log?"
+    options: ["Logs only record faults that happen at midday, so the times are a clue", "Times show patterns, such as faults at peak load, that point to a cause", "Times are needed to set the colour of the switch's status light on the panel", "Times change the speed of the link each time they are read from the log"]
+    answer: 1
+    explanation: "A set of timestamps can reveal a link between faults and load, backups or heat. Logs do not only record midday faults, and times do not set colour or speed."
+  - id: root-cause-analysis-i3
+    level: intermediate
+    text: "What should you do before you assume a fault is fixed?"
+    options: ["Confirm the fault stays away through a full cycle of normal load", "Close the ticket on the same day as the reset, to keep the queue short", "Ask the vendor to rename the device so that it is easier to recognise", "Remove the old logs so that the record looks clean to the auditors"]
+    answer: 0
+    explanation: "A fix should hold through normal load, such as a full working week, before you close it. Closing early, renaming and deleting logs hide the evidence."
+  - id: root-cause-analysis-a1
+    level: advanced
+    text: "Why does an intermittent fault need a longer logging window than a steady fault?"
+    options: ["Steady faults never show up in the logs at all, so they need no logging", "Logs need time to warm up before they begin recording on a new device", "A long log removes the need to check the clock on the device at all", "The fault may appear rarely, so you need enough time to catch a pattern"]
+    answer: 3
+    explanation: "A rare fault can hide in a short log, so a longer window helps show when it occurs. Steady faults do show in logs, and clocks still need checking."
+  - id: root-cause-analysis-a2
+    level: advanced
+    text: "A review finds the root cause is a missing change control step. What is a trade-off of fixing it?"
+    options: ["The network becomes faster for every user straight away after the change", "There is no cost, and nobody needs to change how they work each day", "Stricter steps slow each change, but they stop many outages from starting", "Staff no longer need to write any records of the work they carry out"]
+    answer: 2
+    explanation: "Adding steps costs time for each change, yet it cuts the outages that come from poor planning. Speed gains, zero cost and no records are unlikely results."
+  - id: root-cause-analysis-a3
+    level: advanced
+    text: "What is a common pitfall in root cause analysis?"
+    options: ["Looking at too many logs when the fault is simple and clearly located", "Stopping at the first plausible cause without testing it against the evidence", "Asking why more than once during the review of the incident", "Writing the timeline of events down in order as they happened on the day at the time"]
+    answer: 1
+    explanation: "A guess that fits the first clue can send the team the wrong way, so test each cause before you accept it. Reading logs, asking why and keeping a timeline are good habits."

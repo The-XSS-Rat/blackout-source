@@ -1,0 +1,56 @@
+concept: power-over-ethernet
+questions:
+  - id: power-over-ethernet-b1
+    level: beginner
+    text: "What does power over Ethernet do?"
+    options: ["Sends power through the water pipes to the office on each floor", "Charges a laptop's battery through its USB port only, with no cable", "Sends electrical power along the Ethernet cable to a remote device", "Turns a switch on by itself when the mains supply is off for a while"]
+    answer: 2
+    explanation: "PoE supplies power on the same copper cable that carries data, so devices such as phones and cameras need no mains socket. Pipes, USB and standby switching are different things."
+  - id: power-over-ethernet-b2
+    level: beginner
+    text: "A camera has no power after it is moved to a PoE switch. What is the first thing to check?"
+    options: ["Whether the switch port supports PoE and has it enabled in the settings", "Whether the camera is the same colour as the wall it is mounted on", "Whether the router has a new firmware update waiting to be installed", "Whether the DNS name for the camera is shorter than eight characters long"]
+    answer: 0
+    explanation: "A port without PoE, or with PoE turned off, will not power the camera. Colour, firmware and name length do not stop power being delivered."
+  - id: power-over-ethernet-b3
+    level: beginner
+    text: "Which cable type is normally used with PoE?"
+    options: ["Single-mode fibre only, with no copper pairs in the cable", "Coaxial cable of the kind used for television aerials at home", "A parallel printer cable with a wide connector on each end", "Twisted-pair copper, such as Cat 5e or Cat 6 cable from the reel"]
+    answer: 3
+    explanation: "Twisted-pair copper carries both data and power with PoE. Fibre carries no power, and coaxial and parallel cables are not used this way."
+  - id: power-over-ethernet-i1
+    level: intermediate
+    text: "A switch has a 60 W PoE budget and four devices each draw 18 W. What happens?"
+    options: ["All four run, because the switch always has spare power to lend", "The budget runs out, so at least one device gets no power at all", "The switch sends the extra 12 W along the data pairs to the last device", "The devices share the power available and each runs at half of its speed"]
+    answer: 1
+    explanation: "Four devices at 18 W need 72 W, which is over the 60 W budget, so at least one stays unpowered. Switches do not borrow power, and devices do not slow down when power is short."
+  - id: power-over-ethernet-i2
+    level: intermediate
+    text: "Why can a PoE phone lose power when its switch is restarted?"
+    options: ["The phone's battery is flat by design, so it needs the switch to recharge it", "The phone uses Wi-Fi only when the switch port it sits on is switched off", "The phone stores its time zone setting in the cable that runs to it", "The switch stops supplying power on that port during its restart"]
+    answer: 3
+    explanation: "A restarting switch cuts power to its ports until it comes back, so PoE devices drop with it. Batteries, Wi-Fi and cable storage play no part in this."
+  - id: power-over-ethernet-i3
+    level: intermediate
+    text: "A PoE port keeps dropping its device. Which check helps most?"
+    options: ["Look for the power budget alarm and the port's power draw log", "Change the device's colour to a lighter shade of the same paint", "Rename the switch to a shorter name so that it appears on the menu", "Replace the fibre patch lead at the router in the server room"]
+    answer: 0
+    explanation: "Power logs and budget alarms show whether the port is overloaded or faulty. Colour, names and fibre leads do not affect power on copper ports."
+  - id: power-over-ethernet-a1
+    level: advanced
+    text: "Why does PoE need careful planning of cable length and cable type?"
+    options: ["Longer cables always carry more power than shorter ones on the same run", "Cable length only matters for fibre and never for copper cables on a site", "Power and data both weaken over long copper runs, so runs have a set limit", "Shorter cables are banned by the standard for all PoE use in every building"]
+    answer: 2
+    explanation: "Copper resistance means voltage falls with distance, and data reach is limited too. Longer cables do not carry more power, and short cables are allowed."
+  - id: power-over-ethernet-a2
+    level: advanced
+    text: "Why might a designer pick a higher PoE power class for a device?"
+    options: ["To make the device's IP address change automatically when it reboots", "Some devices draw more power than a basic port can supply to them", "To stop the switch from using its data ports at all on the same unit", "To remove the need for any cable running to the device from the switch"]
+    answer: 1
+    explanation: "Devices such as pan-tilt cameras or access points can need more power than a low class port gives. Address changes, port shutdown and cable removal are not reasons."
+  - id: power-over-ethernet-a3
+    level: advanced
+    text: "What is the main trade-off of putting power on the data cable?"
+    options: ["It makes the cable thinner and lighter to pull through ducts on the site", "It removes the need for any switch at the site because power comes with data", "It stops data speed from ever being affected by the power that is drawn", "It saves a socket at each device, but the switch power budget must be planned"]
+    answer: 3
+    explanation: "Power on the data cable saves sockets, yet every port draws from a finite budget. Thinner cables, no switches and unaffected speed are not outcomes of PoE."

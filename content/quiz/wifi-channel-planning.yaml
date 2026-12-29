@@ -1,0 +1,56 @@
+concept: wifi-channel-planning
+questions:
+  - id: wifi-channel-planning-b1
+    level: beginner
+    text: "What does channel planning in Wi-Fi aim to do?"
+    options: ["Choose the colour of each access point's casing", "Set the price of each wireless plan", "Decide which staff are allowed to use the Wi-Fi", "Reduce overlap between nearby access points"]
+    answer: 3
+    explanation: "Good channel choices keep neighbouring access points from competing for the same airspace. Casing colour, prices and staff lists are not radio settings."
+  - id: wifi-channel-planning-b2
+    level: beginner
+    text: "Which trio of 2.4 GHz channels is the classic set that does not overlap?"
+    options: ["1, 6 and 11", "2, 3 and 4", "4, 8 and 12", "5, 7 and 9"]
+    answer: 0
+    explanation: "Channels 1, 6 and 11 are five channels apart, so their 20 MHz signals do not overlap. The other trios sit too close together."
+  - id: wifi-channel-planning-b3
+    level: beginner
+    text: "Why does more traffic on one channel mean slower Wi-Fi for everyone on it?"
+    options: ["The channel gets hotter and slows the chips", "The router adds a second cable for each user", "Radios on one channel take turns, so each gets less airtime", "The signal grows lighter with each user on the same channel and floor"]
+    answer: 2
+    explanation: "Wi-Fi shares the airspace, so devices on one channel wait for each other. Heat, cables and signal brightness do not explain the slowdown."
+  - id: wifi-channel-planning-i1
+    level: intermediate
+    text: "Two access points on the same channel sit in one office, and users report slow Wi-Fi. What is a reasonable first step?"
+    options: ["Turn the Wi-Fi off in one office for the afternoon", "Move one access point to a different non-overlapping channel", "Buy a larger monitor for the reception desk", "Change the access points' names and hope the users stop complaining"]
+    answer: 1
+    explanation: "Moving one access point to a clear channel splits the airtime between them. Turning the network off or changing names does not fix shared airtime."
+  - id: wifi-channel-planning-i2
+    level: intermediate
+    text: "A site survey shows neighbouring access points on channels 1, 2 and 3. What is the most useful change?"
+    options: ["Leave them, because adjacent channels never interfere", "Move some access points to channels 1, 6 and 11", "Change every access point to channel 2", "Turn off the access points closest to the windows"]
+    answer: 1
+    explanation: "Using channels 1, 6 and 11 gives each access point its own non-overlapping slice of the band. Channels 2 and 3 overlap with their neighbours, so keeping them together makes the problem worse."
+  - id: wifi-channel-planning-i3
+    level: intermediate
+    text: "Why should power and channel be planned together?"
+    options: ["Power changes how far an access point reaches, and so who it overlaps", "Power and channel are the same setting on every router", "Channel changes the voltage at the plug and the speed of the cooling fan inside", "Power sets the colour of the Wi-Fi name"]
+    answer: 0
+    explanation: "Turning power up or down changes the overlap with neighbours, so the two settings belong in one plan. The other options describe settings that do not exist or do not work that way."
+  - id: wifi-channel-planning-a1
+    level: advanced
+    text: "Why is automatic channel selection not always enough in a dense building?"
+    options: ["Automatic choices never cost any airtime", "Automatic selection only works on the 5 GHz band", "Automatic choices can clash, and a planned layout avoids that", "Automatic selection stops the access points from sending data"]
+    answer: 2
+    explanation: "Automatic tools choose from local observations, which can clash across a whole building. A planned layout gives a more predictable result, and the other options are false claims."
+  - id: wifi-channel-planning-a2
+    level: advanced
+    text: "Why is a wide channel width not always the best choice in a crowded area?"
+    options: ["Wide channels can never reach a phone in a building with thick brick walls", "Wide channels make the radio slower to switch on", "Wide channels need a longer cable to each access point", "Wide channels take more shared airspace and overlap more neighbours"]
+    answer: 3
+    explanation: "A wide channel takes more of the shared airspace, so it can overlap more neighbours and make contention worse. The other options are false claims about channel width."
+  - id: wifi-channel-planning-a3
+    level: advanced
+    text: "Why does a dense deployment often benefit from lower transmit power?"
+    options: ["It makes the access points run cooler on the ceiling", "It shrinks each cell, so fewer access points overlap", "It stops phones from connecting at all", "It makes the Wi-Fi name easier to read"]
+    answer: 1
+    explanation: "Smaller cells overlap less, so each access point has more room on its own channel. The other options are not effects of lower power."

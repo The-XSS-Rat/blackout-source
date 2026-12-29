@@ -1,0 +1,380 @@
+# Heroes are not cards: a deck belongs to one hero and uses its colours (player: 2, GM: 3) plus colourless cards.
+- id: service-engineer
+  name: Service Engineer
+  side: player
+  kind: hero
+  colours: [web, addressing]
+  passive:
+  - {e: fixPower, n: 5, domain: web}
+  active:
+    cost: 2
+    text: Add 10 FIX to one of your queued fixes this round.
+    instant: {e: boost, n: 10}
+  does: Gets websites answering again, together with the names and addresses they depend on.
+  teaches: A website needs a name, an address and a server that answers. Check all three before you change anything.
+  ref: RFC 9110
+  concept: service-delivery
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: network-operator
+  name: Network Operator
+  side: player
+  kind: hero
+  colours: [routing, cabling]
+  passive:
+  - {e: cost, n: 1, domain: routing}
+  active:
+    cost: 1
+    text: Look at your top three cards and put them back in any order.
+    instant: {e: scry, n: 3}
+  does: Knows the routers, the switches and the cables that hang off them.
+  teaches: Following traffic hop by hop, down to the cable, shows where it stops.
+  ref: RFC 1812
+  concept: network-operations
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: mobility-engineer
+  name: Mobility Engineer
+  side: player
+  kind: hero
+  colours: [wireless, cloud]
+  passive:
+  - {e: dmg, n: 2, domain: wireless}
+  active:
+    cost: 2
+    text: Draw two cards now.
+    instant: {e: drawNow, n: 2}
+  does: Connects people on the move, from the wireless edge to shared cloud services.
+  teaches: A wireless user crosses many links before reaching the cloud, and the slowest one sets the experience.
+  ref: IEEE 802.11
+  concept: mobility-networks
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: edge-engineer
+  name: Edge Engineer
+  side: player
+  kind: hero
+  colours: [web, routing]
+  passive:
+  - {e: fixPower, n: 3, domain: web}
+  - {e: fixPower, n: 3, domain: routing}
+  active:
+    cost: 1
+    text: Look at your top three cards and put them back in any order.
+    instant: {e: scry, n: 3}
+  does: Runs the place where the websites meet the network.
+  teaches: At the edge, routing brings users in and proxies hand out their requests, so faults on either side look alike.
+  ref: RFC 9110
+  concept: network-edge
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: user-experience-engineer
+  name: User Experience Engineer
+  side: player
+  kind: hero
+  colours: [web, wireless]
+  passive:
+  - {e: dmg, n: 2, domain: web}
+  active:
+    cost: 2
+    text: Draw two cards now.
+    instant: {e: drawNow, n: 2}
+  does: Starts with what the user sees and works back through page and radio.
+  teaches: A green dashboard means little if pages feel slow. Measure where the user is.
+  ref: W3C Navigation Timing
+  concept: user-experience
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: platform-engineer
+  name: Platform Engineer
+  side: player
+  kind: hero
+  colours: [web, cloud]
+  passive:
+  - {e: cost, n: 1, domain: cloud}
+  active:
+    cost: 2
+    text: Add 10 FIX to one of your queued fixes this round.
+    instant: {e: boost, n: 10}
+  does: Keeps web services and the cloud networks below them in step.
+  teaches: Web services sit on cloud networks, so a fault in the page can start several layers lower.
+  ref: ISO/IEC 22123-1
+  concept: platform-engineering
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: data-centre-technician
+  name: Data Centre Technician
+  side: player
+  kind: hero
+  colours: [web, cabling]
+  passive:
+  - {e: fixPower, n: 5, domain: cabling}
+  active:
+    cost: 2
+    text: Give 2 stars to a teammate for their next turn.
+    instant: {e: giveStars, n: 2}
+  does: Brings servers and the cabling behind them back to life.
+  teaches: Power, cooling and cabling come first. No service runs without them.
+  ref: TIA-942
+  concept: data-centre-operations
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: core-network-engineer
+  name: Core Network Engineer
+  side: player
+  kind: hero
+  colours: [routing, addressing]
+  passive:
+  - {e: dmg, n: 2, domain: addressing}
+  active:
+    cost: 2
+    text: Add 10 FIX to one of your queued fixes this round.
+    instant: {e: boost, n: 10}
+  does: Combines routing with a tidy address plan to connect one network after another.
+  teaches: A good address plan lets routers summarise many networks in one route.
+  ref: RFC 4632
+  concept: core-networking
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: campus-engineer
+  name: Campus Engineer
+  side: player
+  kind: hero
+  colours: [routing, wireless]
+  passive:
+  - {e: fixPower, n: 5, domain: routing}
+  active:
+    cost: 2
+    text: Draw two cards now.
+    instant: {e: drawNow, n: 2}
+  does: Joins the wired network and the Wi-Fi of a whole campus.
+  teaches: Each access point ends in a switch port, so a wireless fault often has a wired cause.
+  ref: IEEE 802.1Q
+  concept: campus-networking
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: cloud-network-engineer
+  name: Cloud Network Engineer
+  side: player
+  kind: hero
+  colours: [routing, cloud]
+  passive:
+  - {e: dmg, n: 2, domain: cloud}
+  active:
+    cost: 1
+    text: Look at your top three cards and put them back in any order.
+    instant: {e: scry, n: 3}
+  does: Links offices and data centres to virtual networks in the cloud.
+  teaches: Cloud networks follow the same rules of routing. Only the cables are out of sight.
+  ref: RFC 4271
+  concept: cloud-networking
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: wireless-onboarding-engineer
+  name: Wireless Onboarding Engineer
+  side: player
+  kind: hero
+  colours: [addressing, wireless]
+  passive:
+  - {e: fixPower, n: 5, domain: wireless}
+  active:
+    cost: 2
+    text: Add 10 FIX to one of your queued fixes this round.
+    instant: {e: boost, n: 10}
+  does: Gets every device from the first radio signal to a working address.
+  teaches: Joining Wi-Fi is only half of it. Without an address and a name server, a device is still offline.
+  ref: RFC 2131
+  concept: wireless-onboarding
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: dns-and-cloud-engineer
+  name: DNS and Cloud Engineer
+  side: player
+  kind: hero
+  colours: [addressing, cloud]
+  passive:
+  - {e: cost, n: 1, domain: addressing}
+  active:
+    cost: 2
+    text: Give 2 stars to a teammate for their next turn.
+    instant: {e: giveStars, n: 2}
+  does: Moves cloud services behind names that always point to the right place.
+  teaches: If you use names and not addresses, a service can move without its users noticing.
+  ref: RFC 1034
+  concept: cloud-dns
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: field-provisioning-engineer
+  name: Field Provisioning Engineer
+  side: player
+  kind: hero
+  colours: [addressing, cabling]
+  passive:
+  - {e: dmg, n: 2, domain: cabling}
+  active:
+    cost: 1
+    text: Look at your top three cards and put them back in any order.
+    instant: {e: scry, n: 3}
+  does: Hangs up new equipment, connects it and gives it an address.
+  teaches: A device needs a good cable first and a good address second, so check them in that order.
+  ref: RFC 2131
+  concept: field-provisioning
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: installation-engineer
+  name: Installation Engineer
+  side: player
+  kind: hero
+  colours: [wireless, cabling]
+  passive:
+  - {e: cost, n: 1, domain: wireless}
+  active:
+    cost: 2
+    text: Draw two cards now.
+    instant: {e: drawNow, n: 2}
+  does: Pulls cables through old buildings and hangs access points in the right places.
+  teaches: Good Wi-Fi starts with a good cable to each access point.
+  ref: ISO/IEC 11801-1
+  concept: network-installation
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: sensor-network-engineer
+  name: Sensor Network Engineer
+  side: player
+  kind: hero
+  colours: [cloud, cabling]
+  passive:
+  - {e: fixPower, n: 5, domain: cloud}
+  active:
+    cost: 2
+    text: Give 2 stars to a teammate for their next turn.
+    instant: {e: giveStars, n: 2}
+  does: Connects sensors in the field with the cloud that collects their readings.
+  teaches: Small devices have little power and memory, so they send short messages and sleep in between.
+  ref: RFC 7228
+  concept: sensor-networks
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-tangled-core
+  name: The Tangled Core
+  side: gm
+  kind: hero
+  colours: [web, routing, addressing]
+  passive:
+  - {e: snagPower, n: 3, domain: routing}
+  active:
+    cost: 2
+    text: Add 15 SNAG to one site for this round.
+    instant: {e: fortify, n: 15}
+  does: An outage deep in the web services, the routing and the addresses.
+  teaches: When several layers fail at once, their symptoms hide each other. Repair from the bottom up.
+  ref: RFC 1812
+  concept: complex-networks
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-perfect-storm
+  name: The Perfect Storm
+  side: gm
+  kind: hero
+  colours: [wireless, cloud, cabling]
+  passive:
+  - {e: heal, n: 5}
+  active:
+    cost: 2
+    text: Gain 4 stars now.
+    instant: {e: gainStars, n: 4}
+  does: Bad weather that hits radio links, cloud regions and cables together.
+  teaches: Backups that share a cause fail together, so look for what your spare parts have in common.
+  ref: ISO 22301
+  concept: correlated-failures
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-launch-day-rush
+  name: The Launch-Day Rush
+  side: gm
+  kind: hero
+  colours: [web, wireless, cloud]
+  passive:
+  - {e: snagPower, n: 3, domain: web}
+  active:
+    cost: 2
+    text: Gain 4 stars now.
+    instant: {e: gainStars, n: 4}
+  does: More visitors than the websites, the Wi-Fi and the cloud were built for.
+  teaches: Success can cause an outage as well. Test for the crowd you hope for.
+  ref: RFC 5136
+  concept: demand-spikes
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-forgotten-basement
+  name: The Forgotten Basement
+  side: gm
+  kind: hero
+  colours: [routing, addressing, cabling]
+  passive:
+  - {e: snagPower, n: 3, domain: cabling}
+  active:
+    cost: 2
+    text: Add 15 SNAG to one site for this round.
+    instant: {e: fortify, n: 15}
+  does: Old switches, old addresses and old cables that nobody wrote down.
+  teaches: Equipment without an owner is not maintained. An inventory is the first repair.
+  ref: TIA-606
+  concept: legacy-infrastructure
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-botched-migration
+  name: The Botched Migration
+  side: gm
+  kind: hero
+  colours: [web, addressing, cloud]
+  passive:
+  - {e: cost, n: 1, domain: addressing, kind: snag}
+  active:
+    cost: 2
+    text: Add 15 SNAG to one site for this round.
+    instant: {e: fortify, n: 15}
+  does: A move to the cloud that stopped halfway, with names pointing both ways.
+  teaches: Move in small steps that you can undo, and keep the old service until the new one is proven.
+  ref: ISO/IEC 20000-1
+  concept: network-migration
+  tier: beginner
+  rarity: normal
+  cost: 0
+- id: the-long-night-shift
+  name: The Long Night Shift
+  side: gm
+  kind: hero
+  colours: [routing, wireless, cabling]
+  passive:
+  - {e: duration, n: 1}
+  active:
+    cost: 2
+    text: Gain 4 stars now.
+    instant: {e: gainStars, n: 4}
+  does: An outage in switches, radio and cables that goes on and on.
+  teaches: Long outages wear people out. Hand over in writing and let the team rest.
+  ref: ISO/IEC 20000-1
+  concept: prolonged-outages
+  tier: beginner
+  rarity: normal
+  cost: 0

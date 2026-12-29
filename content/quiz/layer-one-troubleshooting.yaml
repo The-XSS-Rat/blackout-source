@@ -1,0 +1,56 @@
+concept: layer-one-troubleshooting
+questions:
+  - id: layer-one-troubleshooting-b1
+    level: beginner
+    text: "What does layer one of the OSI model cover?"
+    options: ["The physical parts, such as cables, connectors, signals and radio waves", "The routing of packets between networks using IP addresses and routing tables", "The formatting of text and images in the messages that users send", "The names that map to IP addresses for websites on the internet"]
+    answer: 0
+    explanation: "Layer one is the physical layer: media, connectors and signals. IP routing is layer three, message formatting belongs to higher layers, and name lookups are DNS."
+  - id: layer-one-troubleshooting-b2
+    level: beginner
+    text: "Which of these is a common physical-layer fault?"
+    options: ["A wrong default gateway set in the host's network settings on the desk", "A DNS record that points to an old address for the site", "A cable that has been cut or crushed so the signal cannot pass", "A web page with a broken link to an image on the same server"]
+    answer: 2
+    explanation: "A damaged cable stops the signal, which is a physical fault. Gateways, DNS records and broken links all sit in higher layers."
+  - id: layer-one-troubleshooting-b3
+    level: beginner
+    text: "What is the first thing to check on a port that shows no link light?"
+    options: ["The full DNS server log for the last week of recorded lookups and answers", "The browser's history for any page that failed to load recently", "The routing table of a router in a different building entirely", "Whether the cable is fully seated at both ends and the port is enabled"]
+    answer: 3
+    explanation: "Checking the seating and the port state takes seconds and covers the most common physical faults. The other options look at systems that do not touch the link."
+  - id: layer-one-troubleshooting-i1
+    level: intermediate
+    text: "A link light is on, but the connection is slow and full of errors. Which physical fault fits best?"
+    options: ["A default route pointing to the wrong next hop, causing long detours across the network", "A damaged cable or a bad connector causing bit errors on the link", "A web server returning too many 404 responses to every visitor", "A DNS cache that is out of date with the zone's latest records"]
+    answer: 1
+    explanation: "Bit errors on a link that has light point at the cable, connector or port. Routes, web responses and DNS caches are higher-layer matters."
+  - id: layer-one-troubleshooting-i2
+    level: intermediate
+    text: "Why reseat a cable before replacing it?"
+    options: ["Reseating is always faster than a router reboot for any fault type", "Reseating clears the cable's DNS cache, which is often the real fault", "A loose plug is a cheap, quick fix to rule out before costly swaps", "Reseating a cable upgrades its speed from copper to fibre"]
+    answer: 2
+    explanation: "Reseating takes seconds and clears a common cause of intermittent faults. Cables have no DNS cache, and reseating does not change the medium."
+  - id: layer-one-troubleshooting-i3
+    level: intermediate
+    text: "Which check tells you whether a fibre link has light reaching the far end?"
+    options: ["A power meter or light level reading at the receiving end of the link", "A ping test from the far host to a web server on the internet", "A traceroute that shows the names of every router on the path", "A review of the DHCP leases given out in the last hour on the network"]
+    answer: 0
+    explanation: "An optical power reading at the receiver shows whether light arrives at a usable level. Ping, traceroute and DHCP leases all work above the physical layer."
+  - id: layer-one-troubleshooting-a1
+    level: advanced
+    text: "Why do physical faults often look like higher-layer problems?"
+    options: ["Cables carry a copy of the application data to every user on the switch", "The physical layer sends its own DNS requests that hide the real fault", "Physical faults stop the browser from storing cookies, which breaks logins", "Loss at the bottom makes upper layers retry, so symptoms look like timeouts"]
+    answer: 3
+    explanation: "Lost frames trigger retransmissions and timeouts higher up, so users see slow pages and failed sessions. The cause is still at the bottom, which is why layer one comes first."
+  - id: layer-one-troubleshooting-a2
+    level: advanced
+    text: "Why does a marginal cable often pass a short test but fail under load?"
+    options: ["Short tests use a different cable type that is always more robust", "Load raises the error rate, and a marginal link can fail above a threshold", "Loads reduce the signal's voltage, so the cable carries fewer bits per second", "A short test is always run on fibre, so the copper fault never appears"]
+    answer: 1
+    explanation: "A marginal link has little headroom, so more traffic or noise can push its error rate past what the link tolerates. The other options invent test or cable behaviour."
+  - id: layer-one-troubleshooting-a3
+    level: advanced
+    text: "Why should a physical fault be fixed before higher-layer settings are tuned?"
+    options: ["Higher layers cannot run at all until the cable's colour matches the switch", "Tuning higher layers reduces physical errors by sending fewer frames", "Changes higher up can hide the fault, so it returns later and is harder to find", "The physical layer must be upgraded first, since it controls all DNS replies and routes"]
+    answer: 2
+    explanation: "Tuning can mask a symptom and make the real fault harder to find. Clearing the physical layer first keeps later checks meaningful, while cable colour and DNS replies do not work that way."

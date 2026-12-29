@@ -1,0 +1,56 @@
+concept: http2-multiplexing
+questions:
+  - id: http2-multiplexing-b1
+    level: beginner
+    text: "What does multiplexing mean in HTTP/2?"
+    options: ["Sending each file on a separate connection to the server, one at a time", "Compressing every header so that it takes up fewer bytes on the wire", "Carrying several requests and replies at once over one connection", "Splitting a large file into copies stored in parallel caches"]
+    answer: 2
+    explanation: "Multiplexing interleaves many streams on one connection, so requests do not queue behind each other at the HTTP level. Header compression is a separate feature."
+  - id: http2-multiplexing-b2
+    level: beginner
+    text: "Which protocol version first let several streams share one connection?"
+    options: ["HTTP/2, which added binary framing with streams on one connection", "HTTP/1.0, which opened a new connection for every single request", "HTTP/1.1, which made every reply wait for the page's scripts to finish", "HTTP/3, which runs its streams over a shared email connection"]
+    answer: 0
+    explanation: "HTTP/2 introduced binary framing that carries many streams on one connection. HTTP/1.0 used a connection per request, and HTTP/3 runs over QUIC rather than email connections."
+  - id: http2-multiplexing-b3
+    level: beginner
+    text: "What is a stream in HTTP/2?"
+    options: ["A single file stored on disk by the server for later download", "A bidirectional sequence of frames for one request and its reply", "A type of cookie that keeps a visitor signed in between requests", "The text that a browser prints on the screen during a page load"]
+    answer: 1
+    explanation: "A stream is a logical exchange of frames that carries one request and its response. The other options describe files, cookies and screen text, none of which is a stream."
+  - id: http2-multiplexing-i1
+    level: intermediate
+    text: "On HTTP/1.1, one slow reply holds up the replies queued behind it on the same connection. What is the usual workaround?"
+    options: ["Opening several connections to the same host so replies can run in parallel", "Turning off compression so every file is smaller on the wire and loads faster", "Removing all images so that fewer requests are made at all", "Sending the whole page in one huge response with no headers"]
+    answer: 0
+    explanation: "Browsers open several connections per host to work around head-of-line blocking on HTTP/1.1. Compression and removing images do not fix the queue, and one huge response only moves the problem."
+  - id: http2-multiplexing-i2
+    level: intermediate
+    text: "HTTP/2 streams do not block each other at the HTTP layer. What can still stall them all?"
+    options: ["Out-of-date font files held in the browser's cache for the whole site", "Packet loss at the TCP layer, which delays every stream on the connection", "A low refresh rate on the visitor's monitor", "A page title that is too long to fit in the tab bar at the top of the screen"]
+    answer: 1
+    explanation: "TCP delivers bytes in order, so one lost packet holds up every stream on that connection. HTTP/3 avoids this by running streams over QUIC."
+  - id: http2-multiplexing-i3
+    level: intermediate
+    text: "Why do HTTP/2 sites often stop splitting assets across many hostnames?"
+    options: ["Browsers reject every domain that does not share the same IP address as the page", "HTTP/2 cannot send images from a different hostname at all", "Extra hostnames stop the server from compressing its responses", "Each extra host needs its own connection, costing setup time that HTTP/2 avoids"]
+    answer: 3
+    explanation: "Splitting across hosts was a workaround for HTTP/1.1. With HTTP/2 one connection carries many streams, so extra hosts add setup cost without much gain."
+  - id: http2-multiplexing-a1
+    level: advanced
+    text: "What trade-off comes from HTTP/2 putting all streams on one connection?"
+    options: ["Multiple connections always use less bandwidth than one connection does", "One connection removes the need for a name lookup, so pages start sooner", "One connection lets the server skip reading request headers entirely when it is busy", "One connection saves setup time, but a loss at TCP delays every stream on it"]
+    answer: 3
+    explanation: "A single connection saves handshakes and shares one congestion window, but TCP loss recovery applies to all streams together. The other options are not true of HTTP/2."
+  - id: http2-multiplexing-a2
+    level: advanced
+    text: "Why did HTTP/3 move streams from TCP to QUIC?"
+    options: ["To make HTTP requests use the USB port instead of the network card", "To remove the need for DNS lookups entirely from every page load", "So that a lost packet on one stream does not stall the others", "To stop servers from sending any headers in their responses"]
+    answer: 2
+    explanation: "QUIC carries each stream independently, so loss in one stream does not hold back the rest. HTTP/3 still needs DNS to find the server."
+  - id: http2-multiplexing-a3
+    level: advanced
+    text: "When does HTTP/2 multiplexing gain least over HTTP/1.1 with keep-alive?"
+    options: ["When a page has hundreds of tiny requests on a fast, low-latency link with many hosts", "When a page loads just one large file, with little else to run in parallel", "When the browser disables all caching so each reply must be fetched", "When the server sends its headers as plain text without any compression"]
+    answer: 1
+    explanation: "Multiplexing helps when many requests compete for one connection. With one large file there is little to interleave, so the gain is small."

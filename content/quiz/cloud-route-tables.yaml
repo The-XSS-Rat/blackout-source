@@ -1,0 +1,56 @@
+concept: cloud-route-tables
+questions:
+  - id: cloud-route-tables-b1
+    level: beginner
+    text: "What is a route table in a cloud subnet?"
+    options: ["A list of users who may log in to the subnet and the hours each one is allowed to connect", "A set of rules that say where traffic for each destination should go", "A table of prices for each virtual machine", "A map of the rooms in the data centre"]
+    answer: 1
+    explanation: "A route table lists destinations and their next hops, and the subnet follows it. Access lists and price tables have nothing to do with routing."
+  - id: cloud-route-tables-b2
+    level: beginner
+    text: "A subnet's route table has no route to an internet gateway. What happens to traffic bound for the internet?"
+    options: ["It has no path out, so it cannot reach the internet", "It goes to the internet by the shortest path anyway", "It is sent to the nearest user's laptop", "It is stored until the table is later updated"]
+    answer: 0
+    explanation: "Without a route to a gateway, the subnet has no path to the internet. Traffic is not guessed or stored for later."
+  - id: cloud-route-tables-b3
+    level: beginner
+    text: "Which route wins when two routes match a destination?"
+    options: ["The route listed last in the table, always", "The route with the most characters in its name", "The most specific route, which has the longest matching prefix", "The route that was added first, always, whatever its destination"]
+    answer: 2
+    explanation: "Routers pick the longest matching prefix, so a more specific route beats a broader one. Table order and name length do not decide it."
+  - id: cloud-route-tables-i1
+    level: intermediate
+    text: "A new subnet can reach its app but not the internet. What is the likeliest cause?"
+    options: ["The subnet has too many IP addresses", "The subnet uses a name that starts with a number, which blocks the internet on some clouds", "The subnet was created on a Monday", "Its route table lacks a default route to the internet gateway"]
+    answer: 3
+    explanation: "A missing default route to the gateway stops internet traffic, while local traffic still works. The other options have nothing to do with routing."
+  - id: cloud-route-tables-i2
+    level: intermediate
+    text: "A private subnet sends internet traffic to a NAT gateway, but the internet still fails. What should you check?"
+    options: ["Whether the private subnet's name matches its IP range", "Whether the private subnet has a larger number of users, since large subnets can drop internet traffic", "Whether the NAT gateway's own subnet has a route to an internet gateway", "Whether the NAT gateway has a blue label on it"]
+    answer: 2
+    explanation: "A NAT gateway can forward traffic only if it can reach the internet itself, through a route to an internet gateway. Names, user counts and labels do not affect routing."
+  - id: cloud-route-tables-i3
+    level: intermediate
+    text: "Two subnets need to talk, and their routes are in place, yet the traffic still fails. Why?"
+    options: ["An access list or group rule may still block the traffic, even with a route in place", "A route always makes traffic pass, whatever other settings say", "Subnets can talk only if they have the same name, because the route table matches on names", "Routes cannot reach any subnet that has an odd number of hosts"]
+    answer: 0
+    explanation: "A route only says where traffic may go, while a rule can still drop it. Subnet names and host counts do not decide whether packets pass."
+  - id: cloud-route-tables-a1
+    level: advanced
+    text: "Why do designers avoid overlapping address ranges across route tables and peered networks?"
+    options: ["Overlap makes traffic faster because routers share the same memory", "Overlap makes it unclear which network a destination belongs to, so routes can misfire", "Overlap is required by every cloud provider's billing rule", "Overlap removes the need for route tables at all, which some teams find attractive for small sites"]
+    answer: 1
+    explanation: "When two networks share an address range, a route cannot say which one is meant. The other options are false claims about speed, billing or route tables."
+  - id: cloud-route-tables-a2
+    level: advanced
+    text: "Why might a team use one broad route rather than many narrow routes?"
+    options: ["It makes every packet take the shortest path, always, whatever the load on each link and gateway in use", "It removes the need for any gateway in the design", "It stops the table being updated when networks change", "It keeps the table small and easy to manage, but a broad route can hide a more specific problem"]
+    answer: 3
+    explanation: "A broad route shortens the table, but it can hide a more specific fault. The other options claim shortest paths, no gateways or no updates, none of which follow."
+  - id: cloud-route-tables-a3
+    level: advanced
+    text: "Why does adding a route to a production table need a planned check?"
+    options: ["The order of routes changes the colour of the status light shown on the console", "A new, more specific route can change where live traffic goes at once", "Routes listed first are never used by routers", "Route order only affects the billing report"]
+    answer: 1
+    explanation: "A new, more specific route can move live traffic straight away, so changes need checking first. Route order does not affect status lights, billing or whether a route is used."

@@ -1,0 +1,56 @@
+concept: interface-counters
+questions:
+  - id: interface-counters-b1
+    level: beginner
+    text: "What does an interface counter on a switch record?"
+    options: ["The name of each user who has logged in to the switch in the past", "Running totals of packets, bytes and errors seen on each port in use", "The temperature of the switch's power supply at each minute of the day", "The number of colours used on the front panel status lights"]
+    answer: 1
+    explanation: "Counters keep running totals for each port, including packets, bytes and errors. Login history, temperature and light colours are not interface counters."
+  - id: interface-counters-b2
+    level: beginner
+    text: "Which counter points most directly to a faulty cable or port?"
+    options: ["The count of broadcast frames the port has sent since the last boot", "The count of frames sent by the port in the last hour of traffic", "The count of frames with CRC or input errors on the port itself", "The count of ports that are configured with a text description"]
+    answer: 2
+    explanation: "CRC and input errors show that frames arrived damaged, which often points to the cable or port. Frame counts and descriptions say nothing about damage."
+  - id: interface-counters-b3
+    level: beginner
+    text: "What does a rising CRC error count usually mean?"
+    options: ["Frames are arriving damaged, often from a faulty cable, port or duplex mismatch", "The switch has learned too many MAC addresses from the host connected to the port", "The port is sending too many broadcasts to the rest of the network", "The host has been given an IPv6 address that is not in use"]
+    answer: 0
+    explanation: "A CRC error means the frame check failed, so the frame was damaged on the link. MAC learning and broadcasts are counted separately and do not cause CRC errors."
+  - id: interface-counters-i1
+    level: intermediate
+    text: "Counters grow on one port only. What is the first useful step?"
+    options: ["Restart the whole switch so that all counters are reset at once", "Move every user onto the same VLAN for a day to see whether the port recovers", "Replace the switch's management software with a newer edition", "Compare the counters over several minutes to see how fast the errors grow"]
+    answer: 3
+    explanation: "The rate of change shows whether errors are still happening and how fast. A total alone hides when the problem started, while restarts and software upgrades are not diagnostic first steps."
+  - id: interface-counters-i2
+    level: intermediate
+    text: "A busy uplink shows many output drops at peak hours. What does this suggest?"
+    options: ["The uplink is congested, so its queue fills and frames are discarded", "The uplink cable is too short, so frames are cut off at its far end", "The switch has learned the uplink's MAC address and removed it", "The uplink is set to a VLAN that has no name in the switch configuration"]
+    answer: 0
+    explanation: "Output drops happen when the transmit queue is full at busy times, which points to congestion. A short cable or MAC learning does not cause queue drops."
+  - id: interface-counters-i3
+    level: intermediate
+    text: "After a cable swap, CRC errors stop rising but the old total remains. Why?"
+    options: ["The counters are stored on the cable and must be cleared by replacing it", "Totals only rise, so the old value stays until the counters are cleared", "The switch must reboot before any new error can appear in the counter", "The old cable's errors are copied into the new cable's record automatically"]
+    answer: 1
+    explanation: "Counters only increase until they are reset, so a high total can be history. Checking whether the number is still rising over time shows whether the fault persists."
+  - id: interface-counters-a1
+    level: advanced
+    text: "What separates an input error from an output drop?"
+    options: ["An input error is a late reply from a server, and a drop is an early reply to a ping", "An input error means the port was shut down, and a drop means it was reset", "An input error is a bad frame received, and a drop is a frame discarded on a full queue", "An input error counts broadcasts received, and a drop counts multicast frames"]
+    answer: 2
+    explanation: "Input errors come from frames that arrive damaged or malformed. Output drops happen when a full transmit queue discards frames, which points to congestion rather than cabling."
+  - id: interface-counters-a2
+    level: advanced
+    text: "Why compare a counter's change over time instead of reading its total on a long-running port?"
+    options: ["Totals are reset to zero each night, so only a day's change counts", "Totals are stored in a separate file that the switch cannot read back", "Totals show frames sent in the last minute only, so they need no comparison at all", "A large total may be old history, so the rate shows whether it is still happening"]
+    answer: 3
+    explanation: "A total mixes past and present events, while two readings a few minutes apart show the current rate. The other options misdescribe how counters work."
+  - id: interface-counters-a3
+    level: advanced
+    text: "Why should counters from both ends of a link be checked?"
+    options: ["The two ends always show identical numbers, so one side is enough", "Each end counts what it receives, so comparing both shows which direction fails", "Only the far end keeps counters, so the near end cannot be read", "Counters on both ends are merged into one number by the link itself every minute"]
+    answer: 1
+    explanation: "Each end records its own receive side, so errors can appear on one side only. Comparing the two readings shows which direction of the link is at fault."

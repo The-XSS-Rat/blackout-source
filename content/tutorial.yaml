@@ -1,0 +1,99 @@
+# The New players guide: five short lessons, each its own game (1 person, a bot Game Master, no turn timer).
+# Decks are listed top card first and are NOT shuffled, so every lesson hands out the cards it teaches in order:
+# the opening hand is the first 3 cards, and each turn draws 3 more. Decks and boards here may break the normal deck and board rules,
+# but only in tutorial games (the engine checks the tutorial flag), and every id must be an existing card.
+# Ids are stable keys, not names: docs/THEME.md maps them to what players read.
+# Ids are stable keys, not names: docs/THEME.md maps them to what players read.
+# board: assets (zone, baseHp) and links, like a template in boards.yaml but without player counts. gemZone: where the Gem sits.
+lessons:
+  - id: 1
+    title: Repair basics
+    blurb: Stars, Fix cards, the odds, and bringing a site back online.
+    hero: service-engineer
+    difficulty: beginner
+    roundCap: 6
+    quiz: false
+    gemZone: core
+    board:
+      assets:
+        - { id: portal, zone: edge, baseHp: 8 }
+        - { id: mail, zone: edge, baseHp: 8 }
+        - { id: api, zone: access, baseHp: 10 }
+        - { id: directory, zone: distribution, baseHp: 12 }
+        - { id: grid, zone: core, baseHp: 14 }
+      links: [[portal, api], [mail, api], [api, directory], [directory, grid]]
+    deck: [follow-the-status-code, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, fix-the-redirect-loop, flush-the-dns-cache, purge-the-cache, follow-the-status-code, fix-the-redirect-loop, renew-the-lease, flush-the-dns-cache, purge-the-cache, follow-the-status-code, fix-the-redirect-loop, renew-the-lease]
+    gmDeck: [traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge]
+  - id: 2
+    title: Reach and zones
+    blurb: Which sites you can fix, going deeper, and finding the Gem.
+    hero: service-engineer
+    difficulty: beginner
+    roundCap: 10
+    quiz: false
+    gemZone: access
+    board:
+      assets:
+        - { id: portal, zone: edge, baseHp: 7 }
+        - { id: mail, zone: edge, baseHp: 7 }
+        - { id: api, zone: access, baseHp: 9 }
+        - { id: transfer, zone: access, baseHp: 9 }
+        - { id: directory, zone: distribution, baseHp: 12 }
+        - { id: grid, zone: core, baseHp: 14 }
+      links: [[portal, api], [mail, transfer], [api, directory], [transfer, directory], [directory, grid]]
+    deck: [follow-the-status-code, topology-discovery, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease, follow-the-status-code, topology-discovery, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease]
+    gmDeck: [traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge, traffic-surge]
+  - id: 3
+    title: The outage fights back
+    blurb: Snags, the Game Master's turn, the feed, and the quiz bonus card.
+    hero: service-engineer
+    difficulty: beginner
+    roundCap: 6
+    quiz: true
+    gemZone: access
+    board:
+      assets:
+        - { id: portal, zone: edge, baseHp: 12 }
+        - { id: mail, zone: edge, baseHp: 12 }
+        - { id: api, zone: access, baseHp: 14 }
+        - { id: directory, zone: distribution, baseHp: 14 }
+        - { id: grid, zone: core, baseHp: 16 }
+      links: [[portal, api], [mail, api], [api, directory], [directory, grid]]
+    deck: [follow-the-status-code, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, renew-the-lease, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, renew-the-lease, flush-the-dns-cache]
+    gmDeck: [stale-cache, duplicate-address, stale-cache, traffic-surge, stale-cache, duplicate-address, packet-loss, traffic-surge, stale-cache, duplicate-address, traffic-surge, traffic-surge]
+  - id: 4
+    title: Gear and hero power
+    blurb: Equip gear for a lasting bonus, then use your hero's power.
+    hero: service-engineer
+    difficulty: beginner
+    roundCap: 6
+    quiz: false
+    gemZone: access
+    board:
+      assets:
+        - { id: portal, zone: edge, baseHp: 12 }
+        - { id: mail, zone: edge, baseHp: 12 }
+        - { id: api, zone: access, baseHp: 14 }
+        - { id: directory, zone: distribution, baseHp: 14 }
+        - { id: grid, zone: core, baseHp: 16 }
+      links: [[portal, api], [mail, api], [api, directory], [directory, grid]]
+    deck: [browser-developer-tools, follow-the-status-code, fix-the-redirect-loop, purge-the-cache, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease, flush-the-dns-cache]
+    gmDeck: [stale-cache, duplicate-address, traffic-surge, traffic-surge, stale-cache, traffic-surge, traffic-surge, traffic-surge]
+  - id: 5
+    title: Keywords and probes
+    blurb: Probe, Hop, Reclaim, Chain and Bypass cards.
+    hero: service-engineer
+    difficulty: beginner
+    roundCap: 8
+    quiz: false
+    gemZone: core
+    board:
+      assets:
+        - { id: portal, zone: edge, baseHp: 16 }
+        - { id: mail, zone: edge, baseHp: 16 }
+        - { id: api, zone: access, baseHp: 18 }
+        - { id: directory, zone: distribution, baseHp: 18 }
+        - { id: grid, zone: core, baseHp: 20 }
+      links: [[portal, api], [mail, api], [api, directory], [directory, grid]]
+    deck: [synthetic-monitor, add-a-static-route, prune-the-vlans, follow-the-status-code, fix-the-redirect-loop, flush-the-dns-cache, correct-the-subnet-mask, purge-the-cache, renew-the-lease, anycast-failover, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease, follow-the-status-code, flush-the-dns-cache, fix-the-redirect-loop, purge-the-cache, renew-the-lease]
+    gmDeck: [stale-cache, duplicate-address, stale-cache, traffic-surge, stale-cache, duplicate-address, traffic-surge, traffic-surge]

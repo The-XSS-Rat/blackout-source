@@ -1,0 +1,56 @@
+concept: energy-efficient-ethernet
+questions:
+  - id: energy-efficient-ethernet-b1
+    level: beginner
+    text: "What does Energy-Efficient Ethernet do?"
+    options: ["It shuts off every port on the switch at night to save power for the whole building", "It lowers the speed of a link to 10 megabits per second for as long as it is up", "It lets a link sleep between bursts of traffic and wake quickly when data returns", "It turns the cable itself into a battery that stores power for later use"]
+    answer: 2
+    explanation: "The link sleeps when idle and wakes in a very short time when data is waiting. Shutting every port or cutting the speed permanently are not what the feature does."
+  - id: energy-efficient-ethernet-b2
+    level: beginner
+    text: "Why does a low-power link wake up again?"
+    options: ["Traffic is waiting to be sent, or it arrives from the other end of the link", "The switch clock resets every hour and wakes every port at the same time", "The router broadcasts a wake message to every single port on the switch once each minute", "An operator presses a reset button on the front panel of the switch"]
+    answer: 0
+    explanation: "A link wakes when there is data to send or when the other end starts sending. Timers and manual resets do not drive the wake-up."
+  - id: energy-efficient-ethernet-b3
+    level: beginner
+    text: "What is the main benefit of Energy-Efficient Ethernet?"
+    options: ["It doubles the distance a cable can carry data without any extra equipment", "It reduces the power used by idle links in an office or a data centre", "It removes the need for a cable between two switches in the same rack", "It makes every link use the same speed for every user on the network"]
+    answer: 1
+    explanation: "Idle links draw less power when they sleep, which cuts the energy bill across many ports. The other options describe reach, cabling or speed changes that the feature does not make."
+  - id: energy-efficient-ethernet-i1
+    level: intermediate
+    text: "A switch saves power, but a real-time application sees small delays on some links. What is the likely cause?"
+    options: ["The switch drops every second frame on purpose, so the application has to retry each time", "The application uses too much memory on the user's laptop, so it pauses", "The rack has too few cable ties to hold the cables neatly in place", "Links waking from low power add a short delay before the next frame goes through"]
+    answer: 3
+    explanation: "A sleeping link needs a moment to wake before it can carry the next frame, and that adds a small delay. The other causes are not linked to the feature, and dropping frames on purpose would break the link."
+  - id: energy-efficient-ethernet-i2
+    level: intermediate
+    text: "Which kind of link suits energy saving best?"
+    options: ["A port that is often idle, such as one used by a rarely used printer", "The uplink between two core switches that carries traffic all day long", "The server link that streams video to every user in the building", "The link from the router to the internet, which is busy at all hours"]
+    answer: 0
+    explanation: "Energy saving pays off most on links that sit idle for long periods. Busy uplinks and server links rarely go quiet enough to sleep."
+  - id: energy-efficient-ethernet-i3
+    level: intermediate
+    text: "Why does a link in the low-power state still show as up?"
+    options: ["The switch keeps the port up by sending dummy data every second on the link", "The cable is logically disconnected, so routing protocols drop the route at once", "Only the transmitter and receiver rest, so the link stays up for upper layers", "The port turns off completely, so the switch lists it as down in its status table"]
+    answer: 2
+    explanation: "The link stays logically up while the transmitter and receiver mostly rest, with brief refresh signals to keep both ends in step, so upper layers see no failure. The port is not turned off, and no data frames are needed."
+  - id: energy-efficient-ethernet-a1
+    level: advanced
+    text: "What is the main trade-off with Energy-Efficient Ethernet?"
+    options: ["More power used on idle links in exchange for no delay at all when a link wakes", "Power saved on idle links, in exchange for a short delay when a link wakes", "Faster links at the cost of a shorter range for every cable in the building", "Lower cost of cables in exchange for a shorter working life for the switches"]
+    answer: 1
+    explanation: "The feature saves energy on idle links, and the price is a short wake-up delay. The other options describe more power, faster links or cabling costs, none of which is the trade-off here."
+  - id: energy-efficient-ethernet-a2
+    level: advanced
+    text: "Why must a saving feature wake a link quickly?"
+    options: ["Protocols need the link to switch speed every second, so a slow wake would confuse them", "Users would otherwise notice a flashing light on the port and report it", "Vendors charge more for links that wake in seconds rather than microseconds", "Traffic can arrive at any moment, so a slow wake would delay or drop frames"]
+    answer: 3
+    explanation: "Data does not wait for a sleeping link, so the wake must be fast enough not to lose frames or add noticeable delay. The other options either describe speed changes or pricing that the feature does not involve."
+  - id: energy-efficient-ethernet-a3
+    level: advanced
+    text: "Why does a switch sometimes not save power on a link, even with the feature on?"
+    options: ["The far end lacks the feature, so both ends must agree before the link can sleep", "The feature works only at night because the switch clock is set to that mode", "The feature needs an extra licence for every port on the switch before it runs", "The feature is disabled on any link that carries a voice call at all, whatever the setting"]
+    answer: 0
+    explanation: "Energy-Efficient Ethernet is negotiated between the two ends, so one unsupported side stops the sleep. The other options invent conditions for the feature that do not exist."

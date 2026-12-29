@@ -1,0 +1,56 @@
+concept: troubleshooting-method
+questions:
+  - id: troubleshooting-method-b1
+    level: beginner
+    text: "What is the first step in a sound fault-finding method?"
+    options: ["Replace the device at once and log the new serial number", "Restart every device in the building", "Describe the fault and its exact symptoms", "Tell the users that the fault is solved"]
+    answer: 2
+    explanation: "A clear description of the symptoms points to what to test next. Replacing or restarting without a description wastes time and can hide the cause."
+  - id: troubleshooting-method-b2
+    level: beginner
+    text: "What does changing one thing at a time help you do?"
+    options: ["Know which change fixed or caused the problem", "Make the fix happen faster in every case", "Avoid writing any notes at all", "Remove the need for backups and any kind of recovery plan"]
+    answer: 0
+    explanation: "If you change only one thing, a result can be tied to that change. Changing several things at once leaves you unsure which one mattered."
+  - id: troubleshooting-method-b3
+    level: beginner
+    text: "Why should you write down what you tried while fault finding?"
+    options: ["To lengthen the ticket for the monthly report", "To fill the time while waiting for a reply", "To show the manager that you are busy at every hour of the day", "So that you and others do not repeat the same tests"]
+    answer: 3
+    explanation: "A record of tests and results saves repeated work and helps a colleague pick up the fault. The other options are not reasons to keep notes."
+  - id: troubleshooting-method-i1
+    level: intermediate
+    text: "A user says the web is slow, but other users are fine. Which step comes first?"
+    options: ["Replace the router that serves the whole office", "Ask which device and site the user has, and try to repeat the slowness", "Upgrade every laptop in the building and the office printers and the cabling too", "Close the ticket because it is only one user"]
+    answer: 1
+    explanation: "Narrowing the scope, such as the device, the site and the path, tells you where to look next. Replacing kit or closing the ticket skips the diagnosis."
+  - id: troubleshooting-method-i2
+    level: intermediate
+    text: "A link drops every hour. You have changed the cable and the switch port, and the fault stays. What is the next sensible step?"
+    options: ["Stop testing and blame the weather for the whole outage and the users", "Check the logs and the speed and duplex settings on both ends", "Replace the whole switch stack in the rack", "Repeat the same cable change for luck"]
+    answer: 1
+    explanation: "Logs and matched link settings at both ends often reveal the fault that swaps did not fix. The other options either give up or repeat what has already failed."
+  - id: troubleshooting-method-i3
+    level: intermediate
+    text: "Which order suits a fault that could sit at any layer of the network?"
+    options: ["Application first, then cable, with no tests between", "Random guesses until one works, then write nothing down", "Start at the physical layer and move up, testing each", "Start at the top with no tests at all"]
+    answer: 2
+    explanation: "Working up the layers in order rules out lower causes before you move to higher ones. Random guesses or skipping tests waste time and can hide the fault."
+  - id: troubleshooting-method-a1
+    level: advanced
+    text: "Why keep a baseline of normal readings before a fault happens?"
+    options: ["It shows what changed when the fault appeared", "It stops the fault from happening again", "It removes the need for monitoring and alerts entirely", "It makes every test faster by default"]
+    answer: 0
+    explanation: "A known good state gives a comparison point, so the difference points towards the cause. The other options are not what a baseline does."
+  - id: troubleshooting-method-a2
+    level: advanced
+    text: "A fix works, but nobody knows why. What is the main risk?"
+    options: ["The fault is over at once and nobody needs to look at it again soon", "The users will thank the team", "The network will be faster next week", "The fault may return, and its cause will be hard to prevent"]
+    answer: 3
+    explanation: "Without a known cause, nobody can guard against a repeat. A fix that works by chance may fail again when conditions change."
+  - id: troubleshooting-method-a3
+    level: advanced
+    text: "Why is a runbook worth writing after a hard fault?"
+    options: ["To give the managers something to file and show to the auditors each year", "To record the tested steps so the next person can repeat them", "To make the fault come back on purpose", "To replace the need for any monitoring tools"]
+    answer: 1
+    explanation: "A tested runbook turns one person's experience into steps that others can follow under pressure. The other options are not reasons to write one."

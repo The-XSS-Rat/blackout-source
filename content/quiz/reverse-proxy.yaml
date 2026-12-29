@@ -1,0 +1,56 @@
+concept: reverse-proxy
+questions:
+  - id: reverse-proxy-b1
+    level: beginner
+    text: "What is a reverse proxy?"
+    options: ["A device that gives each client a private IP address when it connects from home", "A tool that tests cable quality before each new cable is installed on the site", "A switch that copies traffic to a monitoring port for a capture tool to read", "A server that takes client requests and passes them on to backend servers"]
+    answer: 3
+    explanation: "A reverse proxy sits in front of servers and forwards requests to them, so clients see one front door. Address sharing, cable testers and port mirroring are different tools."
+  - id: reverse-proxy-b2
+    level: beginner
+    text: "Why does a reverse proxy let backend servers move without users noticing?"
+    options: ["Users type the backend's IP address into the browser, which then stays fixed", "Clients talk to the proxy, so it can send requests to a new backend", "Backends are copied into the client's cache on each visit to the site", "The proxy changes the user's address on each request it forwards on"]
+    answer: 1
+    explanation: "Clients use the proxy's address, so changing the backend only changes the proxy's list. Users typing an IP address and client caches do not make moves invisible."
+  - id: reverse-proxy-b3
+    level: beginner
+    text: "What is a common job of a reverse proxy?"
+    options: ["Balancing requests across several backend servers that run the same app", "Printing documents for the whole office each morning from the queue", "Assigning MAC addresses to newly bought laptops as they join the network", "Measuring the length of each cable run inside the building for the record"]
+    answer: 0
+    explanation: "Many reverse proxies spread requests over backends and cope when one is down. Printing, MAC assignment and cable measurement are not proxy jobs."
+  - id: reverse-proxy-i1
+    level: intermediate
+    text: "A backend logs the proxy's address rather than the client's. Why?"
+    options: ["The backend always rewrites the client addresses it receives from anyone", "The client's cable moved to a new port on the switch during the day", "The proxy opened the connection, so the backend saw the proxy as the client", "The DNS server removed the client's name from its records on the zone"]
+    answer: 2
+    explanation: "The backend sees the connection from the proxy, so it logs the proxy's address unless the proxy passes the client's address in a header. Cables and DNS do not change the log entry."
+  - id: reverse-proxy-i2
+    level: intermediate
+    text: "What is a risk of putting one reverse proxy in front of all services?"
+    options: ["It speeds up every backend, so no tuning is ever needed on any of them", "Staff can no longer reach the backends for maintenance work on the servers", "The backends keep running without any network connection to the proxy", "The proxy becomes a single point of failure unless it is duplicated"]
+    answer: 3
+    explanation: "One proxy in front of many services means its failure takes them all out, so a pair or a cluster helps. Speed-ups and backend independence are not its effects."
+  - id: reverse-proxy-i3
+    level: intermediate
+    text: "A proxy returns 502 errors for one backend only. What is the best first step?"
+    options: ["Check that the backend is running and reachable from the proxy host", "Restart every client PC in the office to clear their connections", "Change the logo on the proxy's login page so the errors look different", "Turn off the proxy's logging so the errors are hidden from the team"]
+    answer: 0
+    explanation: "A 502 means the proxy could not get a valid reply from a backend, so check that backend's health and route. Restarting clients, changing logos and hiding logs do not fix the link."
+  - id: reverse-proxy-a1
+    level: advanced
+    text: "What is the main trade-off of a reverse proxy that caches responses?"
+    options: ["Caching never affects how fresh the pages are when they reach the client at all", "Faster replies, but stale content can be served until the cache entry expires", "It removes the need for any backend server at all on the site network", "It stops clients from using DNS to find the proxy in the first place"]
+    answer: 1
+    explanation: "A cache speeds up common responses but can show old pages until its entries expire. Caches do not remove the need for servers or stop DNS use."
+  - id: reverse-proxy-a2
+    level: advanced
+    text: "What design benefit does a path-based reverse proxy give?"
+    options: ["Each app can keep a separate copy of the DNS zone on its own server", "It forces all the apps to use one shared database for their data", "Several apps can sit behind one public address and name, split by path", "It gives every app the same IP address as its neighbour on the network"]
+    answer: 2
+    explanation: "A proxy can route one path to one app and another path to a second app, all under one name. Separate DNS copies, shared databases and identical addresses are not benefits it brings."
+  - id: reverse-proxy-a3
+    level: advanced
+    text: "A team plans to move a backend to a new data centre. Which proxy feature helps most?"
+    options: ["Dropping every client connection at the exact moment of the move", "Hard-coding the new IP address into each client's browser settings by hand", "Changing the switch colour in the cabinet to match the new site's look", "Repointing the proxy's backend list, so clients still use the old front name"]
+    answer: 3
+    explanation: "Only the proxy needs the new backend address, so clients keep the same name and address. Dropping connections, editing browsers and switch colour are not needed."

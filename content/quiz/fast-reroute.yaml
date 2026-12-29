@@ -1,0 +1,56 @@
+concept: fast-reroute
+questions:
+  - id: fast-reroute-b1
+    level: beginner
+    text: "What does fast reroute do in an MPLS network?"
+    options: ["It rebuilds the full routing table from scratch after each fault, to find a new path", "It doubles the number of links so that every link has a spare pair", "It assigns new addresses to every router on the path when a link fails", "It moves traffic to a prepared backup path within tens of milliseconds of a failure"]
+    answer: 3
+    explanation: "A backup path is set up in advance, so traffic moves in tens of milliseconds. Rebuilding the whole routing table is the slow process that fast reroute avoids."
+  - id: fast-reroute-b2
+    level: beginner
+    text: "Why is a prepared backup path faster than waiting for routing to converge?"
+    options: ["The backup path uses a faster processor than the main path in each router", "The router already holds the backup path, so it can switch straight away", "The backup path skips the routers that normal traffic uses on the way", "The backup path sends traffic by broadcast, so every router gets a copy"]
+    answer: 1
+    explanation: "Holding the backup in advance means the router can switch as soon as it sees the failure. The other options describe speed or delivery methods that the backup does not use."
+  - id: fast-reroute-b3
+    level: beginner
+    text: "What is convergence in a routing network?"
+    options: ["The point where all routers agree on the same view of the network after a change", "The time a link takes to send a single frame across its local segment to the next device", "The number of routers that a single packet can pass through on the way", "The point where two fibres are joined together by a splice on the route"]
+    answer: 0
+    explanation: "Convergence is the state where routers share one consistent view after a change, such as a failed link. The other options describe timings and counts that are not what the word means."
+  - id: fast-reroute-i1
+    level: intermediate
+    text: "A core link fails and traffic stops for several seconds while routing settles. How could fast reroute help?"
+    options: ["It stops the link from ever failing, so no switching is needed at any point", "It sends a broadcast asking every user to resend each packet that was lost", "A backup path set up in advance can carry the traffic while routing recalculates", "It removes the need for routing protocols on the network, so nothing has to settle"]
+    answer: 2
+    explanation: "A ready backup takes over the traffic while the routers work out a new map. Stopping failures or removing routing protocols are not what fast reroute does."
+  - id: fast-reroute-i2
+    level: intermediate
+    text: "Why must a backup path exist before the failure happens?"
+    options: ["Because the path can only be created after the failed link has been repaired", "Because the backup can only be sent over copper cable rather than fibre", "Because backup paths expire after one minute unless they carry some traffic", "Because the router needs the path already in its tables to switch at once"]
+    answer: 3
+    explanation: "A router can only switch instantly if it already holds the alternative. Building the path after the failure would bring back the slow wait that fast reroute avoids."
+  - id: fast-reroute-i3
+    level: intermediate
+    text: "What is a typical sign that a reroute worked?"
+    options: ["Traffic keeps flowing after a brief pause while routing settles on a new path", "Every user reconnects to Wi-Fi and receives a new address from the server", "The router reboots and clears its logs, so the fault is no longer visible", "The link shows zero errors for a whole week after the failure happened, and nobody complained"]
+    answer: 0
+    explanation: "A successful reroute keeps traffic moving with a short pause, and the routers then settle on a new path. The other options describe reboots or counters that do not show a reroute."
+  - id: fast-reroute-a1
+    level: advanced
+    text: "What is the main trade-off of fast reroute?"
+    options: ["Backup paths make routing slower for all traffic at all times, even when nothing has failed", "Backup paths reserve spare capacity and router state, though most of it sits idle", "Backup paths remove the need for capacity planning, so links can run as full as they like", "Backup paths cost nothing to keep but cannot carry any traffic even after a failure"]
+    answer: 1
+    explanation: "Backup paths reserve spare capacity and hold extra state, and most of that sits unused until a failure. The other options claim slower routing, no planning need or zero use, which are wrong."
+  - id: fast-reroute-a2
+    level: advanced
+    text: "Why might a backup path still congest after a failure?"
+    options: ["Backup paths only carry traffic that has already been tagged for priority handling", "Backup paths are always the slowest links in the network by design", "The backup route may not have enough spare capacity for the traffic moved onto it", "Backup paths are limited to one packet per second so they never overload"]
+    answer: 2
+    explanation: "A backup route must absorb the traffic moved from the failed path, and it can be too small for that load. The other options describe limits that backup paths do not have."
+  - id: fast-reroute-a3
+    level: advanced
+    text: "Why is it hard to plan a backup path for every possible failure?"
+    options: ["Each failure case needs its own backup, so planning grows quickly with network size", "Backup paths must be drawn by hand on the label of each router in the rack", "Routers can store only one backup path in total, so most failures are not covered", "Backup paths change the speed of light in the fibre, which makes timing hard to predict"]
+    answer: 0
+    explanation: "The number of failure cases grows quickly as links and routers are added, so each needs planning. The other options describe limits or physics that do not apply."

@@ -1,0 +1,56 @@
+concept: connector-cleaning
+questions:
+  - id: connector-cleaning-b1
+    level: beginner
+    text: "Why clean a fibre connector before it is plugged in?"
+    options: ["Dirt makes the connector heavier so it stays in place", "Dust on the tiny glass core can block or scatter light", "Dust changes the colour of the light in the fibre", "Cleaning speeds up the fibre by removing friction from the sleeve"]
+    answer: 1
+    explanation: "A speck on a core only a few micrometres wide can block or scatter light, which causes loss. The other options do not describe how dust affects a link."
+  - id: connector-cleaning-b2
+    level: beginner
+    text: "What is the first step when cleaning a fibre connector?"
+    options: ["Inspect the end face with a microscope to see what is there", "Blow hard into the connector to push dust out", "Wipe with a dry tissue from a shirt pocket, which is quick and needs no tool at all", "Plug the fibre in quickly and check the link light"]
+    answer: 0
+    explanation: "Inspecting first shows whether the end face is dirty and what kind of dirt it is. Blowing with the mouth can leave moisture, and a shirt tissue leaves fibres behind."
+  - id: connector-cleaning-b3
+    level: beginner
+    text: "Why is a link light not proof that a fibre end is clean?"
+    options: ["A link light turns off when the fibre is clean", "A link light only checks the length of the cable and whether it is plugged into a port", "A dirty end can still pass enough light for the link to come up", "A link light shows the speed of the fibre in metres per second"]
+    answer: 2
+    explanation: "A link can come up with some loss from dirt, so the light hides the problem. A link light does not switch off when a fibre is clean, and it does not measure length."
+  - id: connector-cleaning-i1
+    level: intermediate
+    text: "A fibre link shows errors after a patch cord was moved. What should the engineer do first?"
+    options: ["Replace the switch without looking at the fibre", "Turn up the port speed to push more light through", "Cut the fibre and join it again to make it clean, then test the link at full speed", "Inspect and clean both end faces, then inspect again before reconnecting"]
+    answer: 3
+    explanation: "Dirt on either end face is a common cause of errors after handling, so inspect, clean and inspect again. Changing the switch or the speed does not fix a dirty joint."
+  - id: connector-cleaning-i2
+    level: intermediate
+    text: "Why must the cleaning tool match the connector type?"
+    options: ["Cleaning tools only work on copper cables, so the connector type does not matter at all", "A tool that fits one connector speeds up every link in the building", "Different connector ends differ in shape and size, so the tool must fit the ferrule", "Connector types only differ in their labels, not their shape"]
+    answer: 2
+    explanation: "Connector designs differ in shape and size, so a tool must suit the ferrule to clean it well. The option saying types differ only in labels is false."
+  - id: connector-cleaning-i3
+    level: intermediate
+    text: "Why should you never look into a live fibre?"
+    options: ["Light from a live fibre can damage the eye, so inspect only with a microscope", "A live fibre gets hotter if anyone looks at it, so it must be switched off before inspection", "Looking into a fibre makes it lose its speed", "A live fibre reboots when someone looks at it"]
+    answer: 0
+    explanation: "Light in a live fibre can harm the eye, so inspection uses a microscope designed for the task and never direct viewing. The other options describe effects that do not happen."
+  - id: connector-cleaning-a1
+    level: advanced
+    text: "Why can a clean-looking end face still fail inspection under a microscope?"
+    options: ["A clean end face always passes inspection, so no microscope is needed for any fibre link", "Oil, residue or a scratch can hide under a clean look, and only magnification shows it", "Microscopes cannot show any dirt on fibre, only on copper", "End faces are inspected by weight, not by sight"]
+    answer: 1
+    explanation: "Oil films and small scratches are hard to see by eye, so magnification is needed to confirm them. The other options deny that dirt or scratches matter."
+  - id: connector-cleaning-a2
+    level: advanced
+    text: "Why might a connector still show dirt after one wipe?"
+    options: ["Wiping always adds more dust, so cleaning never works", "A single wipe fully removes every trace of dirt by design", "Dust on fibre comes off only when the light is on, so cleaning must happen with the link live", "Residue from the wipe or a loose particle can remain, so inspection after cleaning is needed"]
+    answer: 3
+    explanation: "One wipe can leave residue or a particle behind, so inspect after cleaning. Cleaning does not always add dust, and light has no role in removing it."
+  - id: connector-cleaning-a3
+    level: advanced
+    text: "A tester shows high loss on one fibre pair even after cleaning. What is the most likely cause still left?"
+    options: ["A cable that is too short for its own cabinet", "Damage or misalignment at a joint, which cleaning alone cannot fix", "Too little dust on the fibre, so the loss is high", "The link light is on, which proves the fibre is faulty and must be replaced at once"]
+    answer: 1
+    explanation: "When loss stays high after cleaning, the fault may be a damaged end or a misaligned joint, which needs repair or replacement. Too little dust cannot raise loss, and a lit link light does not prove a fault."

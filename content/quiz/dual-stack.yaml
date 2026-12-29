@@ -1,0 +1,56 @@
+concept: dual-stack
+questions:
+  - id: dual-stack-b1
+    level: beginner
+    text: "What does dual stack mean on a network device?"
+    options: ["It runs both IPv4 and IPv6 together, with an address for each protocol", "It runs two separate routers that share a single IPv4 address between them", "It sends each packet twice, once on each network link that is available", "It keeps two copies of the routing table, one for each office on the site"]
+    answer: 0
+    explanation: "A dual-stack device has both protocol stacks active, so it can talk over either. Sending each packet twice or sharing one address are not what the term means."
+  - id: dual-stack-b2
+    level: beginner
+    text: "Why do many networks enable dual stack during an IPv6 migration?"
+    options: ["So that IPv4 addresses are freed up and handed to IPv6 clients on the same link", "So that the network can drop IPv4 traffic without any notice to its users", "So that IPv6-ready devices can use IPv6 while older ones keep using IPv4", "So that the DNS server can answer only in IPv6 for every name it holds"]
+    answer: 2
+    explanation: "Dual stack lets migration happen one device at a time, so old and new equipment both keep working. Freeing IPv4 addresses or dropping IPv4 abruptly are not the aim."
+  - id: dual-stack-b3
+    level: beginner
+    text: "How long is an IPv6 address, compared with an IPv4 address?"
+    options: ["An IPv6 address is 32 bits long, the same as an IPv4 address", "An IPv6 address is 128 bits long, four times the length of IPv4", "An IPv6 address is 64 bits long, but only for the local link", "An IPv6 address is 48 bits long, the same as a hardware address on the card"]
+    answer: 1
+    explanation: "IPv6 addresses are 128 bits, against 32 for IPv4, so there is far more room. The other options give wrong lengths, and the 48-bit length belongs to a hardware address."
+  - id: dual-stack-i1
+    level: intermediate
+    text: "A new server has both IPv4 and IPv6 addresses, but clients on an IPv6-only segment cannot reach it by name. What is the likely cause?"
+    options: ["The server's IPv4 address is too long for the IPv6 segment to carry at all", "The IPv6 address on the card is shorter than the IPv4 address on the same card", "The switch on that segment refuses any traffic that carries two addresses at once", "The name records lack an AAAA record, so clients on that segment find no address"]
+    answer: 3
+    explanation: "Clients on an IPv6-only network look up the AAAA record, so a missing one leaves them with nothing to connect to. The other causes are not how IPv6 or switches behave."
+  - id: dual-stack-i2
+    level: intermediate
+    text: "Clients on a dual-stack network prefer IPv6, but the site's IPv6 path is broken. What usually happens?"
+    options: ["They fall back to IPv4 after the IPv6 attempt fails, usually within a moment", "They stop using the network until the IPv6 path has been repaired", "They ask the DHCP server for a new IPv6 address again and again", "They send all their traffic to the router to be approved one packet at a time"]
+    answer: 0
+    explanation: "Modern clients try IPv6 and fall back to IPv4 quickly when the IPv6 path fails. The other options describe outages or behaviour that dual-stack clients do not show."
+  - id: dual-stack-i3
+    level: intermediate
+    text: "Why should a team check both protocols when it changes a route or an address setting?"
+    options: ["Because IPv4 settings copy themselves into IPv6 automatically, with no changes needed at all", "Because IPv6 traffic only travels through the old IPv4 router on the site", "Because each protocol keeps its own routes and settings, so one change does not carry over", "Because the two protocols share one routing table with a single entry for each host"]
+    answer: 2
+    explanation: "IPv4 and IPv6 keep separate routes and addresses, so a change has to be made for each. The other options describe sharing that does not happen in a dual-stack device."
+  - id: dual-stack-a1
+    level: advanced
+    text: "What is the main cost of running dual stack for a long period?"
+    options: ["Dual stack doubles the size of every packet sent on the wire, which slows the links", "Dual stack removes the need for any name lookups, so DNS can be switched off", "Dual stack forces every device to use the same address, which causes clashes", "Two protocols to configure, watch and fix, so more work and more places for faults"]
+    answer: 3
+    explanation: "Running two stacks doubles the configuration, monitoring and fault-finding work. Packets do not double in size, and DNS remains necessary."
+  - id: dual-stack-a2
+    level: advanced
+    text: "Why might a dual-stack host use IPv6 for one destination and IPv4 for another?"
+    options: ["The router picks the protocol by the length of the domain name in each request", "Its address selection and reachability tests pick the protocol that works best", "The host alternates protocols on each packet to balance the load on both", "The destination server chooses the protocol for each client at random"]
+    answer: 1
+    explanation: "The host tests which addresses are reachable and prefers the one that works best for each destination. The other options describe choices that routers or servers do not make this way."
+  - id: dual-stack-a3
+    level: advanced
+    text: "Why can a service be reachable over IPv4 but not over IPv6, even though the server has an IPv6 address?"
+    options: ["The IPv6 path, route or name record may be missing or wrong along the way", "IPv6 only runs over wired links, so Wi-Fi clients never reach IPv6 services at all", "IPv6 addresses expire after one hour and are never renewed by the network", "The server must reboot after each IPv6 connection before it can answer the next"]
+    answer: 0
+    explanation: "Each step of the IPv6 path must work, including the AAAA record, the routes and the server's own listening. The other options describe things IPv6 does not do."

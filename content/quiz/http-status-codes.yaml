@@ -1,0 +1,56 @@
+concept: http-status-codes
+questions:
+  - id: http-status-codes-b1
+    level: beginner
+    text: "What do the 2xx status codes mean?"
+    options: ["The request was redirected to another address by the server and must be followed", "The request succeeded and the server has returned what was asked", "The client made a mistake in the request and must correct it", "The server failed while handling a request that was valid"]
+    answer: 1
+    explanation: "2xx codes mean success. Redirects use 3xx, client mistakes use 4xx, and server faults use 5xx."
+  - id: http-status-codes-b2
+    level: beginner
+    text: "Which code means the page was not found?"
+    options: ["200, which means the request was completed without any problem", "301, which means the address has moved for good", "500, which means the server hit an internal fault", "404, which means the server could not find the requested page"]
+    answer: 3
+    explanation: "404 Not Found is the code for a missing page. 200 is success, 301 is a move and 500 is a server fault."
+  - id: http-status-codes-b3
+    level: beginner
+    text: "Which class holds the server error codes?"
+    options: ["The 5xx class, which covers server faults in handling a request", "The 4xx class, which covers faults in the client's request", "The 2xx class, which covers requests that were completed", "The 1xx class, which covers interim replies while work goes on"]
+    answer: 0
+    explanation: "5xx codes mean the server failed. 4xx codes mean the client's request had a problem, so only the 5xx class blames the server."
+  - id: http-status-codes-i1
+    level: intermediate
+    text: "Users report 503 errors during a planned upgrade. What does 503 most likely mean?"
+    options: ["The request was malformed and the server rejected its syntax", "The page has permanently moved to a new address, so update every link to it", "The service is temporarily unavailable, often for overload or maintenance", "The visitor lacks permission to view the page at all"]
+    answer: 2
+    explanation: "503 Service Unavailable says the server cannot handle the request right now, often during maintenance or overload. A malformed request gets a 400 instead."
+  - id: http-status-codes-i2
+    level: intermediate
+    text: "A form submission returns 400 Bad Request. Which problem is most likely?"
+    options: ["The server ran out of memory and crashed during the reply", "The submitted data is malformed, so the server cannot parse it", "The page moved to a new address and the old one was removed", "The browser has no fonts installed to show the error message properly on screen"]
+    answer: 1
+    explanation: "400 means the request itself is malformed. A crash would give a 5xx code, and a move would give a 3xx redirect."
+  - id: http-status-codes-i3
+    level: intermediate
+    text: "A log shows 404 for one image on a page. What is the best first step?"
+    options: ["Restart the whole server so that every file is reloaded from disk at once", "Change the browser's default font size to make the image show", "Delete the page and rewrite it from scratch in a new language", "Check the image address in the page and confirm the file exists"]
+    answer: 3
+    explanation: "404 means the address points to nothing, so checking the path and the file is the practical fix. Restarting or changing fonts does not create a missing file."
+  - id: http-status-codes-a1
+    level: advanced
+    text: "Why should a client not retry a 400 response with the same request?"
+    options: ["Sending the same malformed request again gives the same error every time", "The server would cache the bad request and then block the client's address", "A retry turns the 400 into a 301 that the browser must follow", "The connection is closed, so the retry can never be delivered at all"]
+    answer: 0
+    explanation: "A 400 says the request itself is wrong, so the same request keeps failing. The client should fix the request before sending it again."
+  - id: http-status-codes-a2
+    level: advanced
+    text: "Why do 5xx codes often justify a retry with backoff, while most 4xx codes do not?"
+    options: ["5xx codes mean the browser changed the request while it was in transit to the server", "4xx codes always mean the server has crashed beyond repair", "5xx faults are often temporary on the server, while 4xx points at the request", "5xx codes are only sent to mobile devices, which retry on their own"]
+    answer: 2
+    explanation: "Many 5xx faults clear as load drops or a service restarts, while most 4xx faults need the request changed. 429 is a 4xx meant for retry after waiting, so it is an exception."
+  - id: http-status-codes-a3
+    level: advanced
+    text: "Why is 201 Created a better reply than a plain 200 after a new record is made?"
+    options: ["201 means the request failed and the record was rolled back on the server", "201 tells the client that a new resource was made by the request", "201 asks the client to send the same request again with a new body", "201 only applies to older browsers that cannot read the 200 code"]
+    answer: 1
+    explanation: "201 Created marks that the request made a new resource, which tells the client the record now exists. A plain 200 says only that the request succeeded."

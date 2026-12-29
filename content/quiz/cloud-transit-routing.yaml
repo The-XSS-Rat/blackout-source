@@ -1,0 +1,56 @@
+concept: cloud-transit-routing
+questions:
+  - id: cloud-transit-routing-b1
+    level: beginner
+    text: "What is a transit gateway?"
+    options: ["A cable that carries power between two racks in a data hall, rated for high current loads", "A central hub that connects many networks, so each one needs only one link to it", "A router that is only used for home Wi-Fi", "A gateway that converts fibre into copper"]
+    answer: 1
+    explanation: "A transit hub links many networks through one central point. It is not a power cable, a home router or a media converter."
+  - id: cloud-transit-routing-b2
+    level: beginner
+    text: "Why does a hub-and-spoke design need fewer links than a full mesh?"
+    options: ["Each spoke links only to the hub, not to every other spoke", "Each spoke links to every other spoke, so the count stays the same", "The hub is removed, so spokes talk directly", "The design uses only one spoke at a time"]
+    answer: 0
+    explanation: "Spokes connect to one hub, so the link count grows in a straight line. A full mesh links every pair, which grows much faster as networks are added."
+  - id: cloud-transit-routing-b3
+    level: beginner
+    text: "How many links does a full mesh need for five networks?"
+    options: ["4 links, one from each network to the hub", "5 links, one for each network", "10 links, one for each pair of networks", "25 links, one for each network twice"]
+    answer: 2
+    explanation: "A full mesh links every pair, so five networks need 5 times 4 divided by 2, which is 10. A hub with five spokes would need only five links."
+  - id: cloud-transit-routing-i1
+    level: intermediate
+    text: "A team plans a redesign for 12 networks. Which design keeps the link count low and easy to manage?"
+    options: ["A full mesh, with every network linked to every other network directly, using a private link for each pair", "A chain, with each network linked only to the one before", "Separate pairs of networks, each with a private link to a different pair", "A hub-and-spoke design, with each network linked once to a central transit hub"]
+    answer: 3
+    explanation: "A hub needs one link per network, so twelve networks need twelve links. A full mesh would need 66."
+  - id: cloud-transit-routing-i2
+    level: intermediate
+    text: "Why must a hub-and-spoke design plan its routes carefully?"
+    options: ["Spokes route traffic only directly to the internet, never to each other, so the hub is not needed", "The hub stores no routes, so each spoke guesses", "Traffic between spokes passes the hub, so the hub's routes decide every path", "Routes in a hub never change after they are added"]
+    answer: 2
+    explanation: "In a hub design, traffic between spokes crosses the hub, so route errors there affect every path. The other options misdescribe how hubs hold and change routes."
+  - id: cloud-transit-routing-i3
+    level: intermediate
+    text: "A transit hub adds a delay for traffic between two spokes. What is the trade-off?"
+    options: ["A small extra hop of delay, in exchange for far fewer links to manage", "A delay that stops all traffic between the spokes for good", "No delay at all, because the hub is always bypassed", "A delay only on the hub's own traffic and none between spokes, so spoke-to-spoke links stay fast"]
+    answer: 0
+    explanation: "Traffic passes one extra hop through the hub, which adds some delay, and the gain is far fewer links. The other options wrongly say traffic stops, is never delayed, or skips the hub."
+  - id: cloud-transit-routing-a1
+    level: advanced
+    text: "Why does a full mesh become hard to manage as networks grow?"
+    options: ["Full meshes only work with one network at a time", "The link count grows roughly with the square of the number of networks, so each addition adds many links", "Full meshes need a new IP address for each link, so they run out of addresses after a few networks are added", "Full meshes are slower only at night"]
+    answer: 1
+    explanation: "Pairs of networks grow roughly as the square of their number, so each new network adds many links. The other options are false or unrelated to meshes."
+  - id: cloud-transit-routing-a2
+    level: advanced
+    text: "What is a trade-off of using a single transit hub for all traffic?"
+    options: ["It removes every single point of failure in the network, so no outage can ever affect routing", "It makes traffic faster between every pair of networks", "It means no route tables are needed on any network", "It simplifies routing, but the hub becomes a shared point of failure and a bottleneck"]
+    answer: 3
+    explanation: "One hub makes routing simpler but concentrates risk and load in one place. The other options claim it removes failures, speeds all traffic or removes route tables."
+  - id: cloud-transit-routing-a3
+    level: advanced
+    text: "A hub has two gateways for resilience. Why does it matter that both offer the same routes?"
+    options: ["Two gateways always double the speed of every single flow", "If both gateways offer the same routes, traffic can move to the survivor when one goes down", "The matching routes only affect the billing report, not routing, and never the live traffic path", "Two gateways mean no routes need to be changed ever"]
+    answer: 1
+    explanation: "Routes offered by both gateways let traffic move to the surviving one. Two gateways do not double flow speed, and they still need route upkeep."

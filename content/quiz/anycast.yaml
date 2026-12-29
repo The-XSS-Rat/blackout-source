@@ -1,0 +1,56 @@
+concept: anycast
+questions:
+  - id: anycast-b1
+    level: beginner
+    text: "What is anycast addressing?"
+    options: ["One address announced from many sites, so users reach a nearby one", "A unique address given to one host and never shared with anyone", "An address that changes each time a user connects to the service", "A special address reserved for multicast video streams and sensors"]
+    answer: 0
+    explanation: "With anycast, the same address is announced from many sites and routing picks a nearby one. Unique addresses and multicast ranges are different designs."
+  - id: anycast-b2
+    level: beginner
+    text: "Why is anycast useful for a public DNS resolver?"
+    options: ["It hides the resolver's address from every network along the way", "It removes the need for any caching at the client or the ISP", "It lets each client reach a nearby copy and keeps lookups fast", "It stops clients from needing a default gateway on their subnet"]
+    answer: 2
+    explanation: "Anycast sends each client to a nearby resolver instance, which keeps lookups quick and spreads the load. Hiding the address and removing caches are not benefits of it."
+  - id: anycast-b3
+    level: beginner
+    text: "What happens when a site stops announcing an anycast address?"
+    options: ["Traffic keeps going to the withdrawn site until users retry manually", "Routing selects the next best site that still announces the address", "The address is removed from the entire internet at the same moment", "Each user is given a new address by the server that was reached"]
+    answer: 1
+    explanation: "Routing withdraws the route for that site, so traffic moves to the next best announcing site. Traffic does not wait for users to retry, and the address stays in use elsewhere."
+  - id: anycast-i1
+    level: intermediate
+    text: "A site announcing an anycast address loses its upstream link. Which outcome is typical?"
+    options: ["Every user in the world loses the service at the same moment", "The DNS records for the address are rewritten by hand each time", "The address is changed on all user devices within the hour", "Users close to that site are moved to the nearest other site"]
+    answer: 3
+    explanation: "The site's route is withdrawn, so users who were near it move to the next nearest announcing site. Other sites keep serving, and nothing is rewritten on user devices."
+  - id: anycast-i2
+    level: intermediate
+    text: "Why can a long-lived stateful session break when routes change under anycast?"
+    options: ["A flow can shift to another site while the connection is open", "Anycast addresses cannot carry TCP traffic at all in any setup", "Each packet is numbered by the site that happens to send it", "The number of sites is limited to exactly two for each address"]
+    answer: 0
+    explanation: "If routing changes mid-session, packets can reach a site that holds no state for the connection. Anycast does carry TCP, so the problem is the route change."
+  - id: anycast-i3
+    level: intermediate
+    text: "What is a good way to test anycast failover?"
+    options: ["Turn off a site's power without warning and hope users notice nothing", "Change the DNS time to live of the address to one year for the test", "Withdraw the route at one site in a test and watch where traffic goes", "Add more addresses to the same site so it can take the load"]
+    answer: 2
+    explanation: "Withdrawing one site's route in a planned test shows where traffic lands and how fast it moves. Cutting power unannounced is risky, and DNS time to live does not control anycast routing."
+  - id: anycast-a1
+    level: advanced
+    text: "Why might anycast help a service handle heavy traffic spikes?"
+    options: ["It forces all users to one data centre to simplify billing", "It spreads the load across many sites close to users", "It reduces the total bandwidth needed on every link in use", "It turns every site into a single host to cut costs"]
+    answer: 1
+    explanation: "Spreading users over many sites shares the load and keeps traffic close to where it starts. A single data centre would concentrate the load, and anycast does not reduce total bandwidth by itself."
+  - id: anycast-a2
+    level: advanced
+    text: "What is the main trade-off of announcing one address from many sites?"
+    options: ["Each site needs its own unique address, which costs more in total", "The network can hold only two sites in any one anycast design", "Users must configure the nearest site by hand each day to connect", "Operators must keep the sites' routing and health checks in step"]
+    answer: 3
+    explanation: "One address spread over many sites only works if routing and health checks are managed together. Anycast does not use a unique address per site, and the design has no two-site limit."
+  - id: anycast-a3
+    level: advanced
+    text: "Which measure best limits the damage when one anycast site is overloaded?"
+    options: ["Withdraw that site's announcement so traffic shifts elsewhere", "Add a second anycast address to the same overloaded site", "Turn off monitoring so the load appears lower on the dashboard", "Remove the health check so the overloaded site stays in service"]
+    answer: 0
+    explanation: "Withdrawing the announcement moves new traffic to other sites that can take it. Adding an address to the same site adds no capacity, and hiding the load or dropping health checks makes things worse."

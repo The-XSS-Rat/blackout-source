@@ -1,0 +1,56 @@
+concept: software-upgrades
+questions:
+  - id: software-upgrades-b1
+    level: beginner
+    text: "What should you do first before a major software upgrade on a router?"
+    options: ["Read the release notes and back up the current configuration", "Switch off the router so the upgrade runs faster and without any interruptions at all", "Delete the old logs so the upgrade has more space", "Tell the users to restart their laptops"]
+    answer: 0
+    explanation: "Release notes list known changes and risks, and a backup lets you restore the working setup. The other options add risk or do nothing useful for the upgrade."
+  - id: software-upgrades-b2
+    level: beginner
+    text: "Why roll out an upgrade to a few devices first?"
+    options: ["It avoids the need to read the release notes and the warnings that come with them", "It makes the upgrade finish in a single minute", "It removes the need for any backup", "A problem shows up on a small group before it reaches the whole estate"]
+    answer: 3
+    explanation: "A pilot group exposes faults while the impact is small and the rollback is easy. The other options describe effects that a pilot does not give."
+  - id: software-upgrades-b3
+    level: beginner
+    text: "What is a firmware regression?"
+    options: ["A device that has been upgraded to the latest version and rebooted with the new image", "A new version that breaks something that worked in the old one", "A card that adds more ports to an existing switch", "A setting that stops automatic updates for good"]
+    answer: 1
+    explanation: "A regression is a fault where something that used to work stops working after a change. The other options describe a current version, extra hardware or a setting, not a regression."
+  - id: software-upgrades-i1
+    level: intermediate
+    text: "A device leaks memory and is restarted every night. What is the lasting fix?"
+    options: ["Buy a larger memory card for the device's log store", "Schedule the restart twice a day so the leak stays small", "Install a corrected version that removes the leak", "Stop the device from logging any events at all"]
+    answer: 2
+    explanation: "Restarts only clear the memory for a while, so a corrected software version is the real cure. The other options hide the leak or do not touch it."
+  - id: software-upgrades-i2
+    level: intermediate
+    text: "An upgrade breaks a feature on several devices. What is the first sensible step?"
+    options: ["Roll the affected devices back to the known good version", "Upgrade every remaining device at once to fix it, before anyone has time to test the change", "Delete the configuration on each device", "Wait a month and hope that the problem fades"]
+    answer: 0
+    explanation: "A rollback restores service quickly while the cause is studied. The other options spread the fault or delay the fix without a clear reason."
+  - id: software-upgrades-i3
+    level: intermediate
+    text: "Why keep the previous software image available?"
+    options: ["It makes the device run slower and so avoid errors", "It removes the need for release notes in future", "It is needed by the vendor to validate the device's warranty", "It allows a quick return to a version that worked"]
+    answer: 3
+    explanation: "Having the old image on hand makes rollback quick if the new version fails. The other options describe effects that keeping an old image does not have."
+  - id: software-upgrades-a1
+    level: advanced
+    text: "What is the trade-off of delaying upgrades for a long time?"
+    options: ["Delay removes every risk from the network permanently, so the team can relax for years", "Known bugs stay in service, but each later upgrade covers more change at once", "Delay makes the vendor fix bugs in the old version", "Old versions never need any patches of any kind"]
+    answer: 1
+    explanation: "Waiting keeps known faults in place and makes later jumps larger and riskier. The other options claim delay removes risk, or that old versions need no fixes, both of which are untrue."
+  - id: software-upgrades-a2
+    level: advanced
+    text: "Why do vendors' end-of-support dates matter for planning?"
+    options: ["Support ends only when the equipment is sold on", "Support dates change each time the hardware is restarted, so the team must track them daily", "After support ends, fixes stop, so risk grows and upgrades become urgent", "They show the day the device should be recycled"]
+    answer: 2
+    explanation: "Once support ends, no more fixes come, so the risk of staying put rises. The other options name effects or dates that have no bearing on support."
+  - id: software-upgrades-a3
+    level: advanced
+    text: "Why does a scheduled upgrade need a maintenance window and a test plan?"
+    options: ["Upgrades can break routing or links, so a window limits the impact", "Upgrades never change any routing or link behaviour", "A test plan is only needed for new hardware that has never been connected to the network", "A window is needed only if the upgrade takes under a minute"]
+    answer: 0
+    explanation: "A window limits the users affected, and a test plan shows whether the change worked. The other options claim upgrades never change behaviour or that tests are needed only for new hardware."

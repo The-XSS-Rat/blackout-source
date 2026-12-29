@@ -1,0 +1,56 @@
+concept: media-conversion
+questions:
+  - id: media-conversion-b1
+    level: beginner
+    text: "What does a media converter do?"
+    options: ["It stores files for a network on a hard drive", "It changes the speed of a laptop's screen", "It links two cable types, such as copper and fibre", "It makes a Wi-Fi signal stronger in a house"]
+    answer: 2
+    explanation: "A media converter links two cable types, often copper and fibre, so they can carry the same traffic. It does not store files or boost Wi-Fi."
+  - id: media-conversion-b2
+    level: beginner
+    text: "Roughly how far can standard copper Ethernet run in one segment?"
+    options: ["About 100 metres", "About 10 kilometres", "About 1 kilometre", "About 500 metres"]
+    answer: 0
+    explanation: "Copper Ethernet is limited to about 100 metres per segment. Fibre runs for kilometres, so it is used for longer links."
+  - id: media-conversion-b3
+    level: beginner
+    text: "Why use fibre between two buildings 800 metres apart?"
+    options: ["Copper cannot carry any data at that distance, however well it is laid", "Fibre reaches further than the 100 metre copper limit", "Fibre is cheaper to buy in every case", "Fibre uses less power in the building"]
+    answer: 1
+    explanation: "Copper Ethernet is limited to about 100 metres, so fibre carries the link over 800 metres. Fibre is not always cheaper, and copper can carry data over shorter distances."
+  - id: media-conversion-i1
+    level: intermediate
+    text: "A converter link runs at 1 Gbit/s on the copper side but drops packets. Which setting is most likely wrong?"
+    options: ["The cable colour on the copper side", "The name of the building on the fibre side", "The time set on the converter's display", "The speed or duplex on one of the ports"]
+    answer: 3
+    explanation: "Mismatched speed or duplex settings across a converter cause errors and drops. Cable colour, a building name or a clock do not affect the data path."
+  - id: media-conversion-i2
+    level: intermediate
+    text: "Which check matters most before installing a copper run that feeds a media converter?"
+    options: ["Whether the cable jacket is blue or orange, and who laid it", "How many keyboards are on the desk", "The distance from the copper port to the converter", "The age of the chair in the server room"]
+    answer: 2
+    explanation: "Copper segments must stay within about 100 metres, so the distance decides whether the link works. Cable colour and furniture do not."
+  - id: media-conversion-i3
+    level: intermediate
+    text: "Two media converters are joined by fibre, but the fibre type does not match the converters. What is the likely result?"
+    options: ["The link fails or runs with frequent errors", "The converters swap their names automatically", "The link runs faster than the fibre allows", "The copper side gains an extra 100 metres"]
+    answer: 0
+    explanation: "A mismatched fibre type or wavelength stops the optical signal being read correctly. Names, speed gains and extra copper reach do not follow from this."
+  - id: media-conversion-a1
+    level: advanced
+    text: "Why does a converter add a little delay to a link?"
+    options: ["It stores whole files before sending them", "It converts each frame between media, which takes a small time", "It sends each frame twice over the same cable to be sure it arrives", "It waits for the user to press a button"]
+    answer: 1
+    explanation: "Converting between copper and light adds a small, fixed delay at each device. This is usually negligible, but it counts in tight timing designs."
+  - id: media-conversion-a2
+    level: advanced
+    text: "A link must run 300 metres between two buildings. Copper is available but needs extra hops. Which choice is usually best?"
+    options: ["Copper with four extra switches at each end", "Copper with a longer cable jacket", "Two copper runs joined by a hub", "Fibre with media converters at each end"]
+    answer: 3
+    explanation: "Fibre covers the distance without extra copper hops, and converters adapt the copper at each building. Extra copper hops add cost and more places to fail."
+  - id: media-conversion-a3
+    level: advanced
+    text: "Why do some networks keep copper inside a room and use fibre only for the long run?"
+    options: ["Fibre cannot be bent at all", "Copper is banned from offices by most standards and most sites", "Copper is cheap for short runs, while fibre suits long ones", "Fibre needs a special power supply for every device"]
+    answer: 2
+    explanation: "Copper is cheap and easy for short runs, and fibre removes the distance limit for long ones. Fibre can bend within limits, and copper is not banned."

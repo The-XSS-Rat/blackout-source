@@ -1,0 +1,56 @@
+concept: ipv6-addressing
+questions:
+  - id: ipv6-addressing-b1
+    level: beginner
+    text: "How long is an IPv6 address?"
+    options: ["32 bits, which is the same length as an IPv4 address", "128 bits, written as eight groups of hexadecimal digits", "64 bits, split into two halves for the network and the host", "48 bits, which is the length of a typical Ethernet MAC address"]
+    answer: 1
+    explanation: "An IPv6 address is 128 bits, shown as eight groups of hex digits. IPv4 uses 32 bits and a MAC address is 48 bits, so the other options describe different things."
+  - id: ipv6-addressing-b2
+    level: beginner
+    text: "What is the usual size of a subnet in IPv6?"
+    options: ["A /24 subnet, which is the same size as a typical IPv4 home network", "A /16 subnet, which is the largest size a single site can ever use", "A /48 subnet, which holds exactly 16 individual hosts and no more", "A /64 subnet, which is the standard size for any host network today"]
+    answer: 3
+    explanation: "A /64 is the standard size for a host subnet, and many hosts can share it. A /48 holds many /64 subnets, so it does not stop at 16 hosts."
+  - id: ipv6-addressing-b3
+    level: beginner
+    text: "Which IPv6 address means the local host itself, used for loopback tests?"
+    options: ["::1, which refers to the host itself when it runs a loopback test", "127.0.0.1, which is the IPv4 loopback address written in dotted form", "FF02::1, which is a link-local multicast group for hosts", "fe80::1, which is always the router's public global address"]
+    answer: 0
+    explanation: "::1 is the IPv6 loopback address. 127.0.0.1 is the IPv4 loopback, FF02::1 is a multicast group, and fe80 addresses are link-local rather than global."
+  - id: ipv6-addressing-i1
+    level: intermediate
+    text: "A host has a link-local IPv6 address but no global address. What is the likely cause?"
+    options: ["The host has an IPv4 address, so it cannot receive any IPv6 traffic at all", "The switch port has a speed set above what the host's network card supports", "The host got no prefix from a router advertisement or a DHCPv6 server", "The host's MAC address is too long for IPv6 to use in its address"]
+    answer: 2
+    explanation: "Link-local addresses are formed on the host itself, while a global address needs a prefix from a router advertisement or DHCPv6. Speed settings and MAC length do not affect that."
+  - id: ipv6-addressing-i2
+    level: intermediate
+    text: "Why might an IPv6 host not be reachable by name, even when the network works?"
+    options: ["IPv6 hosts never use DNS, so their names are not stored anywhere", "The AAAA record for the name may be missing, so only an IPv4 address is returned", "The IPv6 address has more than 32 bits, which the DNS cannot store", "IPv6 hosts must be named by their router instead of by the administrator in charge"]
+    answer: 1
+    explanation: "Name lookups for IPv6 need an AAAA record, and without one clients only get IPv4 answers. DNS stores 128-bit AAAA records without difficulty, and it is used with IPv6."
+  - id: ipv6-addressing-i3
+    level: intermediate
+    text: "Why is it useful to write IPv6 addresses in compressed form?"
+    options: ["Double colons replace one run of zero groups, which keeps the address short", "Compressed form changes the address to an IPv4 format that routers prefer to read", "Compression removes the host part, so only the network is shown on screen", "The compressed form lets two hosts share one address without any conflict"]
+    answer: 0
+    explanation: "A double colon stands for one run of zero groups, and only one double colon may be used. Compression does not change the address or drop its host part."
+  - id: ipv6-addressing-a1
+    level: advanced
+    text: "Why does IPv6 use a /64 default size for subnets?"
+    options: ["It keeps the address at 32 bits, which routers can read faster", "It forces every host to use a manual address rather than an automatic one", "It makes the number of subnets smaller, so routing tables stay tiny", "It leaves room for automatic address configuration from the interface ID"]
+    answer: 3
+    explanation: "A /64 leaves 64 bits for the interface identifier, which hosts use in automatic address configuration. The other options misstate the address length or how addresses are assigned."
+  - id: ipv6-addressing-a2
+    level: advanced
+    text: "Why do IPv6 plans still need planning when addresses are plentiful?"
+    options: ["Good hierarchy keeps routing tables small and eases renumbering and filtering", "Plenty of addresses means no hierarchy is ever needed in the network design", "Planning is only for IPv4, because IPv6 addresses assign themselves perfectly", "Routing tables grow with the number of addresses, so each subnet must be small"]
+    answer: 0
+    explanation: "Aggregating prefixes keeps routes compact, and a clear structure eases change later. Plenty of space does not remove the need for design, and the other options are false."
+  - id: ipv6-addressing-a3
+    level: advanced
+    text: "What does dual stack mean in an IPv6 rollout?"
+    options: ["The network runs IPv6 only and drops IPv4 from every device on the same day", "Each address is stored twice, once in the router and once on the host", "Devices run both IPv4 and IPv6 side by side during the migration", "Two DNS servers answer every request so that each one is a backup"]
+    answer: 2
+    explanation: "Dual stack lets hosts and routers use either protocol while services move across. It is not IPv6-only, and it does not store addresses twice."

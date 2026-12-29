@@ -1,0 +1,56 @@
+concept: ospf
+questions:
+  - id: ospf-b1
+    level: beginner
+    text: "What does OSPF do?"
+    options: ["It hands out IP addresses to laptops", "It translates web addresses into IP addresses for every single user", "It shares a map of the network and finds the shortest path", "It sends email between two servers"]
+    answer: 2
+    explanation: "OSPF is a link-state routing protocol that builds a map of the network and calculates the best routes. Address leasing, name lookups and mail are other services."
+  - id: ospf-b2
+    level: beginner
+    text: "What must two OSPF routers agree on before they become neighbours?"
+    options: ["Their office addresses on the floor plan", "Their printer names on the office list", "Their coffee machine settings in the kitchen", "Their hello and dead timer values, and area"]
+    answer: 3
+    explanation: "Routers must agree on timers, area and subnet details before they form an adjacency. Office addresses, printers and coffee machines play no part."
+  - id: ospf-b3
+    level: beginner
+    text: "Why does OSPF send hello messages?"
+    options: ["To check that neighbours are still alive and to find new ones", "To deliver email between routers", "To change the time on every switch", "To store the full internet routing table on each router in the network"]
+    answer: 0
+    explanation: "Hello messages discover neighbours and confirm they are still up, so routes stay current. Mail, clocks and full tables are not their job."
+  - id: ospf-i1
+    level: intermediate
+    text: "Two routers on the same link never become neighbours. Their hello timers differ. What is the likely fix?"
+    options: ["Replace the copper cable with fibre", "Make the hello and dead timers match on both routers", "Change the router name to match the office", "Add a second default gateway for every laptop on the floor"]
+    answer: 1
+    explanation: "Mismatched hello or dead timers stop the neighbour relationship from forming. Renaming a router or changing the cable type does not fix a timer mismatch."
+  - id: ospf-i2
+    level: intermediate
+    text: "A router shows a neighbour stuck in the init state, even though hellos arrive. What might cause this?"
+    options: ["The neighbour's hello messages are sent too fast for the timer to keep up", "Its own fibre has gone dark", "The neighbour is not receiving this router's hello messages", "The hostname contains an uppercase letter"]
+    answer: 2
+    explanation: "Init means a hello arrived but does not list this router's ID, so the neighbour is not hearing this router, often because of a one-way path. Fibre state and name case do not matter here."
+  - id: ospf-i3
+    level: intermediate
+    text: "Why is OSPF split into areas in a large network?"
+    options: ["To give every router the same copy of the internet in its memory", "To stop all routers using the same clock", "To remove the need for an address plan", "To keep each area's database smaller and reduce flooding"]
+    answer: 3
+    explanation: "Areas limit how much detail is flooded, which keeps routing tables and calculations manageable. Clocks and address plans are not removed by areas."
+  - id: ospf-a1
+    level: advanced
+    text: "What trade-off does an OSPF area design bring?"
+    options: ["Smaller databases and less flooding, but summaries hide detail", "Full detail everywhere, but very slow route calculation on each router", "No summaries at all, but faster links", "Fewer routers, but more clocks to set"]
+    answer: 0
+    explanation: "Summarising at area borders keeps tables small, but it hides detail that a router may want. Full detail everywhere costs calculation time on every router."
+  - id: ospf-a2
+    level: advanced
+    text: "Why does OSPF run a shortest-path calculation after a link changes?"
+    options: ["To change the colour of each route in the table", "To rebuild the best routes from the full map after the change", "To delete all routes and wait for the internet to refill them slowly", "To tell the users their laptop has a new name"]
+    answer: 1
+    explanation: "After a link changes, each router recalculates shortest paths from its map so that routes stay correct. Route colours, deleting routes and names are not part of this."
+  - id: ospf-a3
+    level: advanced
+    text: "Why must OSPF cost reflect link speed?"
+    options: ["So slow links are always used first", "So the cost is the same for every link and easier to read", "So routers prefer the least total cost, which favours faster links", "So routers can skip the shortest path calculation and use simple guesses"]
+    answer: 2
+    explanation: "Cost lets the shortest-path calculation prefer faster links when several paths exist. Using slow links first, equal costs and skipping the calculation are all wrong results."

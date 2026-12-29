@@ -1,0 +1,56 @@
+concept: wifi-monitoring
+questions:
+  - id: wifi-monitoring-b1
+    level: beginner
+    text: "What does a Wi-Fi sensor do on a network?"
+    options: ["It boosts the signal of the access point for distant clients, so they reach far rooms", "It assigns IP addresses to clients that join the wireless network", "It tests joining, addressing and speed on a schedule, around the clock", "It stores the wired switch configuration as a backup copy"]
+    answer: 2
+    explanation: "A sensor runs the same tests all day, so faults that come and go are caught and timed. Boosting signal and handing out addresses are jobs for access points and DHCP, not sensors."
+  - id: wifi-monitoring-b2
+    level: beginner
+    text: "Which measurement tells you a client is actually connected to a Wi-Fi network?"
+    options: ["The client has associated with an access point and received an IP address", "How many photos are stored on the client's laptop, and how much storage is free", "The colour of the access point's status light", "The model number printed on the access point's case"]
+    answer: 0
+    explanation: "A client is connected once it has associated with an access point and gained an address, often from DHCP. Photos, status lights and model numbers say nothing about the session."
+  - id: wifi-monitoring-b3
+    level: beginner
+    text: "What is latency on a network?"
+    options: ["The number of devices that are joined to the wireless network right now", "The amount of data sent through a link in one second", "The number of access points in a building", "The time a packet takes to travel to a point and back again"]
+    answer: 3
+    explanation: "Latency is the delay for a packet to make the trip, often measured as round-trip time. Data sent per second is throughput, which is a different measure."
+  - id: wifi-monitoring-i1
+    level: intermediate
+    text: "A graph shows clients dropping off every evening at 8 pm. What should you check first?"
+    options: ["Replace the access point hardware, because it has probably failed", "Look for a scheduled job or device change that runs at 8 pm", "Raise the transmit power on every access point at the site", "Turn off the sensor, because it may be causing the drops"]
+    answer: 1
+    explanation: "A fault that repeats at the same time usually points to a schedule, such as a backup or a reboot. Hardware swaps and power changes are guesses until the timing is explained."
+  - id: wifi-monitoring-i2
+    level: intermediate
+    text: "A sensor shows good signal but slow speed tests. Which check helps most next?"
+    options: ["Count the printers on the same floor as the access point and the desks near them", "Shorten the name of the speed test server used by the sensor", "Check channel utilisation and retry rates on the access point during the test", "Ask the users to change the colour of their device backgrounds"]
+    answer: 2
+    explanation: "Good signal with slow transfers often means a busy channel or many retries, and these counters show both. Printer counts and device colours do not measure the channel."
+  - id: wifi-monitoring-i3
+    level: intermediate
+    text: "Which alert is most useful for a client that keeps dropping off the network?"
+    options: ["An alert when association or DHCP lease renewal fails more than once in ten minutes", "An alert when the sensor's own clock runs one second slow", "A yearly alert that reports the total number of clients on the site, sent to the whole team", "An alert whenever a kettle in the office is switched on"]
+    answer: 0
+    explanation: "Repeated association or lease failures point to a real fault, and a short time window keeps the alert meaningful. Clock drift and yearly totals are not signs of the drops."
+  - id: wifi-monitoring-a1
+    level: advanced
+    text: "Why are time series more useful than a single reading when you hunt a Wi-Fi fault?"
+    options: ["A single reading is always wrong and should be removed from the record", "Time series use less storage space than one snapshot of the network", "A single reading cannot be saved, so time series are the only option", "Faults that come and go show up as patterns that one snapshot can miss"]
+    answer: 3
+    explanation: "A fault that lasts a minute can be missed by one reading, but a time series shows when and how often it happens. That pattern is what a repair needs."
+  - id: wifi-monitoring-a2
+    level: advanced
+    text: "An alert fires on every single missed packet. Why is that a poor design on Wi-Fi?"
+    options: ["Packets never get missed, so the alert would never be needed at all", "Brief losses are normal on Wi-Fi, so alerts need thresholds over a time window", "Alerts must be sent by email only, not by any other channel", "Missed packets only matter on wired links, so Wi-Fi alerts are never needed at any site"]
+    answer: 1
+    explanation: "Wi-Fi loses packets now and then, so alerting on each one floods staff and hides real faults. A threshold over a time window keeps the alerts meaningful."
+  - id: wifi-monitoring-a3
+    level: advanced
+    text: "What is the main trade-off of a sensor that tests every five seconds?"
+    options: ["Tests add no load, so the network can run them without any cost at all", "The sensor can never detect a fault that lasts less than a full day", "More frequent tests give finer detail but add traffic and some airtime use", "It cannot run on a wired connection, so it must use a cellular link instead"]
+    answer: 2
+    explanation: "Each test uses a little airtime and bandwidth, so very frequent testing costs something on a busy channel. The right interval balances detail against that load."

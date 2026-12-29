@@ -1,0 +1,56 @@
+concept: resolver-redundancy
+questions:
+  - id: resolver-redundancy-b1
+    level: beginner
+    text: "What is a DNS resolver?"
+    options: ["The server that looks up names for clients and returns their addresses", "A cable that joins two switches together in a rack on the site", "A device that stores the backup tapes for a site in a locked room", "A tool that counts packets on a switch port during a busy hour"]
+    answer: 0
+    explanation: "A resolver answers name lookups from clients, so names turn into addresses. Cables, backups and packet counters do other jobs."
+  - id: resolver-redundancy-b2
+    level: beginner
+    text: "Why have two resolvers rather than one?"
+    options: ["Two resolvers double the speed of each cable run on the network", "Two resolvers give each client two separate IP addresses on the network", "If one resolver is down, clients can still look names up on the network", "Two resolvers remove the need for a default gateway on the network"]
+    answer: 2
+    explanation: "A second resolver keeps name lookups working when the first one fails. Cable speed, client addresses and gateways are separate settings."
+  - id: resolver-redundancy-b3
+    level: beginner
+    text: "What happens to most applications if every resolver fails?"
+    options: ["They keep working because they store every address they will need", "Many fail to reach servers by name, even though the network is still up", "The switches reboot themselves to save power across the whole site each night", "The cables turn off until a resolver comes back online on the network"]
+    answer: 1
+    explanation: "Applications use names, so without lookups they cannot find servers even when the path is fine. Most applications do not hold every address, and switches do not react to resolvers."
+  - id: resolver-redundancy-i1
+    level: intermediate
+    text: "A client has two resolvers listed, and the first one is down. What happens?"
+    options: ["The client fails until the first one returns, because it never retries the list", "The client switches to IPv6 addresses for every name it looks up", "The client asks the network to reboot its router so the list is refreshed", "The client waits for a timeout, then tries the second resolver on the list"]
+    answer: 3
+    explanation: "Clients try the next listed resolver after a timeout, so lookups slow down but still work. Switching to IPv6 or rebooting a router is not what happens here."
+  - id: resolver-redundancy-i2
+    level: intermediate
+    text: "Why should the two resolvers sit on separate networks or sites?"
+    options: ["So one outage in one place does not take both of them out at once", "So the second resolver is faster than the first one at answering", "So the clients can use two different subnet masks on the same network", "So both can share a single cable run to the building to save money"]
+    answer: 0
+    explanation: "Separate sites or networks stop one cut or outage from removing both resolvers. Speed, subnet masks and shared cables do not add resilience."
+  - id: resolver-redundancy-i3
+    level: intermediate
+    text: "A resolver is slow to answer, and clients keep trying the second one. What is a sensible first check?"
+    options: ["Reboot every client in the building at once to clear its cache", "Increase the font size on each client's screen in the settings", "Check the first resolver's load and reachability from a client's network", "Swap the cables on the printer in the corridor outside the office"]
+    answer: 2
+    explanation: "Load and reachability on the first resolver show whether the server or the path is at fault. Reboots, fonts and printer cables do not affect DNS answers."
+  - id: resolver-redundancy-a1
+    level: advanced
+    text: "Why can pages feel slow while a second resolver is working fine?"
+    options: ["The second resolver always answers in under one millisecond on any path", "Clients wait for a timeout on the dead resolver before they try the next one", "The second resolver returns the wrong address for every name it is asked", "The second resolver stops answering whenever the first one on the list is up"]
+    answer: 1
+    explanation: "A client waits for each timeout before trying the next resolver, so a dead one adds delay to lookups. A working resolver does not return wrong answers or go quiet when the first is up."
+  - id: resolver-redundancy-a2
+    level: advanced
+    text: "What is the trade-off of placing resolvers far from the clients they serve?"
+    options: ["Clients get better answers, but the network gets fewer ports in the switch", "Clients get closer answers, but cable runs to the switches must be replaced", "Resolvers answer faster, and the cables between them and the clients are shorter", "Lookups may take longer to reach them, but service survives a local site failure"]
+    answer: 3
+    explanation: "Distant resolvers add delay to each lookup, but they can survive a local outage. Cable count and port count are not changed by where the resolvers sit."
+  - id: resolver-redundancy-a3
+    level: advanced
+    text: "Why do resolvers use caches, and what does that cost?"
+    options: ["Caches replace the need for any DNS servers at all on the network", "Caches are kept only on the client's screen and not in memory for the whole working day", "Caches cut lookup time, but old answers may linger until their time to live ends", "Caches make every answer fresh, so changes apply to all clients at once"]
+    answer: 2
+    explanation: "A cache serves stored answers until the record's time to live expires, so a change can take time to spread. Caches do not replace servers or give fresh answers every time."

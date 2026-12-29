@@ -1,0 +1,56 @@
+concept: http-caching
+questions:
+  - id: http-caching-b1
+    level: beginner
+    text: "What is the main job of a web cache?"
+    options: ["To turn a page written in one language into another language", "To keep a copy of a response so later requests can be served from it", "To find the shortest physical route between two data centres", "To count each day's visitors to a website, broken down by country and device"]
+    answer: 1
+    explanation: "A cache stores a copy of a response and reuses it while the copy is fresh. Counting visitors is the job of analytics, which does not change how a response is delivered."
+  - id: http-caching-b2
+    level: beginner
+    text: "Which header sets how long a response may be stored and reused?"
+    options: ["Content-Language, which names the human language of the page body", "Accept-Charset, which lists the text encodings the client can read and use", "Referer, which names the page that linked to the current request", "Cache-Control, which sets how long a response may be stored and reused"]
+    answer: 3
+    explanation: "Cache-Control carries the directives that decide how long a copy may be kept. The Referer header names the linking page and has no effect on how long a copy lasts."
+  - id: http-caching-b3
+    level: beginner
+    text: "What is a cache hit?"
+    options: ["A request that fails because the origin server is offline", "A request answered from a stored copy without going to the origin", "A request that is sent twice because the first one was slow", "A request that the browser blocks before it leaves the device, for privacy reasons"]
+    answer: 1
+    explanation: "A hit means the cache already held a usable copy, so the origin was not asked. A failed or repeated request is a different event, and a blocked request never leaves the device."
+  - id: http-caching-i1
+    level: intermediate
+    text: "A site's error page stays up for visitors after the server is fixed. What is the most likely cause?"
+    options: ["The browser has not updated its installed fonts for the page", "A cached copy of the error page has a lifetime that has not ended", "The DNS record for the domain was deleted by the registrar", "The server returns the error only to requests that come from one particular country"]
+    answer: 1
+    explanation: "A cache keeps serving its stored copy until the lifetime ends or the copy is purged, so a fixed server does not clear it. Short lifetimes on error pages avoid this, while fonts have no effect on cached responses."
+  - id: http-caching-i2
+    level: intermediate
+    text: "Why can a file whose name includes a content hash be cached for a year?"
+    options: ["Browsers never store files that have numbers in their names", "The server removes older copies from every cache at midnight each day, without fail", "A new version gets a new name, so old copies are never asked for again", "The file is compressed, so the browser keeps it in memory only"]
+    answer: 2
+    explanation: "When the content changes, the hash and so the name change, and caches treat each name as a separate object. Long lifetimes are therefore safe, because no old version is ever requested."
+  - id: http-caching-i3
+    level: intermediate
+    text: "A page changes every hour but is set to cache for a week. What is the likely result?"
+    options: ["Users may see an old page for up to a week after each change", "The browser refuses to load any page that has been cached before", "The server is asked for the page every second by mistake", "The page loads in a different language on each visit"]
+    answer: 0
+    explanation: "A long lifetime lets caches keep serving the old copy until it expires or is purged. Browsers do not refuse cached pages, and a long lifetime does not cause extra requests."
+  - id: http-caching-a1
+    level: advanced
+    text: "What is the main trade-off of a long cache lifetime?"
+    options: ["Faster repeat loads, but changes take longer to reach users", "Slower loads on every visit, but changes reach users at once", "No change to load speed, but the server stores more logs", "Lower bandwidth use, but the page can no longer be printed"]
+    answer: 0
+    explanation: "Long lifetimes save fetches and speed up repeat visits, but a fix waits until the copy expires or is purged. Short lifetimes reverse that balance, with more requests reaching the origin."
+  - id: http-caching-a2
+    level: advanced
+    text: "What causes a cache stampede when a popular copy expires?"
+    options: ["The browser sends each request twice to be safe about delivery", "The origin changes its IP address whenever a copy expires", "The cache deletes its whole store and must restart from scratch", "Many clients miss the cache at once and all hit the origin"]
+    answer: 3
+    explanation: "When a busy copy expires, many requests reach the origin together. Letting one request refresh the copy while others get the old one prevents this."
+  - id: http-caching-a3
+    level: advanced
+    text: "A cache can keep serving an older copy while one request fetches a new one. What does this protect?"
+    options: ["The DNS records from being changed while the refresh runs", "The browser from loading images while the page is rendering", "The origin from a busy crowd of requests during the refresh", "The copy from being edited by the browser during storage"]
+    answer: 2
+    explanation: "Serving the old copy during a refresh keeps most requests away from the origin. Name lookups, rendering and storage do not depend on this rule."

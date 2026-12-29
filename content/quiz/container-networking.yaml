@@ -1,0 +1,56 @@
+concept: container-networking
+questions:
+  - id: container-networking-b1
+    level: beginner
+    text: "What does a container network overlay do?"
+    options: ["Gives each container a new cable in the rack, so containers on one host need no switch", "Wraps container traffic inside another packet so it can cross the real network", "Turns containers into physical servers", "Removes the need for any IP addresses"]
+    answer: 1
+    explanation: "An overlay carries container packets inside outer packets, so they can cross the host network. It does not add cables or remove addresses."
+  - id: container-networking-b2
+    level: beginner
+    text: "A VXLAN overlay wraps each packet. How many extra bytes does the wrapper add over IPv4, without a VLAN tag?"
+    options: ["50 bytes per packet over IPv4", "5 bytes per packet over IPv4", "500 bytes per packet over IPv4", "No extra bytes are needed in any overlay at all"]
+    answer: 0
+    explanation: "The outer Ethernet, IP, UDP and VXLAN headers together add 50 bytes over IPv4. Claiming that no extra bytes are needed is wrong, since every wrapper adds headers."
+  - id: container-networking-b3
+    level: beginner
+    text: "Why must an overlay lower the packet size allowed inside it?"
+    options: ["The wrapper removes bytes so packets fit a smaller cable", "The overlay ignores packet size, so no change is needed", "The wrapper adds bytes, so a full-size inner packet would no longer fit the real link", "The wrapper makes every packet larger by exactly one megabyte each time it is sent across the network"]
+    answer: 2
+    explanation: "The wrapper adds about 50 bytes, so a full-size inner packet would be too big for the underlying link. Lowering the inner size avoids fragmentation or drops."
+  - id: container-networking-i1
+    level: intermediate
+    text: "Container pings work on one host but fail between hosts. What is a likely overlay cause?"
+    options: ["The containers are running a newer version of their operating system than the host expects", "The container names are too long for the DNS", "The host has more cores than the containers need to use", "The underlay blocks the overlay's traffic, or the MTU is too big for the wrapper"]
+    answer: 3
+    explanation: "Overlays send wrapped packets across the host network, so a blocked path or an oversized packet breaks traffic between hosts. The other options do not affect how the overlay crosses the network."
+  - id: container-networking-i2
+    level: intermediate
+    text: "Why do two containers on different hosts need an overlay to share one virtual subnet?"
+    options: ["The overlay lets them share one virtual network across hosts, though the physical network differs", "Containers on different hosts are never allowed to talk to each other at all, under any settings", "The overlay gives each container a physical cable to the other host", "Containers use an overlay only when they are on the same host"]
+    answer: 0
+    explanation: "An overlay presents one virtual network across several hosts. The other options deny cross-host traffic, or describe cables or same-host use, which overlays do not involve."
+  - id: container-networking-i3
+    level: intermediate
+    text: "An overlay runs on hosts with an MTU of 1500. What inner MTU should the containers use?"
+    options: ["1500 bytes, the same as the host", "1550 bytes, because the wrapper is added on top of the host size", "About 1450 bytes, leaving 50 bytes for the wrapper", "9000 bytes, always, for all overlays on every network"]
+    answer: 2
+    explanation: "With a 1500-byte underlay and a 50-byte wrapper, the inner packet should be about 1450 bytes. Matching the host's 1500 would overflow once wrapped."
+  - id: container-networking-a1
+    level: advanced
+    text: "Why do overlays cost performance on every container packet?"
+    options: ["Overlays make every packet smaller, which means more packets are needed and more headers are used", "Each packet gets extra headers and encapsulation work, which uses bandwidth and CPU", "Overlays are billed per container, not per packet", "Overlay encapsulation happens only on the host's disk"]
+    answer: 1
+    explanation: "Wrapping adds header bytes and processing, so throughput and CPU use can suffer. Overlays make packets larger, not smaller, and encapsulation happens in the packet path, not on disk."
+  - id: container-networking-a2
+    level: advanced
+    text: "Why is a routed underlay often preferred to an overlay for performance-critical pods?"
+    options: ["It stores packets on disk so they arrive more slowly", "It removes the need for IP addresses in the cluster altogether", "It turns every pod into a physical host with its own power supply and its own rack space", "It avoids the extra wrapping, so packets keep their full size and need less processing"]
+    answer: 3
+    explanation: "Without an encapsulation layer, packets skip the wrap and its processing cost. The other options describe slower storage, no addresses or physical hosts, none of which a routed underlay gives."
+  - id: container-networking-a3
+    level: advanced
+    text: "What is the main trade-off of an overlay compared with routing pod addresses on the real network?"
+    options: ["Overlays need no config at all and never cost anything in operation, even at large scale and high load", "Overlays are easy to deploy across hosts, but they add overhead and hide the real path", "Overlays remove all faults from the physical network", "Overlays make the physical network unnecessary for the cluster"]
+    answer: 1
+    explanation: "An overlay eases deployment but adds per-packet overhead and hides the real path. The options claiming no cost, no faults or no physical network are all wrong."

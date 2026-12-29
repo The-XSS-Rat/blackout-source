@@ -1,0 +1,56 @@
+concept: zone-transfers
+questions:
+  - id: zone-transfers-b1
+    level: beginner
+    text: "What does a DNS zone transfer do?"
+    options: ["It copies the records of a zone from a primary server to a secondary server", "It moves a domain name from one registrar to another as part of a sale", "It sends an email from one mail server to another mail server", "It turns an IP address into a name for a local printer on the network in the office"]
+    answer: 0
+    explanation: "A zone transfer copies all the records of a zone to another name server, so both give the same answers. Registrar moves, mail and printer names are different tasks."
+  - id: zone-transfers-b2
+    level: beginner
+    text: "Which server usually starts a zone transfer?"
+    options: ["The root server at the top of the global DNS tree, which answers for every domain name in turn", "The client laptop that asks for the address of a website", "The mail server that receives messages for the domain", "The secondary server, which pulls an update from the primary"]
+    answer: 3
+    explanation: "Secondary servers pull zone data from the primary, usually when a refresh timer or a notify message says a check is due. Root servers and clients do not hold the zone to copy."
+  - id: zone-transfers-b3
+    level: beginner
+    text: "What is the SOA serial number in a zone?"
+    options: ["The number of the switch port that holds the zone file on the primary server in the rack", "A counter that rises when the zone changes, so secondaries know to update", "The number of seconds a client waits for an answer before it gives up", "The price the registrar charges each year to keep the domain"]
+    answer: 1
+    explanation: "Secondaries compare the serial with their copy and transfer only when it is higher. Port numbers, client timeouts and prices are different things."
+  - id: zone-transfers-i1
+    level: intermediate
+    text: "You edit a zone on the primary, but the secondary still shows old records. What should you check first?"
+    options: ["Whether the client laptop has been restarted since the change was made", "Whether the printer's IP address was set as a static address", "Whether the serial number was increased after the edit was made", "Whether the cable between the two servers is a different colour"]
+    answer: 2
+    explanation: "A secondary pulls the zone only when the serial rises, so an edit without a new serial is ignored. Client restarts, printers and cable colours do not affect the copy."
+  - id: zone-transfers-i2
+    level: intermediate
+    text: "Which transfer type sends only the changes since the serial the secondary already holds?"
+    options: ["Incremental zone transfer, often called IXFR", "Full zone transfer, often called AXFR, which sends every record", "Reverse lookup, which turns an address back into a name", "Dynamic update, which lets a client add a single record to the zone"]
+    answer: 0
+    explanation: "IXFR sends only the differences since the secondary's serial, which saves time on a large zone. AXFR sends the whole zone each time, so it is the full-copy option rather than the change-only one."
+  - id: zone-transfers-i3
+    level: intermediate
+    text: "Why would a primary send a notify message to its secondaries?"
+    options: ["To tell the client which web address to open next in its browser", "To stop the secondary from ever asking for the zone again", "To change the domain name's registrar automatically when a record changes", "To prompt secondaries to check the serial soon after a change is made"]
+    answer: 3
+    explanation: "A notify message shortens the gap between a change and the secondary's update, instead of waiting for the refresh timer. Clients and registrars take no part in zone copying."
+  - id: zone-transfers-a1
+    level: advanced
+    text: "A zone is large and changes often. Why might IXFR be better than AXFR?"
+    options: ["IXFR removes the need for a serial number in the zone's start record and its timers", "IXFR moves only the changed records, which uses less bandwidth and time", "IXFR works only over UDP, which is faster for a big zone", "IXFR sends the zone to every client, not just to the secondary servers"]
+    answer: 1
+    explanation: "Sending only the changes cuts traffic and time for big zones that change often. IXFR still depends on the serial, and it can use TCP or UDP, so it is not limited to UDP."
+  - id: zone-transfers-a2
+    level: advanced
+    text: "What is a risk of a long refresh interval in a zone's timers?"
+    options: ["Clients receive the zone file directly and then fail to resolve names", "The secondary stops answering queries as soon as a change is made", "Secondaries may serve out-of-date records for longer after a change", "The primary cannot add any new records until the interval has ended"]
+    answer: 2
+    explanation: "A long refresh means a secondary checks the serial rarely, so it stays stale for longer. A shorter refresh or notify reduces that lag, at the cost of more checks."
+  - id: zone-transfers-a3
+    level: advanced
+    text: "Why do full zone transfers run over TCP rather than UDP?"
+    options: ["Because TCP sends less data than UDP for every single answer, whatever its size and content", "Because a whole zone is too large for one UDP reply and needs reliable delivery", "Because UDP cannot carry a serial number in a zone transfer at all", "Because UDP is used only for the registrar, not for copying zones"]
+    answer: 1
+    explanation: "A zone transfer is large and must arrive complete and in order, which TCP guarantees. UDP suits small queries, where a lost reply can simply be asked again."

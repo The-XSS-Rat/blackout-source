@@ -1,0 +1,56 @@
+concept: power-redundancy
+questions:
+  - id: power-redundancy-b1
+    level: beginner
+    text: "What is a redundant power supply?"
+    options: ["A supply that is only used for lights in the server room at night", "A second supply that can keep equipment running if the first one fails", "A supply that raises the mains voltage for the whole rack of servers in the room", "A battery that charges the laptop of each engineer who works on site"]
+    answer: 1
+    explanation: "A spare supply takes over when the main one fails, so the equipment stays on. Lighting, higher voltage and laptop charging are different jobs."
+  - id: power-redundancy-b2
+    level: beginner
+    text: "A server has two power supplies, but both stop when one feed trips. Why?"
+    options: ["The servers have too much memory installed for the chassis to power", "The two supplies are different colours on the front panel of the box", "The switch has too few ports for the number of servers in the rack", "Both supplies were connected to the same electrical feed in the cabinet"]
+    answer: 3
+    explanation: "Two supplies on one feed share a single point of failure. Memory, colour and port count do not link the supplies together."
+  - id: power-redundancy-b3
+    level: beginner
+    text: "What is the main purpose of a UPS?"
+    options: ["To keep power flowing briefly during a mains cut, so equipment can shut down safely", "To make the internet connection faster during the working day for staff in the whole office", "To change the IP addresses of servers automatically when power returns", "To replace the fibre cable that runs between the buildings on the site"]
+    answer: 0
+    explanation: "A UPS gives short-term battery power so equipment can keep running or shut down cleanly. Speed, addresses and cable replacement are unrelated."
+  - id: power-redundancy-i1
+    level: intermediate
+    text: "A rack has two feeds and four PSUs, and each PSU is rated for the full load. One feed fails. What happens?"
+    options: ["All four PSUs stop at once, so the whole rack goes dark for good", "The servers restart with half of their memory removed from the system", "The PSUs on the surviving feed carry the full load and the rack keeps running", "The PSUs on the failed feed send their load out to the internet connection at once, every time"]
+    answer: 2
+    explanation: "With PSUs on both feeds, the surviving feed can carry the load if each PSU is rated for it. The rack does not go dark, and memory and internet routing play no role."
+  - id: power-redundancy-i2
+    level: intermediate
+    text: "Why must you plan the load on each feed, rather than only the total load?"
+    options: ["Total load is never measured on a rack in practice by anyone", "The surviving feed may have to carry the whole rack alone after a failure", "Feeds only power the fans in the rack, not the servers themselves", "A mains supply can never power more than one server at any one time on a site"]
+    answer: 1
+    explanation: "If one feed fails, the other may have to carry the entire rack, so the load on each feed is the figure that counts. Feeds power all parts of a rack, and mains supply is not limited to one server."
+  - id: power-redundancy-i3
+    level: intermediate
+    text: "A UPS battery lasts 10 minutes at full load, and a generator takes 30 seconds to start. What does this mean?"
+    options: ["The generator is useless and should be removed from the site at once", "The UPS needs no battery at all once a generator is present on site", "The servers must switch over to Wi-Fi during the start-up gap in the supply, to keep going", "The UPS carries the load until the generator starts, so it only has to cover that gap"]
+    answer: 3
+    explanation: "A UPS is there to bridge the generator start-up time, so its battery does not need to last long. The other choices ignore that role."
+  - id: power-redundancy-a1
+    level: advanced
+    text: "Why can one large PSU be a poor choice for a rack that needs redundancy?"
+    options: ["It is a single point of failure, while two smaller units on separate feeds can share the load", "A large PSU always uses more power than two small ones at any load level", "Large PSUs cannot be fitted with a second feed at all in a standard cabinet on any site or in any building", "Redundancy requires the PSUs to be from two different brands of supplier"]
+    answer: 0
+    explanation: "A single supply has no spare, so its failure takes the whole box down. Two units on separate feeds give redundancy, and mixing brands is not a rule."
+  - id: power-redundancy-a2
+    level: advanced
+    text: "What is the trade-off of running two PSUs in active-active mode?"
+    options: ["Each PSU runs cold, so the server needs no fans in its chassis at all", "The server loses all of its data on disk when one PSU fails in service", "Both units share the load, so it can quietly grow past what one can carry", "Each PSU runs at full load all the time, so the server cannot be upgraded later"]
+    answer: 2
+    explanation: "While both units work, a load too large for one is easy to miss. If one then fails, the other may not cope. The other options are not real outcomes of active-active running."
+  - id: power-redundancy-a3
+    level: advanced
+    text: "Why should a generator be tested under real or simulated load?"
+    options: ["To check that the paint on its outer housing has not started to peel", "An untested generator may fail to start or take the load when it is needed", "To stop fuel from being used during the working day on the site", "To change the mains frequency that is supplied to the whole building"]
+    answer: 1
+    explanation: "Tests prove that the starter, fuel and transfer switch work before an outage. Paint, fuel use and mains frequency are not reasons to test it."

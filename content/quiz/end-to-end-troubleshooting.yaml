@@ -1,0 +1,56 @@
+concept: end-to-end-troubleshooting
+questions:
+  - id: end-to-end-troubleshooting-b1
+    level: beginner
+    text: "What does end-to-end mean when you check a network service?"
+    options: ["Testing the whole path from the user's device to the application, not just one part", "Testing only the cable between the user and the switch on the desk, with nothing else checked", "Testing the router's own log, with no user device involved in the test", "Testing the application on the server only, with no network between them"]
+    answer: 0
+    explanation: "An end-to-end test follows the whole path that a real user takes. Testing one cable or one log only covers part of that path."
+  - id: end-to-end-troubleshooting-b2
+    level: beginner
+    text: "Which layers must all work before a service is usable from a user's device?"
+    options: ["Only the application layer, since the lower layers run automatically without faults", "Only the name lookup, because the link and address always work by default", "The link, the address, the name, the connection and the application layers", "Only the cable, because the software layers never fail in normal use"]
+    answer: 2
+    explanation: "A service works only when every layer below it works too. Checking one layer alone cannot show that the user's whole chain is sound."
+  - id: end-to-end-troubleshooting-b3
+    level: beginner
+    text: "Which check is the sensible first step when a user cannot reach a service?"
+    options: ["Whether the application's colour theme has changed in the latest release", "Whether the vendor has released a new version of the software this week", "Whether the printer on the second floor has paper loaded in its tray", "Whether the user's device has a working link and a valid address in use"]
+    answer: 3
+    explanation: "The link and address sit at the bottom of the chain, so checking them first is quick and rules out basic faults. The other options have no bearing on a basic connection failure."
+  - id: end-to-end-troubleshooting-i1
+    level: intermediate
+    text: "A user reaches a server by its IP address but not by its name. Which layer do you suspect?"
+    options: ["The cable between the user and the switch, which must be faulty", "The name layer, such as DNS, since the address itself works fine", "The printer queue on the office network, which may block lookups", "The screen resolution of the user's laptop, which can alter requests"]
+    answer: 1
+    explanation: "A working IP address shows that the link and address are fine, so the fault is likely in name lookup. The other options name parts that the working address already rules out or that have no link to lookups."
+  - id: end-to-end-troubleshooting-i2
+    level: intermediate
+    text: "The link is down, and the name lookup is also wrong. Which fault should you fix first?"
+    options: ["The DNS record, so the name leads to the right address first", "The application settings, since they sit closest to the user on the screen", "The connection between the two services, which depends on the name lookup", "The link, because nothing above it can work until the link is up"]
+    answer: 3
+    explanation: "Repair in dependence order, so the lowest broken layer comes first. A correct name record cannot help while the link is down."
+  - id: end-to-end-troubleshooting-i3
+    level: intermediate
+    text: "Why does a service work for some users but fail for others at the same time?"
+    options: ["Different users may take different paths or resolvers, so results can differ", "The service only answers users whose names are in an even-numbered list", "Every user gets a different application version from the same server each day", "The service is locked to one user account at a time by its design"]
+    answer: 0
+    explanation: "Users can differ in their path, their resolver or the answers still cached, and each can produce a different result. The other options describe designs that would be unusual and are not how services normally behave."
+  - id: end-to-end-troubleshooting-a1
+    level: advanced
+    text: "Why is a dependency map useful when you repair a service?"
+    options: ["It shows which users pay for the service each month, so billing can be checked", "It replaces the need for any monitoring of the systems the service uses", "It shows what the service relies on, so you know what to test first", "It lists the vendor contracts that apply to each device in the rack"]
+    answer: 2
+    explanation: "A dependency map shows what the service needs below it, so you can test in the right order. Billing, monitoring and contracts are useful for other tasks, but they do not show the dependency chain."
+  - id: end-to-end-troubleshooting-a2
+    level: advanced
+    text: "An application fix looks correct, but users still see failures at random. What should you test next?"
+    options: ["The user's browser theme, since a theme change can alter every request sent out at once", "Lower layers such as name lookup and connections, which can fail for some users", "Only the application logs, because they show every fault in the whole path", "The vendor's blog, which lists known bugs for the release you are running"]
+    answer: 1
+    explanation: "Random failures often point to name resolution or connections that differ between users, so the lower layers need checking. The other options either miss the path entirely or assume the logs show everything."
+  - id: end-to-end-troubleshooting-a3
+    level: advanced
+    text: "Why can a service pass a test from the server but fail for remote users?"
+    options: ["Remote users always run an older version of the application than the server does", "The server handles local requests with a much faster processor than remote ones", "Remote users send their requests in an alphabet that the server cannot read", "The test skips the path users take, including name lookup and their network"]
+    answer: 3
+    explanation: "A test run on the server misses the name lookup and the network that remote users rely on. The other options invent differences in versions, speed or character sets that are not the usual cause."

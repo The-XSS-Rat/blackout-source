@@ -1,0 +1,56 @@
+concept: syslog-collection
+questions:
+  - id: syslog-collection-b1
+    level: beginner
+    text: "What does a syslog server do on a network?"
+    options: ["It assigns IP addresses to devices as they join", "It collects log messages from many devices in one place", "It forwards email between two mail servers every hour", "It measures how fast each link carries data"]
+    answer: 1
+    explanation: "A syslog server receives log messages sent by routers, switches and servers, so staff can read them in one place. Handing out addresses is the job of DHCP, a different service."
+  - id: syslog-collection-b2
+    level: beginner
+    text: "Which transport does classic syslog normally use to send its messages?"
+    options: ["TCP, on port 25", "ICMP, which has no port number", "SCTP, on port 5060", "UDP, on port 514"]
+    answer: 3
+    explanation: "Classic syslog sends its messages over UDP to port 514, which keeps the sender light. Port 25 is for mail, so it is a tempting but wrong answer."
+  - id: syslog-collection-b3
+    level: beginner
+    text: "What does the severity level on a log message tell a reader?"
+    options: ["How serious the event is", "Which VLAN the message travelled on", "How much disk space the message uses", "Which network card sent the message"]
+    answer: 0
+    explanation: "Severity levels such as warning or error show how urgent an event is, so readers can sort the important lines first. The VLAN, the disk space and the network card are not part of the severity field."
+  - id: syslog-collection-i1
+    level: intermediate
+    text: "A switch still forwards traffic, but its logs stop reaching the syslog server after a route change. What should you check first?"
+    options: ["The colour of the server's front panel light", "How many users are logged on to the server", "Whether the switch can still reach the server", "The size and brand of the server's old monitor"]
+    answer: 2
+    explanation: "Logs travel over the network, so a route change can cut the path between the switch and the server. Checking reachability first finds the break fastest, while the other options have no effect on delivery."
+  - id: syslog-collection-i2
+    level: intermediate
+    text: "A server's log disk fills up. What else can go wrong on that server?"
+    options: ["The service can fail when it cannot write to disk", "The network card speeds up to compensate for the full disk", "The server's clock resets to the factory date", "Other servers gain extra storage from it"]
+    answer: 0
+    explanation: "Many services write temporary or state files to the same disk, so a full disk can stop them as well as the logging. The other options do not follow from a full disk."
+  - id: syslog-collection-i3
+    level: intermediate
+    text: "Which practice stops log files from filling a disk over time?"
+    options: ["Turning off the timestamps on each message", "Sending every log line to a printer each night and day", "Deleting the whole log folder at each boot", "Rotating and compressing old logs on a schedule"]
+    answer: 3
+    explanation: "Log rotation caps the size and age of files, and compression saves space while keeping the history. Deleting everything at each boot throws away the history that staff need."
+  - id: syslog-collection-a1
+    level: advanced
+    text: "Why do many networks send syslog over UDP rather than TCP?"
+    options: ["TCP cannot carry plain text messages at all", "UDP is light and never stalls the sender, but lost messages stay lost", "UDP always delivers messages in the order they were sent", "TCP is only used for mail and web traffic, and never for device logs or alerts"]
+    answer: 1
+    explanation: "UDP has no handshake or retransmission, so a busy device is never held up, but a dropped message is gone. TCP does carry text and does deliver in order, which UDP does not promise."
+  - id: syslog-collection-a2
+    level: advanced
+    text: "A device sends logs over UDP to a collector. Which failure is hardest to notice?"
+    options: ["The collector receives the logs twice", "The device's clock moves forward by an hour", "Messages dropped silently when the link is congested", "The collector refuses any log line over one screen wide"]
+    answer: 2
+    explanation: "UDP gives no delivery receipt, so a lost message leaves no trace on the sender. The other failures are easier to see, or do not follow from UDP at all."
+  - id: syslog-collection-a3
+    level: advanced
+    text: "Why is one central log collector useful when many devices send logs to it?"
+    options: ["Events from different devices line up in one timeline", "Each device stops keeping any local log", "The network needs fewer switches to run", "Routers shrink their routing tables every time a log is sent"]
+    answer: 0
+    explanation: "Staff can line up events from several devices in one timeline, which speeds up fault finding. A collector does not remove local logs, cut the number of switches or change routing tables."

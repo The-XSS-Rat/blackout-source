@@ -1,0 +1,56 @@
+concept: vlan-trunking
+questions:
+  - id: vlan-trunking-b1
+    level: beginner
+    text: "What is a VLAN?"
+    options: ["A cable that carries power over Ethernet", "A logical network created on a switch", "A type of wireless router", "A protocol for sending email"]
+    answer: 1
+    explanation: "A VLAN groups ports into separate logical networks, so traffic stays apart on the same hardware. Power, wireless routers and email are different things."
+  - id: vlan-trunking-b2
+    level: beginner
+    text: "What does a trunk link carry?"
+    options: ["One untagged network only, shared by every port", "Power for the switches at each end", "A single user's laptop traffic", "Frames from many VLANs, each tagged"]
+    answer: 3
+    explanation: "A trunk carries several VLANs over one link, with a tag on each frame that names its VLAN. The other options describe single-network or non-network uses."
+  - id: vlan-trunking-b3
+    level: beginner
+    text: "What does the VLAN tag on a frame say?"
+    options: ["Which VLAN the frame belongs to", "How fast the sending port is", "Which cable the frame came from", "How long the frame has been waiting"]
+    answer: 0
+    explanation: "The tag holds a VLAN number, so the receiving switch knows which network the frame belongs to. Port speed, cable and waiting time are not in the tag."
+  - id: vlan-trunking-i1
+    level: intermediate
+    text: "A trunk between two switches works, but some traffic lands in the wrong VLAN. The native VLAN differs at each end. What is the fix?"
+    options: ["Turn off the trunk and use a separate cable for each VLAN", "Change the colour of the cable label on both ends", "Match the native VLAN on both ends of the trunk", "Give both switches the same host name"]
+    answer: 2
+    explanation: "Untagged traffic on the native VLAN is placed by each end's setting, so a mismatch sends frames into the wrong VLAN. Labels and host names do not affect where frames go."
+  - id: vlan-trunking-i2
+    level: intermediate
+    text: "A device on a trunk cannot reach a VLAN that exists on both switches. What is a common cause?"
+    options: ["The device has a bright screen", "The switch has more than eight ports", "The VLAN is not allowed on the trunk", "The cable is shorter than a metre"]
+    answer: 2
+    explanation: "A trunk only carries the VLANs it is allowed to, so a missing VLAN never reaches the far end. Screens, port counts and cable lengths do not decide which VLANs cross."
+  - id: vlan-trunking-i3
+    level: intermediate
+    text: "Why prune unused VLANs from a trunk?"
+    options: ["To make the cable heavier", "To give the switch more colours on its panel", "To remove all tags from frames", "To cut needless flooded traffic on the trunk"]
+    answer: 3
+    explanation: "Each unused VLAN still adds broadcast and flooded frames to the trunk, so removing it saves capacity. The other options are not effects of pruning."
+  - id: vlan-trunking-a1
+    level: advanced
+    text: "Why does a trunk need the same VLAN numbers at both ends?"
+    options: ["So each frame's tag means the same network at both switches", "So the cable can carry power as well", "So the switches share one IP address", "So the port LEDs match in colour and in the label printed on them"]
+    answer: 0
+    explanation: "A tag is only meaningful if both ends map it to the same VLAN. The other options have nothing to do with tagging."
+  - id: vlan-trunking-a2
+    level: advanced
+    text: "Why might a trunk become a bottleneck when many VLANs use it?"
+    options: ["Tags make the cable heavier", "Each VLAN needs its own physical cable", "All VLANs share one link's capacity", "The switch refuses to forward tagged frames"]
+    answer: 2
+    explanation: "All the tagged VLANs share the bandwidth of the trunk, so heavy use of one can slow the rest. Tags add only a few bytes, and the other options are not true."
+  - id: vlan-trunking-a3
+    level: advanced
+    text: "Why does a VLAN usually get its own IP subnet?"
+    options: ["Subnets are needed to make the VLAN tag work", "A VLAN is a layer 2 group, and routing between VLANs needs a subnet per group", "VLANs cannot carry any IP traffic at all, so every host needs a separate physical cable", "Subnets remove the need for a trunk"]
+    answer: 1
+    explanation: "Each VLAN is a separate broadcast domain, so routing between VLANs uses one subnet per group. The other options describe wrong relationships."

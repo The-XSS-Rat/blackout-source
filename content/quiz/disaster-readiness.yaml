@@ -1,0 +1,56 @@
+concept: disaster-readiness
+questions:
+  - id: disaster-readiness-b1
+    level: beginner
+    text: "What is the main purpose of a network continuity plan?"
+    options: ["To set what returns first, who decides and how staff reach each other in a crisis", "To list every device with its purchase date and warranty for the accounts team", "To buy spare hardware for every site before any fault happens, whatever the cost", "To move all services into one building, so that they are easier to manage for staff"]
+    answer: 0
+    explanation: "A continuity plan sets the recovery order, the decision makers and the contact methods before an outage. An inventory helps, but it does not say what to restore first."
+  - id: disaster-readiness-b2
+    level: beginner
+    text: "What is a rare event that can disrupt many network services at the same time?"
+    options: ["A single cable cut in a duct that serves only one office on one floor", "A router firmware update that is applied during normal office hours on a busy day", "A failed hard disk in one server inside a single rack at one site", "A solar storm that disrupts satellite links and radio signals over a wide area"]
+    answer: 3
+    explanation: "A solar storm can affect many systems together, including satellite and radio links across a wide area. The other events are local faults that affect one site or one device."
+  - id: disaster-readiness-b3
+    level: beginner
+    text: "Why keep an offline copy of the contact list in a continuity plan?"
+    options: ["Because the law requires paper copies of every network record kept on site", "Because staff may not reach email or the network when the outage starts", "Because printers need the list before they can connect to the network", "Because phone companies only accept calls from numbers on a printed list"]
+    answer: 1
+    explanation: "During an outage, email and network tools may be the first things to fail, so staff need a copy they can read without them. The other reasons are invented and do not describe how plans work."
+  - id: disaster-readiness-i1
+    level: intermediate
+    text: "A storm cuts power to a site for three days. Which step in the plan should happen first?"
+    options: ["Fit new routers at the site before anyone checks what must restart", "Wait for the power company to finish before contacting any staff", "Restore the top-ranked services first, such as the link to the outside world", "Ask each team to rebuild its own servers from memory alone"]
+    answer: 2
+    explanation: "The plan ranks services so the team restores the most important ones first. Buying new hardware or rebuilding from memory skips that order."
+  - id: disaster-readiness-i2
+    level: intermediate
+    text: "A site has one internet line and no spare route. Which planning change reduces the impact of one cut line?"
+    options: ["Add a second line by a different route, ideally from another provider", "Add a second line that runs in the same duct beside the first one, to save on digging", "Buy a faster router so that the one line carries more traffic", "Turn off monitoring so the link uses fewer resources during a storm"]
+    answer: 0
+    explanation: "A second line on a separate route means one cut does not take out both. A second line in the same duct can be cut by the same digger, and a faster router does not add a second path."
+  - id: disaster-readiness-i3
+    level: intermediate
+    text: "What does a practice run of a continuity plan show?"
+    options: ["Whether the plan document looks tidy and carries the company logo on every page", "How many pages the plan runs to when it is printed out in full", "Whether the network vendor is willing to sign the plan before it is used", "Whether the steps work in practice and the named people can be reached"]
+    answer: 3
+    explanation: "A practice run finds gaps that a document cannot show, such as missing contact details or steps that take too long. Layout and page count say nothing about whether recovery works."
+  - id: disaster-readiness-a1
+    level: advanced
+    text: "A team wants a warm standby site with spare links. What is the main trade-off?"
+    options: ["Lower cost, but recovery takes weeks for every service after a major fault, sometimes longer", "Faster recovery, but ongoing cost to run and upkeep idle equipment and links", "No running cost at all, because standby links never carry any traffic", "Fewer staff needed, since the standby site runs itself without any checks"]
+    answer: 1
+    explanation: "A warm site recovers faster, but its equipment and links cost money and need upkeep even when idle. The claim of no running cost is wrong, since idle links still need contracts and checks."
+  - id: disaster-readiness-a2
+    level: advanced
+    text: "Why do plans rank services in order of recovery?"
+    options: ["Because the oldest equipment always needs to start first after any fault", "Because clients will only accept service restored in alphabetical order", "Because restoring everything at once can overload the links and staff needed", "Because the most important service always uses the least power on the network"]
+    answer: 2
+    explanation: "Bringing back everything at once can swamp the links, the staff and the systems that rebuild the rest. A ranked order keeps recovery manageable and gets the key services back first."
+  - id: disaster-readiness-a3
+    level: advanced
+    text: "Why plan for a rare event such as a solar storm that may never happen?"
+    options: ["Because one such event can hit many systems together, so plans should cover the effect", "Because the event always damages the same router model first, so that model needs a spare", "Because the event resets every device clock to zero, so clocks must be set again", "Because insurers only pay out for tests that record a solar event in the plan"]
+    answer: 0
+    explanation: "A solar storm can disrupt satellite and radio links across a wide area, so plans should cover the loss of that service. The other options are false claims about device behaviour and insurance."

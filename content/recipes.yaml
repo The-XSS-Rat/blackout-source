@@ -1,0 +1,12 @@
+- id: end-to-end-service-restore
+  side: player
+  parts: [load-balancer-rebalance, reverse-lookup-repair, synthetic-monitor]
+  result: end-to-end-service-restore
+- id: full-radio-retune
+  side: player
+  parts: [change-the-channel, site-survey]
+  result: full-radio-retune
+- id: switching-loop-meltdown
+  side: gm
+  parts: [broadcast-storm, shut-down-ports, stale-mac-table]
+  result: switching-loop-meltdown

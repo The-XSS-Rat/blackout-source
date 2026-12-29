@@ -1,0 +1,56 @@
+concept: virtual-networks
+questions:
+  - id: virtual-networks-b1
+    level: beginner
+    text: "What is a virtual network in a cloud?"
+    options: ["A private range of addresses, split into subnets", "A real cable laid between two data centres", "A server that makes coffee for staff", "A list of prices for storage and the monthly bills"]
+    answer: 0
+    explanation: "A cloud virtual network is a private address space that the customer divides into subnets. Physical cables, coffee and prices are not part of it."
+  - id: virtual-networks-b2
+    level: beginner
+    text: "What is a subnet?"
+    options: ["A cable joining two cloud regions and their load balancers", "A type of load balancer for websites", "A smaller range of addresses inside a larger network", "A copy of a virtual machine's disk"]
+    answer: 2
+    explanation: "A subnet is a part of a larger address range, so traffic can be grouped and routed. The other options name different cloud features."
+  - id: virtual-networks-b3
+    level: beginner
+    text: "What does a route table do in a virtual network?"
+    options: ["It stores the photos of the network team and their pets in one place", "It tells traffic which next hop to use for each destination", "It sets the colour of each subnet on the diagram", "It counts the number of users in a subnet"]
+    answer: 1
+    explanation: "A route table maps destination ranges to next hops, such as a gateway or a local network. The other options do not describe what routes do."
+  - id: virtual-networks-i1
+    level: intermediate
+    text: "In a virtual network with custom routes, a web server cannot reach a database in another subnet. What should you check?"
+    options: ["Whether the server's name has enough letters and the right number of vowels in it at all", "Whether the subnets' colours match on the diagram", "Whether the number of users is under the limit", "Whether the route table on the server's subnet has a route to the database's range"]
+    answer: 3
+    explanation: "A custom route can override the normal path between subnets, so check the route to the database's range. Names, diagram colours and user counts do not affect routing."
+  - id: virtual-networks-i2
+    level: intermediate
+    text: "A team links a second network by VPN, but its address range overlaps an existing one. What is the likely effect?"
+    options: ["The subnet runs at double the speed of the rest of the cloud region", "Only the first address in the range works", "The cloud doubles the price of storage", "Routing becomes ambiguous and some traffic goes the wrong way"]
+    answer: 3
+    explanation: "Overlapping ranges confuse routing, so traffic can reach the wrong place or nowhere. The other options are not effects of an overlap."
+  - id: virtual-networks-i3
+    level: intermediate
+    text: "Why put a gateway between a virtual network and the internet?"
+    options: ["To give each subnet its own cable and its own power supply", "To control the route traffic takes out of the network", "To speed up the connection tenfold", "To remove the need for any route tables"]
+    answer: 1
+    explanation: "A gateway is a controlled exit point, which routing rules can steer. The other options are either false or not what gateways do."
+  - id: virtual-networks-a1
+    level: advanced
+    text: "Why do cloud designers use subnets rather than one large flat range?"
+    options: ["Smaller groups make routing and fault handling easier to manage", "A flat range cannot hold any addresses", "Subnets remove the need to pay for addresses", "Subnets always double the bandwidth of every link they touch in the region"]
+    answer: 0
+    explanation: "Subnets group hosts so that routes and faults can be handled per group. The other options are false claims about addressing, cost and bandwidth."
+  - id: virtual-networks-a2
+    level: advanced
+    text: "Why must two virtual networks be joined before traffic can pass between them?"
+    options: ["They share one physical cable by default and one router too", "They already share a router in every region", "Without a join, no route exists between their ranges", "The cloud sends traffic between them only at night"]
+    answer: 2
+    explanation: "Two networks stay separate until a route joins them, so traffic has nowhere to go. The other options describe assumptions that are not true of cloud networks."
+  - id: virtual-networks-a3
+    level: advanced
+    text: "Why plan address ranges before building a cloud network?"
+    options: ["Ranges can be changed at no cost later, with no downtime at all for anyone", "Overlaps found later often force a rebuild or a messy migration", "Ranges never affect routing between networks", "Plans stop the cloud from running any subnets"]
+    answer: 1
+    explanation: "Changing an address plan after deployment is slow and disruptive, so good planning avoids a rebuild. The other options are false claims."

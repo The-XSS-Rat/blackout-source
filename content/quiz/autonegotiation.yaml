@@ -1,0 +1,56 @@
+concept: autonegotiation
+questions:
+  - id: autonegotiation-b1
+    level: beginner
+    text: "What does autonegotiation do on an Ethernet link?"
+    options: ["It sets the IP address on the port automatically from a DHCP server at boot", "It chooses the port's VLAN from a list kept on the switch", "It limits the number of frames a host may send per second", "It agrees the speed and duplex mode with the device at the other end"]
+    answer: 3
+    explanation: "Autonegotiation lets two ends agree on speed and duplex from what both support. It does not set addresses, VLANs or rate limits."
+  - id: autonegotiation-b2
+    level: beginner
+    text: "Two linked switch ports show many errors and slow transfers. Which setting mismatch is a likely cause?"
+    options: ["One side is forced to full duplex and the other side negotiates", "Both sides use automatic negotiation and agree on the same settings", "The cable jacket is labelled with the wrong colour for the port", "The VLAN name is spelled differently on each side of the link"]
+    answer: 0
+    explanation: "A forced full duplex side cannot be detected by a negotiating partner, which falls back to half duplex and then sees errors. Matching settings, cable colour and VLAN spelling are not the cause."
+  - id: autonegotiation-b3
+    level: beginner
+    text: "Why do engineers often leave both ends of a link to negotiate?"
+    options: ["So the link never needs a cable test or inspection later", "So both ends agree on the fastest settings both support", "So the speed is fixed to one value and can never change", "So the switch ignores the duplex mode entirely on that port"]
+    answer: 1
+    explanation: "Negotiation lets both ends pick the best shared settings without manual work. It does not remove the need for cable tests, and it does not lock the speed or ignore duplex."
+  - id: autonegotiation-i1
+    level: intermediate
+    text: "A port reports late collisions. Which cause fits best?"
+    options: ["The port has too much free buffer memory left unused", "The VLAN tag was removed by the host before the frame was sent", "A speed or duplex mismatch between the two ends of the cable", "The switch was rebooted during the night for updates"]
+    answer: 2
+    explanation: "Late collisions are the classic sign of a duplex mismatch, where one end transmits while the other expects half duplex. Buffer memory, VLAN tags and reboots do not produce them."
+  - id: autonegotiation-i2
+    level: intermediate
+    text: "Which fix stops a duplex mismatch on a fixed port pair?"
+    options: ["Set both ends to one speed and duplex, or both to negotiate", "Replace the switch with a model that has more ports available", "Increase the MTU on one side of the affected link only", "Turn on jumbo frames on the host while leaving the switch alone"]
+    answer: 0
+    explanation: "Matching both ends, or letting both negotiate, removes the mismatch. More ports, a bigger MTU or jumbo frames on one side do not fix the duplex disagreement."
+  - id: autonegotiation-i3
+    level: intermediate
+    text: "A server NIC is forced to 100 Mbps full duplex, and the switch port negotiates. What might the switch show?"
+    options: ["A link that will not come up at all under any settings", "The correct speed with no errors and no fault at all", "The DHCP lease expires within a few minutes of the link coming up", "A half duplex link with rising error counters under load"]
+    answer: 3
+    explanation: "The negotiating switch cannot see the forced full duplex, so it falls back to half duplex. Under load, collisions and errors climb even though the link stays up."
+  - id: autonegotiation-a1
+    level: advanced
+    text: "Why is a fixed speed setting sometimes preferred over autonegotiation for a server port?"
+    options: ["Fixed settings cannot be changed later by any administrator", "Predictable settings avoid surprises after a cable or card change", "Autonegotiation removes the ability to send frames across the link", "Fixed settings double the usable bandwidth of the port itself"]
+    answer: 1
+    explanation: "Fixing both ends gives predictable behaviour when hardware changes, though it needs care at both ends. Fixed settings can be changed, do not double bandwidth, and autonegotiation still sends frames."
+  - id: autonegotiation-a2
+    level: advanced
+    text: "Why can a duplex mismatch show up only under heavy load?"
+    options: ["Light traffic is carried by a different protocol that ignores duplex", "Idle links are always disabled by the switch firmware after a boot", "On half duplex, collisions need both ends to send, and that rises with load", "Light traffic is sent over a separate control channel by the switch"]
+    answer: 2
+    explanation: "On a half duplex link, collisions happen only when both ends transmit together, so they rise as traffic grows. Light traffic has no separate channel, and idle links are not disabled by firmware."
+  - id: autonegotiation-a3
+    level: advanced
+    text: "Why is a duplex mismatch hard to spot in a simple link light check?"
+    options: ["The link light stays off until both sides agree on the duplex mode", "The link light still shows a connection while errors build up", "The LED shows the error count using a binary code on the port", "The switch hides the port from every monitoring tool in use"]
+    answer: 1
+    explanation: "The link light only shows that a link exists, not that it is clean. Error counters are the place to look for a mismatch."

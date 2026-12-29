@@ -1,0 +1,56 @@
+concept: service-mesh
+questions:
+  - id: service-mesh-b1
+    level: beginner
+    text: "What is a service mesh?"
+    options: ["A single large server that runs every application and every database for the company", "A layer of proxies that handles traffic between services, managed together", "A cable standard used inside data centres", "A type of wireless access point for offices"]
+    answer: 1
+    explanation: "A service mesh moves traffic handling out of the application and into proxies that a central control plane manages. The other options describe hardware, not a layer of software."
+  - id: service-mesh-b2
+    level: beginner
+    text: "Where does a mesh proxy usually run?"
+    options: ["Beside each service, as a sidecar that carries its traffic", "Inside the router's firmware on the edge of the network, close to the internet link", "On a single shared server for the whole company", "On the user's laptop at home"]
+    answer: 0
+    explanation: "A sidecar proxy sits next to each service and handles its inbound and outbound calls. The other options place the proxy somewhere the mesh design does not use."
+  - id: service-mesh-b3
+    level: beginner
+    text: "Which task is often moved into a service mesh?"
+    options: ["Designing the office floor plan, including the seating for every team in the building", "Printing invoices for the finance team", "Retries, timeouts and traffic metrics for service-to-service calls", "Writing the application's user interface"]
+    answer: 2
+    explanation: "Meshes handle retries, timeouts and metrics between services, so each team does not code them again. The other tasks are application or office work that the mesh does not take on."
+  - id: service-mesh-i1
+    level: intermediate
+    text: "Each team writes its own retry code in every service. What does a mesh change here?"
+    options: ["It removes the need for any network at all", "It makes each service write its retry code again in another language and framework", "It stops the services from making any calls", "The proxies apply the retry rules, so the services need less code"]
+    answer: 3
+    explanation: "Retry and timeout rules move into the proxies, which are configured together. The other options describe changes that a mesh does not bring about."
+  - id: service-mesh-i2
+    level: intermediate
+    text: "A mesh proxy adds a few milliseconds to each call. Why might that be acceptable?"
+    options: ["The delay is zero for every call with a mesh present", "Consistent behaviour and metrics across many services can outweigh a small delay", "Users never notice delay in any network, however many hops the traffic has to cross", "The proxy removes the need for DNS entirely"]
+    answer: 1
+    explanation: "A small, fixed overhead can be a fair price for uniform behaviour and visibility across many services. The other options claim the delay is zero or that a proxy replaces DNS, which is wrong."
+  - id: service-mesh-i3
+    level: intermediate
+    text: "Calls fail between two services only, while other paths still work. What is a likely cause?"
+    options: ["A proxy rule that blocks only one service pair", "A faulty monitor on the office printer that was installed by a different team", "A dead battery in a laptop charger", "A new colour on the company intranet"]
+    answer: 0
+    explanation: "A routing or proxy rule that targets one pair of services would fail only those calls. The other options have no link to service-to-service traffic."
+  - id: service-mesh-a1
+    level: advanced
+    text: "What is a trade-off of putting network logic in a mesh rather than in code?"
+    options: ["Behaviour becomes easy to see without any tools at all, even across many services", "Services can no longer send any data to each other", "The mesh needs no configuration once it is installed", "Behaviour moves out of the app, so debugging needs proxy logs as well"]
+    answer: 3
+    explanation: "Logic in proxies is hidden from the application code, so faults need proxy logs and configuration to diagnose. The other options claim the mesh is effortless or that it stops traffic, which is untrue."
+  - id: service-mesh-a2
+    level: advanced
+    text: "Why can a broken control plane cause trouble for a mesh?"
+    options: ["Config changes stop reaching the proxies when the control plane is down", "Every proxy stops running at once, whatever its config", "The control plane carries all of the application's data", "The control plane replaces the DNS system for the whole network and every single cloud region"]
+    answer: 0
+    explanation: "Proxies take their rules from the control plane, so new changes cannot be pushed while it is down. The other options describe a data path or a DNS role that the control plane does not have."
+  - id: service-mesh-a3
+    level: advanced
+    text: "Why can a service mesh be overkill for an app with only two services?"
+    options: ["It makes two services impossible to connect without a full rebuild of both applications", "It stops the two services from using HTTP", "Its extra parts cost more to run and learn than the few calls they manage", "It forces the two services onto separate racks"]
+    answer: 2
+    explanation: "A mesh brings running and learning costs, which pay off mainly across many services. The other options describe effects a mesh does not have on two services."

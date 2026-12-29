@@ -1,0 +1,56 @@
+concept: dns-caching
+questions:
+  - id: dns-caching-b1
+    level: beginner
+    text: "What does a DNS resolver keep to speed up later lookups?"
+    options: ["Copies of every web page the user has opened in the past week on the device", "A new address for each visitor, chosen at random from a list", "Answers it has received, for as long as their time to live allows", "The full list of root servers, rewritten again on every query"]
+    answer: 2
+    explanation: "A resolver caches answers and reuses them until the time to live runs out. It does not store web pages, and it does not pick new addresses at random."
+  - id: dns-caching-b2
+    level: beginner
+    text: "What does the time to live on a DNS record control?"
+    options: ["How long a resolver may keep that answer before it asks again", "How long the name stays registered with the domain registrar", "How fast the server replies to each individual query it receives", "How many clients may use the record at the same time"]
+    answer: 0
+    explanation: "The time to live sets how long a cached answer stays valid. Registration is a separate matter handled by the registrar, not by the record's time to live."
+  - id: dns-caching-b3
+    level: beginner
+    text: "Why might a website seem down after its address changed?"
+    options: ["The domain registrar has blocked the site until payment has cleared", "The web server deletes its files whenever a new address is set", "Clients refuse any address that has changed within the last day", "Resolvers still hold the old answer until its time to live runs out"]
+    answer: 3
+    explanation: "Until the cached answer expires, some resolvers keep sending users to the old address. The other causes are not how DNS or web servers work."
+  - id: dns-caching-i1
+    level: intermediate
+    text: "You plan to move a service to a new IP address next week. Which step cuts the time users see the old address?"
+    options: ["Raise the time to live the day before the move, so users wait longer for changes", "Lower the time to live on its records a good while before the planned move", "Delete the records an hour before the cutover so that resolvers refresh", "Change the record type from A to MX so that resolvers skip the cache"]
+    answer: 1
+    explanation: "A low time to live shortens how long old answers survive once the change is made. Raising it or deleting records makes the problem worse, and MX records hold mail routing, not web addresses."
+  - id: dns-caching-i2
+    level: intermediate
+    text: "A user says a service is down, but a test from a fresh resolver works. What is the most likely cause?"
+    options: ["The server has run out of disk space for its log files, so it cannot answer", "The fresh resolver is using a cached copy of the web page", "Their own resolver still holds an old answer that has not expired", "The service has been moved to a different country this morning"]
+    answer: 2
+    explanation: "A fresh resolver has no old answer, so it gets the new address while the user's resolver still returns the old one. Disk space and country moves would affect everyone, not one user's resolver."
+  - id: dns-caching-i3
+    level: intermediate
+    text: "Which action makes a resolver fetch a fresh answer straight away?"
+    options: ["Flushing the local cache on that resolver, so the next query goes to the authoritative server", "Restarting the router, which changes the address of the DNS server", "Setting the time to live on the authoritative record to a larger value", "Changing the browser's home page so it loads a different site first on each start"]
+    answer: 0
+    explanation: "Flushing a cache removes stored answers, so the next lookup goes up the chain. Restarting a router does not clear a resolver cache, and a larger time to live makes caches hold answers longer."
+  - id: dns-caching-a1
+    level: advanced
+    text: "Why not set a very short time to live on every record?"
+    options: ["Short values stop name servers from answering at all, so mail is always rejected", "Short values turn each record into a permanent entry that never changes again", "Short values change the record type, so mail servers reject the lookups", "Short values make every resolver ask more often, adding load and slowing lookups for many users"]
+    answer: 3
+    explanation: "Short times cut the value of caching, so authoritative servers see far more queries and users wait longer for many lookups. The other options describe faults that short values do not cause."
+  - id: dns-caching-a2
+    level: advanced
+    text: "Why does a long time to live make a planned move slower to finish?"
+    options: ["Authoritative servers stop answering every query for the full length of the time to live", "Resolvers keep the old answer for up to the full time to live after the change", "Resolvers ignore the new record altogether until the server is restarted", "Clients switch to IPv6 automatically, which breaks the old address for good"]
+    answer: 1
+    explanation: "Resolvers keep old answers until the time to live expires, so the switch-over spreads out over that period. The other options describe behaviour that DNS does not have."
+  - id: dns-caching-a3
+    level: advanced
+    text: "Why do resolvers cache failed lookups for a short time?"
+    options: ["They keep the failed name in the browser history so it can be checked later", "They force the authoritative server to refresh its zone file on each failure", "They stop a broken name being retried on every request, easing upstream load", "They turn the failure into an address that works for all users in the network"]
+    answer: 2
+    explanation: "Short caching of failures, often called negative caching, stops a broken name from hammering upstream servers. The other options misdescribe what caches and resolvers do."

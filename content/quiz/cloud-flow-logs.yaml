@@ -1,0 +1,56 @@
+concept: cloud-flow-logs
+questions:
+  - id: cloud-flow-logs-b1
+    level: beginner
+    text: "What do cloud flow logs record?"
+    options: ["The full text of every web page a user has read, including the images and scripts on each page", "Connection metadata, such as source, destination, port and whether it was accepted", "The speed of each user's wireless card", "The colour of each server in a rack"]
+    answer: 1
+    explanation: "Flow logs record connection metadata, such as addresses, ports and the accept or reject result. They do not store the content of each packet."
+  - id: cloud-flow-logs-b2
+    level: beginner
+    text: "A flow log shows many rejected connections to one web server on port 443. What is a sensible first check?"
+    options: ["Whether the rule for port 443 allows the expected source addresses", "Whether the server's logo is visible on its web page, and whether the page title is correct", "Whether the server has a red light on its front panel", "Whether the log file has been printed on paper"]
+    answer: 0
+    explanation: "The rejects show that a rule is blocking those sources, so check which sources the rule allows. The logo, lights and printing have no bearing on the rejects."
+  - id: cloud-flow-logs-b3
+    level: beginner
+    text: "Why turn on flow logs?"
+    options: ["To make each connection faster by compressing it, so users see pages load in half the time", "To store copies of every email sent by staff", "To see which connections happen, so you can find faults and verify rules", "To remove the need for any monitoring tools"]
+    answer: 2
+    explanation: "Flow logs show connection patterns, which helps find faults and check that rules work. They do not speed connections, store email, or replace monitoring."
+  - id: cloud-flow-logs-i1
+    level: intermediate
+    text: "Flow logs show a server talking to an address on a range nobody recognises. What is the best next step?"
+    options: ["Delete all the logs so the range disappears from the report", "Turn off the server so it cannot talk to that range", "Ignore it because accepted traffic is always harmless, and the report shows no rejected flows", "Check what owns that range and whether the service is expected to talk to it"]
+    answer: 3
+    explanation: "Accepted traffic can still be unexpected, so find out who owns the range and why the server talks to it. Deleting logs hides the evidence, and an accepted connection is not automatically harmless."
+  - id: cloud-flow-logs-i2
+    level: intermediate
+    text: "Why do flow logs help when a service fails to connect?"
+    options: ["They show whether connections were accepted, rejected, or never reached the far end", "They show what text was inside each message", "They show the speed of the user's browser", "They show the colour of the server's status light, which changes when a connection is rejected"]
+    answer: 0
+    explanation: "Flow logs show where a connection stopped, such as at a rejecting rule. They do not reveal message content or browser speed."
+  - id: cloud-flow-logs-i3
+    level: intermediate
+    text: "A team wants to know which service sends the most data to a database. What do flow logs help with?"
+    options: ["Reading the SQL queries that the service runs, including the parameters passed in each one", "Changing the database engine version", "Adding up bytes per source and destination pair to see the heaviest flows", "Measuring the heat of the database server"]
+    answer: 2
+    explanation: "Flow logs carry byte counts for each pair of endpoints, so totals show the heaviest flows. They do not show queries, versions or temperature."
+  - id: cloud-flow-logs-a1
+    level: advanced
+    text: "Why can flow logs miss some problems that a packet capture would show?"
+    options: ["They record every byte of every payload, so nothing is missed, including the body of each message", "They record connection summaries, not the payload, so content faults stay hidden", "They only exist on paper, so nothing is ever stored", "They are written only when a link is down"]
+    answer: 1
+    explanation: "Flow logs summarise connections, so a fault inside the content, such as a malformed message, will not show. A packet capture is needed for that."
+  - id: cloud-flow-logs-a2
+    level: advanced
+    text: "Flow logs are sampled or aggregated to cut cost. What is the trade-off?"
+    options: ["Sampled logs record every byte with no loss at all, whatever the traffic or the time of day", "Sampling makes each connection faster for its users", "Aggregated logs cannot be searched by time", "Lower cost and storage, but short connections can be missed or under-counted"]
+    answer: 3
+    explanation: "Sampling and aggregation save space, so short or rare connections may be under-counted. The other options claim no loss or speed effects that sampling does not give."
+  - id: cloud-flow-logs-a3
+    level: advanced
+    text: "Why should a team set a retention period for flow logs?"
+    options: ["Logs disappear automatically after one day whatever the setting, so the retention period never matters", "Logs hold metadata about users, so keeping them only as long as needed limits risk and cost", "Retention periods make connections faster", "Longer retention means fewer logs are written"]
+    answer: 1
+    explanation: "Keeping logs only as long as needed cuts storage cost and the amount of user metadata held. A retention period does not speed connections or reduce the number of logs written."

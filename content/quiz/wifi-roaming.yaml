@@ -1,0 +1,56 @@
+concept: wifi-roaming
+questions:
+  - id: wifi-roaming-b1
+    level: beginner
+    text: "What is roaming on a Wi-Fi network?"
+    options: ["A client moving from one access point to another without losing its connection", "A router that sends its signal in a full circle to reach every corner of the whole floor", "A laptop that changes its IP address every time it is switched on", "A switch that copies traffic from one port to every other port"]
+    answer: 0
+    explanation: "Roaming is the handover from one access point to the next as the client moves, ideally with no visible break. An antenna pattern describes radio shape, and the other two options describe DHCP and switching."
+  - id: wifi-roaming-b2
+    level: beginner
+    text: "Why does a phone sometimes stay on a distant access point when a closer one is available?"
+    options: ["Because the phone always prefers the access point with the oldest firmware", "Because the phone has no antenna and can only use one access point", "Because the phone decides when to move and may hold on to a weak link", "Because the switch tells the phone to stay on one access point"]
+    answer: 2
+    explanation: "Client devices make their own roaming choice, so a phone can cling to a weak link. Access points can only nudge it to move, not force it."
+  - id: wifi-roaming-b3
+    level: beginner
+    text: "Why do access points for roaming usually share one network name?"
+    options: ["So that the phone can see only one access point at a time", "So the client keeps one network profile and moves between access points", "So the switch can combine all access points into one physical device", "So the router gives each access point a different IP address for the move"]
+    answer: 1
+    explanation: "A shared name lets the client keep one saved network profile while it moves between access points. Shared names do not merge devices or change addresses."
+  - id: wifi-roaming-i1
+    level: intermediate
+    text: "A user walking down a corridor drops calls at each door. What should you check first?"
+    options: ["Whether the phone's screen brightness is set too low for the corridor", "Whether the cable from the router to the switch is the wrong colour for the building's plan", "Whether the printers in the corridor share the same IP address", "Whether neighbouring cells overlap enough for a clean handover at each door"]
+    answer: 3
+    explanation: "A handover needs overlap, so the next access point must be audible before the current one fades. Screen brightness and cable colour have no effect on radio handover."
+  - id: wifi-roaming-i2
+    level: intermediate
+    text: "Which change helps a moving client hand over faster between access points?"
+    options: ["Enabling fast transition on a shared network name across the access points", "Raising the wired uplink of each access point from 1 Gbps to 10 Gbps", "Changing the DHCP lease time from one day to one full year on every single client device", "Turning off the beacons so clients look for other networks instead"]
+    answer: 0
+    explanation: "Fast transition prepares the keys in advance, so the client skips a full authentication at each handover. Uplink speed and lease length do not change the handover step."
+  - id: wifi-roaming-i3
+    level: intermediate
+    text: "A client stays on a weak access point and never moves. What is a good access point action?"
+    options: ["Raise the transmit power on the weak access point until it is the loudest signal in the room", "Turn the weak access point off for the whole day", "Send a transition hint, such as a standard BSS transition request, to nudge the client", "Change the network name on every access point each week"]
+    answer: 2
+    explanation: "A transition request is a suggestion the client may act on, which can free it from a weak link. Simply raising power makes the weak cell bigger and can hide the real problem."
+  - id: wifi-roaming-a1
+    level: advanced
+    text: "Why can very heavy overlap between roaming cells cause problems?"
+    options: ["It makes every client's signal stronger, so clients never need to move", "Clients can hear many access points on one channel and hop between them too often", "The switch sends every packet to every access point at the same time", "It disables the beacon on every access point, so the client stops seeing the network altogether"]
+    answer: 1
+    explanation: "Too much overlap on one channel lets clients bounce between access points, which hurts calls and wastes airtime. Planned overlap on separate channels gives clean handovers."
+  - id: wifi-roaming-a2
+    level: advanced
+    text: "Why do some designs set a minimum signal level before a client can stay on an access point?"
+    options: ["To stop the access point from sending any beacon frames at all during busy hours", "To make the wired switch assign faster addresses to the clients", "To lower the speed of the wired link when many clients are online", "To push weak clients to a closer access point and free airtime for others"]
+    answer: 3
+    explanation: "A weak client uses more airtime at a low data rate, so moving it helps everyone. The other options are unrelated to the client's signal."
+  - id: wifi-roaming-a3
+    level: advanced
+    text: "Why does a standard neighbour report help a client roam quickly?"
+    options: ["It tells the switch which port the client is connected to, for billing", "It stops the client from changing its IP address during the move", "It tells the client which nearby access points to scan, so it saves time", "It turns the client into a repeater that relays traffic for other access points"]
+    answer: 2
+    explanation: "A neighbour report lists likely targets, so the client scans fewer channels and hands over faster. Billing, addresses and repeater roles are not part of this."

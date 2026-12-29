@@ -1,0 +1,56 @@
+concept: out-of-band-management
+questions:
+  - id: out-of-band-management-b1
+    level: beginner
+    text: "What is out-of-band management?"
+    options: ["Managing devices by changing their names each week on the wiki", "Managing devices by email only", "Managing devices over a separate path, not the main network", "Managing devices by sending letters to the office"]
+    answer: 2
+    explanation: "Out-of-band management uses a separate path, such as a console line, so access works when the main network fails. Email, letters and names are not paths for control."
+  - id: out-of-band-management-b2
+    level: beginner
+    text: "What is a console server?"
+    options: ["A computer that stores video files", "A device that gives remote access to other devices' serial consoles", "A server that hands out IP addresses to laptops and all office phones", "A tool that draws network maps"]
+    answer: 1
+    explanation: "A console server connects to many devices' serial ports so staff can reach them over a separate network. Video, address leases and maps are other jobs."
+  - id: out-of-band-management-b3
+    level: beginner
+    text: "Why keep a separate management path?"
+    options: ["So the users never see any network at all, anywhere in the building", "So the switch can run with no power", "So staff can still reach devices when the main network is down", "So the router can change its colours"]
+    answer: 2
+    explanation: "A separate path gives access for repair when the main network is broken. The other options do not describe a real benefit."
+  - id: out-of-band-management-i1
+    level: intermediate
+    text: "A router is cut off from the main network after a bad change. What is the best way back in?"
+    options: ["Ask the users to reboot their laptops", "Wait for the provider to call back", "Drive to the office and power off the whole building to reset it", "Use the console or out-of-band link to undo the change"]
+    answer: 3
+    explanation: "An out-of-band path reaches the device without the broken network, so the change can be reverted. Waiting, rebooting laptops or power cuts do not restore the device."
+  - id: out-of-band-management-i2
+    level: intermediate
+    text: "Why should the management network use separate hardware from the main network?"
+    options: ["So one fault cannot cut both user traffic and the way to fix it", "So the management network runs faster than all of the users' traffic", "So the users can see the management traffic", "So the device can have two names"]
+    answer: 0
+    explanation: "Shared hardware can fail for both at once, leaving no way in. Speed and names are not the reason, and users should not see management traffic."
+  - id: out-of-band-management-i3
+    level: intermediate
+    text: "Which service should a console server offer to staff?"
+    options: ["Music streaming for the office", "Logged console access, with a record of who connected", "Free wireless for visitors", "Automatic changes to all routing policies"]
+    answer: 1
+    explanation: "Logged console access shows who connected and when, and reaches devices through a separate path. Music, guest Wi-Fi and automatic policy changes are not console server jobs."
+  - id: out-of-band-management-a1
+    level: advanced
+    text: "What trade-off comes with a separate management network?"
+    options: ["It is faster but cannot reach any device", "It removes the need for any device names", "It adds cost and cabling, but access survives a main network failure", "It makes every device share the same management address and the same login"]
+    answer: 2
+    explanation: "Extra hardware and cabling cost money, but the separate path keeps devices reachable during outages. The other options describe effects that do not follow."
+  - id: out-of-band-management-a2
+    level: advanced
+    text: "A single console server carries all out-of-band access for a site. What is the design risk?"
+    options: ["It is too fast to be useful for the devices it serves in the room", "It makes the devices need no power", "It cannot reach any device at all", "If it fails, the path to every device it serves may go too"]
+    answer: 3
+    explanation: "One console server becomes a single point of failure for all the devices attached to it. A second server or a second path reduces that risk."
+  - id: out-of-band-management-a3
+    level: advanced
+    text: "Why should management access be limited to a small set of source addresses?"
+    options: ["It narrows who can reach management and cuts accidental changes", "It makes the device run faster on the main network for every user at once", "It gives every laptop its own management address", "It removes the need for a console server at all"]
+    answer: 0
+    explanation: "Limiting the source addresses that reach management interfaces reduces the chance of accidental or unwanted changes. Speed and laptop addresses have no link to the limit."

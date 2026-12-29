@@ -1,0 +1,56 @@
+concept: multi-region-failover
+questions:
+  - id: multi-region-failover-b1
+    level: beginner
+    text: "What does multi-region failover mean?"
+    options: ["Running a service on one server with two power supplies", "Moving the service to a second region when the first fails", "Storing copies of files on two disks in one building", "Sharing one IP address between two laptops"]
+    answer: 1
+    explanation: "Failover moves traffic to a second region when the first becomes unavailable. Power supplies, disks in one building and shared laptop addresses do not cover a regional outage."
+  - id: multi-region-failover-b2
+    level: beginner
+    text: "Why run a service in more than one region?"
+    options: ["So users need only one browser", "So the service uses less electricity overall, and fewer staff are needed", "So a failure in one region does not stop the whole service", "So the provider can skip the testing stage"]
+    answer: 2
+    explanation: "Spreading the service means one region's bad day is not every user's bad day. Power use and testing do not depend on the number of regions."
+  - id: multi-region-failover-b3
+    level: beginner
+    text: "What is a regional outage?"
+    options: ["A list of holiday closures for a region's offices", "A rule that blocks traffic from one country", "A slow day when a region's users reach the site", "Loss of service across a whole geographic region"]
+    answer: 3
+    explanation: "A regional outage takes down services across an area, often through power, network or facility faults. A holiday list and a slow day are different things."
+  - id: multi-region-failover-i1
+    level: intermediate
+    text: "A failover is set up, but the second region holds data from three days ago. What is the main risk?"
+    options: ["Users may see stale or missing data after switching", "The second region will refuse all DNS queries", "Users will be charged twice for the same page", "The first region will be restored with the old name"]
+    answer: 0
+    explanation: "A replica that lags behind serves old data, so users may lose recent changes after switching. DNS queries and billing do not change because of stale data."
+  - id: multi-region-failover-i2
+    level: intermediate
+    text: "Failover steps are written down but never rehearsed. Why is this a risk?"
+    options: ["Rehearsals cost nothing, and they only slow the team down a little", "The steps may fail in a real outage if nobody has tried them", "Rehearsals switch the second region off by default", "A rehearsed plan is always worse than a written one"]
+    answer: 1
+    explanation: "Untried steps often hide gaps, such as missing access rights or wrong settings, which show up only under pressure. The other options misstate the value of rehearsal."
+  - id: multi-region-failover-i3
+    level: intermediate
+    text: "DNS records use a long time-to-live. Why does this slow failover?"
+    options: ["A long time-to-live makes the records easier to read and to update later", "It makes the DNS server switch off during failover", "Resolvers keep the old answer until the time-to-live runs out", "The name is deleted automatically after one hour"]
+    answer: 2
+    explanation: "Resolvers cache answers for the time-to-live, so clients keep using the old region until it expires. A short time-to-live speeds the switch but adds lookup load."
+  - id: multi-region-failover-a1
+    level: advanced
+    text: "Why might active-active regions be chosen over active-passive?"
+    options: ["Active-active is always cheaper to run", "Active-active removes the need for any backups", "Active-active stops all replication between the regions and all their backups", "Both regions serve traffic, so failover is smoother, but data sync is harder"]
+    answer: 3
+    explanation: "Both regions carry load, so the switch is smoother, but keeping data consistent across them is harder. Active-passive is simpler, though its standby capacity sits unused."
+  - id: multi-region-failover-a2
+    level: advanced
+    text: "A database must not lose committed writes across regions. What trade-off applies?"
+    options: ["Waiting for the remote copy keeps data safe but slows each write", "Asynchronous copying adds no delay and never loses data", "Replication needs no network at all", "A single copy in one region is the safest choice if it is backed up daily"]
+    answer: 0
+    explanation: "Waiting for the remote copy keeps data safe but slows each write across the distance. Asynchronous copying is faster but can lose the latest writes in a failover."
+  - id: multi-region-failover-a3
+    level: advanced
+    text: "Why is a failover path that is rarely used a risk?"
+    options: ["Rare use always makes the system faster", "Steps are forgotten and the setup drifts from the live system", "Rarely used systems are tested automatically every day", "It means the provider has no need to keep any spare capacity at all"]
+    answer: 1
+    explanation: "Forgotten steps and configuration drift build up when a failover path is never exercised. Regular tests keep it current with the live system."

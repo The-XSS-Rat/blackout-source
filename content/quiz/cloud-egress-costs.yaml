@@ -1,0 +1,56 @@
+concept: cloud-egress-costs
+questions:
+  - id: cloud-egress-costs-b1
+    level: beginner
+    text: "What is egress in cloud billing?"
+    options: ["Data that enters a cloud network, which the customer must pay for per gigabyte", "Data that leaves a cloud provider's network, usually charged per gigabyte", "The speed at which a virtual machine boots", "The number of IP addresses allocated to a project"]
+    answer: 1
+    explanation: "Egress is data leaving the provider's network, and providers often bill for it by the gigabyte. The option about incoming data is wrong, since inbound data is usually free."
+  - id: cloud-egress-costs-b2
+    level: beginner
+    text: "Why can routing traffic through a private endpoint lower the bill?"
+    options: ["It keeps data on the provider's network, not out across the internet", "It makes every packet smaller by compressing it", "It moves data to a cheaper country automatically, so the bill falls in every case", "It removes the need for any data transfer"]
+    answer: 0
+    explanation: "Traffic that stays on the provider's network may avoid internet egress charges. Compression and cheaper countries are not what the endpoint does, and no transfer is never needed."
+  - id: cloud-egress-costs-b3
+    level: beginner
+    text: "Why should a team check where its data goes before it builds a service?"
+    options: ["Because data always moves for free between any two cloud services", "Because a data path changes the colour of the dashboard", "Because outbound data often costs money, so the design sets part of the bill", "Because cloud bills count only the number of servers, and nothing else about the traffic at all"]
+    answer: 2
+    explanation: "Outbound data is often charged per gigabyte, so where traffic flows affects cost. The other options are false or unrelated to the bill."
+  - id: cloud-egress-costs-i1
+    level: intermediate
+    text: "A video service sends large files from storage straight to users, and the bill jumps. What is the likeliest fix?"
+    options: ["Store the files on a slower disk to save power, which may cut the bill a little each month", "Remove the video service from the cloud altogether and host it elsewhere", "Turn off logging so the bill counts less data", "Put a content cache near users so repeat downloads do not all leave the source network"]
+    answer: 3
+    explanation: "A cache serves repeat downloads from nearer copies, so fewer bytes leave the origin. Slower disks and switching off logging do not reduce the data sent out."
+  - id: cloud-egress-costs-i2
+    level: intermediate
+    text: "A cross-region data copy runs every night and costs a lot. What is a good question to ask first?"
+    options: ["Does every copy need to move, or only the records that changed since the last run?", "Can the copy be run at noon instead of at night, when the office is busy and staff are around?", "Should the copy use a larger font for its log file?", "Can the copy be sent by post on a USB stick?"]
+    answer: 0
+    explanation: "Moving only changed data cuts the bytes billed. Changing the hour or the log font does not change the volume sent."
+  - id: cloud-egress-costs-i3
+    level: intermediate
+    text: "An app and its database sit in different regions. Why does latency matter as well as cost?"
+    options: ["Cross-region links carry data only at night", "Latency only matters for bills, not for users", "Each request waits for the round trip across regions, which slows every query", "Requests across regions are always answered from cache, so the round trip never happens at all"]
+    answer: 2
+    explanation: "Each cross-region call adds round-trip delay, which slows every query. The other options are false, since latency does affect users and caches do not always help."
+  - id: cloud-egress-costs-a1
+    level: advanced
+    text: "Why is it hard to predict egress costs before traffic is seen?"
+    options: ["Egress prices are set once per decade and never change at all, whatever the provider's plans", "Usage depends on real users and their downloads, which change with demand", "Providers do not bill for data that leaves their network", "Egress only counts traffic from the first hour of each day"]
+    answer: 1
+    explanation: "Egress depends on demand, which is hard to forecast before launch. Providers do bill for outbound data, so the option saying they do not is wrong."
+  - id: cloud-egress-costs-a2
+    level: advanced
+    text: "A team caches data in each region to cut transfer costs. What is the main extra cost?"
+    options: ["Caches remove the need for the source data entirely", "Caches make every request leave the provider's network, which adds egress charges on each hit", "Caches are billed only when they are empty", "Each cache must be kept in step with the source, which adds storage and update traffic"]
+    answer: 3
+    explanation: "Copies need storage and updates to stay current, which adds cost. A cache does not remove the source, and it does not push requests out of the network."
+  - id: cloud-egress-costs-a3
+    level: advanced
+    text: "Why might a design with cheaper egress still be the wrong choice?"
+    options: ["Cheaper egress is always the best choice for every service in every case, whatever the design", "It may add latency or fragility that costs more in lost users than the saved transfer", "Cheap designs never fail, so monitoring can be removed", "Egress cost has no link to user experience at all"]
+    answer: 1
+    explanation: "A cheap route can slow the service or make it fragile, and lost users can cost more than the saving. Cheap designs can still fail, so the option saying they never fail is wrong."

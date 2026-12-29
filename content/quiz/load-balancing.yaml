@@ -1,0 +1,56 @@
+concept: load-balancing
+questions:
+  - id: load-balancing-b1
+    level: beginner
+    text: "What does a load balancer do?"
+    options: ["It stores copies of the database on disk", "It makes a single server faster by adding RAM", "It spreads incoming requests across several servers", "It sends email to users when a page changes on the site"]
+    answer: 2
+    explanation: "A load balancer shares incoming requests between several servers. Storing data, adding memory and sending mail are other jobs."
+  - id: load-balancing-b2
+    level: beginner
+    text: "A web service runs on three servers behind a load balancer, and one server crashes. What usually happens?"
+    options: ["The whole site goes down until the balancer is replaced", "The other two servers are shut down by the balancer", "The balancer sends all traffic back to the crashed server again and again", "The balancer stops sending it requests and the site keeps working"]
+    answer: 3
+    explanation: "Health checks let the balancer remove a failed server from its pool. The site keeps working on the others, as long as they can cope with the load."
+  - id: load-balancing-b3
+    level: beginner
+    text: "What is a health check in a load balancer?"
+    options: ["A test that decides whether a server should get traffic", "A report of how much money the service makes each month", "A scan that looks for bugs in the server code", "A timer that restarts the balancer every night"]
+    answer: 0
+    explanation: "A health check sends a regular probe and removes servers that fail it. Code scanning and restart timers are different jobs."
+  - id: load-balancing-i1
+    level: intermediate
+    text: "Users see errors now and then. The balancer marks one server healthy, but that server returns errors. What is the likely cause?"
+    options: ["The balancer's clock is set to the wrong time zone", "The health check only tests a port, not whether the app works", "The servers have too many cores for the balancer", "The users are using the wrong web browser"]
+    answer: 1
+    explanation: "A port check can pass while the application returns errors, so the bad server stays in the pool. Time zones, core counts and browsers do not change which servers are healthy."
+  - id: load-balancing-i2
+    level: intermediate
+    text: "A balancer uses round robin across two servers, but one server is much slower. Which problem results?"
+    options: ["The slow server receives no requests at all", "Round robin sends each request to the slowest server first", "The slow server gets an equal share, so its queue grows", "Round robin stops working whenever two servers differ"]
+    answer: 2
+    explanation: "Round robin gives each server the same number of requests, so the slow one builds a queue. Least-connections or weighted methods can fix this."
+  - id: load-balancing-i3
+    level: intermediate
+    text: "Which step first removes the balancer as a single point of failure?"
+    options: ["Buy a larger balancer with more memory and faster disks", "Turn on logging for every request", "Move the balancer to a slower network", "Add a second balancer to take over the address"]
+    answer: 3
+    explanation: "A pair with a shared address lets the second balancer take over if the first fails. A bigger or better logged single balancer still fails as one unit."
+  - id: load-balancing-a1
+    level: advanced
+    text: "Why might sticky sessions be used with load balancers, and what is the trade-off?"
+    options: ["Users stay on one server, but its sessions are lost if it fails", "Users are sent to the newest server, which always responds fastest", "Each request goes to a random country, which speeds up the page", "Sessions are copied to every server at each click"]
+    answer: 0
+    explanation: "Sticky sessions keep a user on one server, which suits data held in memory there, but that data is lost if the server fails. The other options describe no real effect of stickiness."
+  - id: load-balancing-a2
+    level: advanced
+    text: "What is the main design risk of adding servers behind a balancer when they do not share state?"
+    options: ["The balancer slows down whenever it has fewer than two servers in its pool", "Each server holds different data, so users see inconsistent results", "The balancer can no longer read the server addresses", "Health checks become unnecessary and are switched off"]
+    answer: 1
+    explanation: "If each server keeps its own data, the same user can see different answers from each one. Shared storage or a common database avoids this."
+  - id: load-balancing-a3
+    level: advanced
+    text: "When is a load balancer a poor fix for a slow service?"
+    options: ["When requests are spread evenly across idle servers", "When one server in a healthy pool is a little slower", "When every request waits on one slow shared database", "When two servers are placed in separate data centres"]
+    answer: 2
+    explanation: "A load balancer cannot speed up a shared bottleneck, because every request still waits on the same database. Spreading requests helps only when the servers themselves are the limit."

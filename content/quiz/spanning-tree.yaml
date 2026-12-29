@@ -1,0 +1,56 @@
+concept: spanning-tree
+questions:
+  - id: spanning-tree-b1
+    level: beginner
+    text: "What does spanning tree do?"
+    options: ["It speeds up every link to the same rate across the whole building and its wireless", "It gives each host a unique address on the switch", "It blocks some redundant switch links so the network has no loops", "It sends all traffic over a single cable to the internet"]
+    answer: 2
+    explanation: "Spanning tree keeps one active path between switches by blocking the spare links. The other options describe speed matching, addressing or single-cable routing, none of which spanning tree does."
+  - id: spanning-tree-b2
+    level: beginner
+    text: "Why are loops dangerous on an Ethernet switched network?"
+    options: ["They make cables thinner over time, and the copper wears out faster in the ducts", "Broadcasts circulate without end and can overwhelm the switches", "They force every host onto a single VLAN", "They turn every switch port into a router port"]
+    answer: 1
+    explanation: "Ethernet frames have no time to live, so broadcasts can loop and multiply until the switches are overwhelmed. The other options describe effects that loops do not cause."
+  - id: spanning-tree-b3
+    level: beginner
+    text: "Which switch becomes the root bridge in spanning tree?"
+    options: ["The one with the lowest bridge ID", "The one with the highest bridge ID", "The one with the most ports", "The one that was installed most recently"]
+    answer: 0
+    explanation: "The switch with the lowest bridge ID wins the root election, and bridge ID is priority plus MAC address. Highest IDs, port counts and install dates do not decide it."
+  - id: spanning-tree-i1
+    level: intermediate
+    text: "After adding a link between two switches, the whole office slows down. What is the likely cause?"
+    options: ["The office printer has run out of toner and the tray is jammed with old paper", "The users have started using a new web browser", "The switch's cable labels have been updated", "A loop formed because spanning tree was not running on the new link"]
+    answer: 3
+    explanation: "A new unprotected link can close a loop, and broadcasts then flood the network. The other options are unrelated to switching paths."
+  - id: spanning-tree-i2
+    level: intermediate
+    text: "Why does the root bridge matter for traffic paths?"
+    options: ["It stores the DNS records for the office", "It sends the wireless signal to every laptop in the building on every floor", "It sets the paths the tree keeps active, so its placement shapes traffic", "It gives every user a new IP address"]
+    answer: 2
+    explanation: "Paths are measured from the root, so the choice of root decides which links carry traffic and which are blocked. The other options describe jobs that a root bridge does not do."
+  - id: spanning-tree-i3
+    level: intermediate
+    text: "Why set a lower priority value on the core switch?"
+    options: ["So the core switch stops forwarding frames it has already learned about", "So the chosen switch wins the root election rather than a random one", "So the core switch gets a slower port speed", "So the core switch drops all broadcast traffic"]
+    answer: 1
+    explanation: "Priority is the first part of bridge ID, so a lower value makes the intended switch the root. The other options describe changes that priority does not cause."
+  - id: spanning-tree-a1
+    level: advanced
+    text: "Why does a topology change cause a short disruption in classic spanning tree?"
+    options: ["Ports wait through listening and learning states before they forward", "Switches reboot their memory and clear every table whenever a link comes up", "The root bridge must be replaced by hardware each time", "Each frame is re-addressed by the DNS server first"]
+    answer: 0
+    explanation: "Classic ports pass through listening and learning before forwarding, which takes time after a change. The other options describe reboots, hardware swaps or DNS steps that do not happen in spanning tree."
+  - id: spanning-tree-a2
+    level: advanced
+    text: "Why can a poorly chosen root bridge hurt a design?"
+    options: ["It makes the switch refuse all Ethernet frames, including those from the root itself", "It removes the need for any backup link", "It stops spanning tree from blocking any ports", "It can carry more traffic on a weak path, creating a bottleneck"]
+    answer: 3
+    explanation: "Traffic is funnelled through the root's tree, so a weak root can become a bottleneck. The other options describe effects that a root choice does not cause."
+  - id: spanning-tree-a3
+    level: advanced
+    text: "Why do operators enable loop protection features on access ports?"
+    options: ["To let every port forward all frames without limits", "To stop spanning tree from running on any switch", "To stop a port forwarding if loop signals appear, which limits the damage", "To give users faster access to the printers on the top floor of the building"]
+    answer: 2
+    explanation: "Guard features such as BPDU guard shut an access port that receives spanning tree messages, which contains the problem. The other options remove protection or claim effects these features do not give."

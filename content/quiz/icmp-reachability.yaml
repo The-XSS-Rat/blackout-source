@@ -1,0 +1,56 @@
+concept: icmp-reachability
+questions:
+  - id: icmp-reachability-b1
+    level: beginner
+    text: "What does a ping test measure?"
+    options: ["Whether a host answers ICMP echo requests, and the round-trip time", "The number of hops a web page takes across the entire internet and back again", "The exact speed of the network card in the host being tested", "The list of domain names that a host is allowed to resolve"]
+    answer: 0
+    explanation: "Ping sends ICMP echo requests and times the replies, so it shows reachability and round-trip time. Hop counts come from traceroute, and card speed and name lists are not ping results."
+  - id: icmp-reachability-b2
+    level: beginner
+    text: "Which ICMP messages does ping use?"
+    options: ["Destination unreachable, sent when a route to the destination cannot be found at all", "Redirect, sent when a better first hop exists for a destination", "Echo request and echo reply, which carry an identifier and sequence number", "Time exceeded, sent when a packet's hop limit reaches zero"]
+    answer: 2
+    explanation: "Ping uses echo request and echo reply messages. Time exceeded is what traceroute relies on, while the other messages report route or delivery problems."
+  - id: icmp-reachability-b3
+    level: beginner
+    text: "Why does a host that is up sometimes not answer a ping?"
+    options: ["The host is always switched off whenever it fails to reply to a ping test at all", "The host may drop ICMP echo requests by policy even though it is running", "The host must send a DNS query before it can reply to any ping at all", "The ping packet is always sent to the wrong port on the target host"]
+    answer: 1
+    explanation: "Many hosts and routers drop or limit ICMP by policy, so silence does not prove a host is off. Ping does not use ports, and DNS is not needed to answer one."
+  - id: icmp-reachability-i1
+    level: intermediate
+    text: "A web server answers by IP address, but a ping by name fails. Which step is most likely failing?"
+    options: ["The network cable is too long, so the ping packets arrive corrupted each time", "The web server software has crashed, so the operating system stops replying to pings", "The client has been given an IPv6 address only, so ping never runs at all", "The name cannot be turned into an address, so ping never reaches the host"]
+    answer: 3
+    explanation: "Pinging by name first needs a DNS lookup, and if that fails the host is never tried, even though its address answers. Cable length and web server software do not affect name lookups."
+  - id: icmp-reachability-i2
+    level: intermediate
+    text: "A traceroute shows the last hop timing out, yet the site works. What does that suggest?"
+    options: ["The last hop may be set not to answer probes, so the timeout is harmless", "The site is down, and the browser is showing an old cached copy of the page", "The route has a loop that delivers packets back to the sender at once", "The domain's mail server has refused the connection on the network"]
+    answer: 0
+    explanation: "Many hosts rate-limit or drop ICMP replies, so a silent hop alone does not prove a fault. The site still working shows the path is fine."
+  - id: icmp-reachability-i3
+    level: intermediate
+    text: "A ping reply comes back quickly, but the page is slow. What does this suggest?"
+    options: ["The visitor's operating system date is wrong, which slows every page", "The ICMP packets were blocked, so the page must be slow for that reason", "The network path is fast, so the delay is likely in the server or app", "The browser is out of date, and ping cannot measure browser speed at all"]
+    answer: 2
+    explanation: "A quick ping shows the network path is responsive, so the delay likely sits in the server, the application or the page itself. Ping does not measure those parts."
+  - id: icmp-reachability-a1
+    level: advanced
+    text: "Why is it a poor idea to rely on ping alone to judge a service's health?"
+    options: ["Ping always adds several seconds of delay to every round trip measured", "Ping tests only the network layer, so a broken application can answer", "Ping can only be sent to hosts that have no IPv6 address at all", "Ping replies are always cached, so the round trip is never measured"]
+    answer: 1
+    explanation: "A host can answer ICMP while its services are broken. A check that reaches the service itself is needed for a full picture."
+  - id: icmp-reachability-a2
+    level: advanced
+    text: "Why do some networks rate-limit ICMP replies from routers?"
+    options: ["To stop routers from forwarding any IP packets at all to other networks", "To hide the router's model name from the tools that read its replies", "To keep the routing table smaller so that lookups take less time", "Generating replies uses router CPU, so limits keep routing responsive"]
+    answer: 3
+    explanation: "Building and sending ICMP replies takes router processing time, so limits keep the router responsive for forwarding. Rate limits do not stop forwarding or change the routing table."
+  - id: icmp-reachability-a3
+    level: advanced
+    text: "Why must ICMP 'fragmentation needed' messages not be blocked for large packets?"
+    options: ["Path MTU discovery depends on them, so blocking them stalls large transfers", "They tell the sender to compress its packets, which the path does not allow", "They carry the DNS records that the sender needs before sending data", "They are the only way a router can send a reply to a host with no address"]
+    answer: 0
+    explanation: "Senders learn the largest usable packet size from these messages. Without them, large packets are dropped silently and connections hang, while the other options misdescribe the message."

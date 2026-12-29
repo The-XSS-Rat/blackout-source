@@ -1,0 +1,56 @@
+concept: snmp-monitoring
+questions:
+  - id: snmp-monitoring-b1
+    level: beginner
+    text: "What does SNMP let a manager do?"
+    options: ["Print documents on a shared office printer that is connected to the network switch", "Replace a router's firmware without any downtime", "Read values from network devices and receive reports from them", "Assign a new IP address to every laptop"]
+    answer: 2
+    explanation: "SNMP lets a manager poll values from devices and receive messages from them. The other options describe printing, firmware work or addressing, which SNMP does not do."
+  - id: snmp-monitoring-b2
+    level: beginner
+    text: "What is an SNMP trap?"
+    options: ["A message a device sends on its own when something needs attention", "A command that the manager sends to reset a switch from a remote console", "A list of every device on the network", "A cable that links two monitoring servers"]
+    answer: 0
+    explanation: "A trap is pushed by the device when an event happens, without waiting to be polled. The other options describe a reset command, a device list and a cable, none of which is a trap."
+  - id: snmp-monitoring-b3
+    level: beginner
+    text: "Why should monitoring notice when a device stops reporting?"
+    options: ["Silence means the device has more free memory", "Missing data is normal and never needs attention", "It proves the monitoring tool is faulty and should be replaced by a new product this year", "A device that stops reporting may be down, so silence is a warning too"]
+    answer: 3
+    explanation: "A device that goes quiet may have failed or lost its path, so missing data is a signal. The other options treat silence as harmless or read a meaning into it that it does not have."
+  - id: snmp-monitoring-i1
+    level: intermediate
+    text: "A switch's graphs show no data at all overnight. What does that suggest?"
+    options: ["The switch has been upgraded to a faster model that was bought last spring", "The poller cannot reach the switch, or the switch has stopped answering", "The users have all gone home for the night", "The traffic has reached a new high for the day"]
+    answer: 1
+    explanation: "Missing data points to a poller or path problem, not to a quiet network. The other options describe a model change or traffic patterns, which would not produce empty graphs."
+  - id: snmp-monitoring-i2
+    level: intermediate
+    text: "Why use traps alongside regular polling?"
+    options: ["Traps replace the need to keep any device records", "Polling is no longer needed once traps are in place", "Traps report a fault at once, while polling picks up values on a schedule", "Traps send the entire MIB every hour without any request from the manager at all"]
+    answer: 2
+    explanation: "Traps give fast notice of events, and polling gives steady values and detects silence. The other options claim traps replace polling or send data on a timer, which is not how they work."
+  - id: snmp-monitoring-i3
+    level: intermediate
+    text: "A polling interval is set very short on hundreds of devices. What is the risk?"
+    options: ["Heavy polling loads the network and the devices, and can slow both", "The devices will stop answering only at night", "The manager will forget the device names", "The monitoring will stop detecting faults on every device, even the ones that are busy"]
+    answer: 0
+    explanation: "Very frequent polls create traffic and processing load on both the manager and the devices. The other options describe effects that a short interval does not cause."
+  - id: snmp-monitoring-a1
+    level: advanced
+    text: "Why must a 32-bit SNMP counter be read with care?"
+    options: ["It always stores values in negative numbers", "It is read only once at install and never again", "It counts in decimal, so it cannot be compared with other counters on the same device", "It wraps back to zero, so the tool must detect and correct the drop"]
+    answer: 3
+    explanation: "A 32-bit counter rolls over to zero at its maximum, so a naive rate calculation would show a false drop. The other options describe behaviour that counters do not have."
+  - id: snmp-monitoring-a2
+    level: advanced
+    text: "Why keep the monitoring network apart from production traffic?"
+    options: ["Production traffic is always faster than monitoring, so the two should never share a switch", "Outages on production paths would blind the monitoring at the worst moment", "Monitoring data can only travel on wireless links", "Separate networks use fewer switches than shared ones"]
+    answer: 1
+    explanation: "If the production path fails, monitoring on the same path fails with it, so the outage goes unseen. The other options are either untrue or unrelated to why separation helps."
+  - id: snmp-monitoring-a3
+    level: advanced
+    text: "Which is a sound alarm design?"
+    options: ["Alert on every single sample that crosses a threshold", "Send an email each time any counter changes at all, for every device, every day", "Alert on a sustained rise above a threshold, not on every single sample", "Turn every alarm on for every device by default"]
+    answer: 2
+    explanation: "A sustained rise filters out noise and gives fewer, more useful alerts. Alerting on single samples or on every change floods the team with false alarms."

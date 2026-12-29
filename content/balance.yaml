@@ -1,0 +1,31 @@
+playerStartStars: 2
+playerStarGrowth: 1
+playerStarMax: 6
+playerStarCap: 12
+handLimit: 7
+openingHand: 3
+drawPerTurn: 3
+quizBonusDraw: 1
+gmDraw: 6
+gmHandLimit: 10
+snagCap: 80
+hitMin: 5
+hitMax: 95
+critHitBonus: 50
+critDamageMult: 2
+matchDamageMult: 1.25
+offDomainSnagFactor: 0.5
+tradeCost: 1
+awayAfterSkips: 3
+lateJoinUntilRotation: 3
+probeFixPower: 10
+scaling:
+  gmBudgetAt5: 28
+  gmBudgetPerPlayerBelow5: 4
+  gmBudgetPerPlayerAbove5: 1
+  hpPctPerPlayerBelow5: 24
+  hpPctPerPlayerAbove5: 20
+  byDifficulty:
+    beginner: { gmBudgetPct: 115, hpPct: 110 }
+    intermediate: { gmBudgetPct: 100, hpPct: 100 }
+    advanced: { gmBudgetPct: 108, hpPct: 106 }

@@ -1,0 +1,56 @@
+concept: real-user-monitoring
+questions:
+  - id: real-user-monitoring-b1
+    level: beginner
+    text: "What is real user monitoring?"
+    options: ["A lab test run by engineers on a single fast laptop in the office", "A list of ping times gathered from a central server only, once a minute", "A tool that counts how many of the staff logged in to the system each day", "Measuring how real visitors experience a site, from their own browsers"]
+    answer: 3
+    explanation: "Real user monitoring collects timing from actual browsers, so you see real page speeds. Lab tests and central pings miss how users on their own devices and links feel the site."
+  - id: real-user-monitoring-b2
+    level: beginner
+    text: "Why does a lab test often show a site as fast while users complain?"
+    options: ["Lab machines always have a slower disk than the users' own computers", "Lab tests miss slow links, old devices and distant users of the site", "The lab uses a different colour theme for the site than the live one", "Users always see the page in a different language from the lab version"]
+    answer: 1
+    explanation: "Lab tests use good hardware and networks, so they hide the conditions that real users face. Colour and language do not change page speed."
+  - id: real-user-monitoring-b3
+    level: beginner
+    text: "Which data does real user monitoring usually capture?"
+    options: ["Page load timings and errors seen in the user's own browser as the page loads", "The temperature of the server room at noon each day during the summer", "The number of switch ports in each office on the floor of the building", "The price of each cable held in the warehouse stock on the shelves"]
+    answer: 0
+    explanation: "Real user monitoring records timings and errors from the browser as the page loads. Room temperature, port counts and cable prices are not user experience data."
+  - id: real-user-monitoring-i1
+    level: intermediate
+    text: "A site is slow only for users on one mobile network, and monitoring shows it. What is the next step?"
+    options: ["Tell those users to buy a faster phone from their network provider", "Remove all the images from every page for every visitor to the site", "Group the slow sessions by network and device, then test that path", "Close the monitoring tool because its figures must be wrong about the users"]
+    answer: 2
+    explanation: "Grouping by network and device finds the common factor, which you can then reproduce. Blaming users or removing content does not fix the cause."
+  - id: real-user-monitoring-i2
+    level: intermediate
+    text: "Why sample monitoring data rather than store every visit?"
+    options: ["Storing every visit can be costly, so samples keep costs down and still show trends", "Samples are the only data a browser is able to send to the service", "Samples let you see every user by name on the monitoring dashboard screen", "Sampling makes every page load faster for the user at the other end of the link, every time"]
+    answer: 0
+    explanation: "Sampling cuts storage and data costs while keeping a fair picture of trends. Browsers can send more than samples, and sampling does not speed up pages."
+  - id: real-user-monitoring-i3
+    level: intermediate
+    text: "Which measure is most useful for judging how a page feels to load?"
+    options: ["The number of lines of code in the page's source files", "The time until the main content appears for real visitors to the site", "The number of colours used in the logo at the top of the page", "The count of images whose file names contain the word cat in them"]
+    answer: 1
+    explanation: "Time to main content reflects what users wait for. Code lines, logo colours and image file names do not affect what visitors experience."
+  - id: real-user-monitoring-a1
+    level: advanced
+    text: "Why should you look at percentiles, not only averages, in real user monitoring data?"
+    options: ["Averages are always larger than percentiles for the same set of timings", "Percentiles hide all of the slow sessions from view on the dashboard", "Averages cannot be calculated from timing data of this kind at all", "A small group of very slow visits can hide inside a good average"]
+    answer: 3
+    explanation: "A mean can look fine while a tail of slow sessions suffers, and percentiles show that tail. Averages can be calculated, and percentiles reveal slow sessions rather than hiding them."
+  - id: real-user-monitoring-a2
+    level: advanced
+    text: "Why can the monitoring script itself slow a page, and what should you do about it?"
+    options: ["The script only runs on the server, so it cannot slow a page in the browser at all times", "The script makes DNS slower for every user on the network they share", "Its code adds weight to every page, so load it asynchronously and keep it small", "The script deletes cached files in the browser on each visit to the site"]
+    answer: 2
+    explanation: "A monitoring script competes with the page for bandwidth and processing, so keep it small and non-blocking. A browser script does run in the browser, and it does not change DNS."
+  - id: real-user-monitoring-a3
+    level: advanced
+    text: "A team wants monitoring data from users in several regions. Which design problem comes up first?"
+    options: ["Choosing the colour of the dashboard for each of the regions", "Privacy and data location rules for what the browsers send back", "Making sure every user runs the same browser version on their device", "Choosing a font that is easy to read on the dashboard screen at a distance"]
+    answer: 1
+    explanation: "Browser data can be personal, so privacy and location rules shape what you collect and where it is stored. Colour, font and forcing one browser version come later."

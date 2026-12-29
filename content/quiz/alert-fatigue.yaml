@@ -1,0 +1,56 @@
+concept: alert-fatigue
+questions:
+  - id: alert-fatigue-b1
+    level: beginner
+    text: "What is alert fatigue in network operations?"
+    options: ["Engineers tire of the cabling work on long shifts", "Routers slow down when too many logs are written at once", "Staff stop reacting because too many alerts are noise", "Users complain about slow pages during peak hours"]
+    answer: 2
+    explanation: "Alert fatigue sets in when so many alerts fire that people start to ignore them, including the important ones. It describes the people reacting, not the equipment or the users."
+  - id: alert-fatigue-b2
+    level: beginner
+    text: "Which alert is most useful to an on-call engineer?"
+    options: ["A link is down and users cannot reach the payroll system", "A disk on a lab switch was 51 percent full yesterday", "A ping took three milliseconds longer than usual at noon", "A device rebooted once during a planned change window"]
+    answer: 0
+    explanation: "A down link that blocks payroll needs action now. The other alerts are either not urgent or expected, so they belong in a report or nowhere at all."
+  - id: alert-fatigue-b3
+    level: beginner
+    text: "What makes a monitoring alarm noisy?"
+    options: ["It is sent to a team that has no working phone", "It fires for normal states or for things needing no action", "It is written to a log file and not to a shared dashboard panel", "It is raised only when a person must act on it"]
+    answer: 1
+    explanation: "An alarm is noisy when it fires for normal states or for things nobody needs to act on. An alarm raised only when action is needed is the goal, not the problem."
+  - id: alert-fatigue-i1
+    level: intermediate
+    text: "A team gets 400 alerts a night for a link that flaps when a backup runs. What should change first?"
+    options: ["Buy a faster link so the flapping stops in future", "Disable all alerts for the whole site until next month", "Move the backup to a different weekday to avoid the issue entirely", "Tune the threshold or suppress the alert during the backup window"]
+    answer: 3
+    explanation: "Tuning the threshold, or suppressing the alert during the known backup window, cuts the noise at once. Buying a link costs money and does not change the alert rule itself."
+  - id: alert-fatigue-i2
+    level: intermediate
+    text: "Which change most reduces false alarms on a ping-based check?"
+    options: ["Require several failed checks in a row before alerting", "Ping every host every second from every site in the network", "Turn off the check on every router in the core network", "Send each failure straight to the whole company mailing list"]
+    answer: 0
+    explanation: "Requiring several consecutive failures before alerting filters out brief blips. Pinging more often adds load and noise, and removing checks or widening the audience does not reduce false alarms."
+  - id: alert-fatigue-i3
+    level: intermediate
+    text: "How should a team handle an alert that is correct but never needs action?"
+    options: ["Keep it and ask staff to acknowledge each one by hand", "Send it to a second team as a copy for their review", "Remove it or change it into a report or dashboard panel", "Raise its priority so that it fires more often than before"]
+    answer: 2
+    explanation: "An alert that never needs action belongs on a dashboard or in a report. Asking staff to acknowledge it by hand keeps the noise, and raising its priority makes the problem worse."
+  - id: alert-fatigue-a1
+    level: advanced
+    text: "Why should every alert say what action is expected?"
+    options: ["So the alert can be charged to the correct cost centre", "So the person knows whether to act now or simply file it", "So the monitoring tool can record how long each step took", "So the alert can go out by email rather than by text"]
+    answer: 1
+    explanation: "An alert that names an action lets the on-call person decide quickly and avoids wasted effort. Billing, timing and channel do not help that decision."
+  - id: alert-fatigue-a2
+    level: advanced
+    text: "A team tunes out a rarely used check and then misses a real outage. What is the best long-term fix?"
+    options: ["Remove every check so there is nothing left to ignore at all in the network", "Let the most senior engineer watch the screen all day long", "Double the number of alerts so that a real one stands out", "Review alerts often and keep only those tied to a clear action"]
+    answer: 3
+    explanation: "Regular review keeps alerts that lead to action and removes the rest, so a real fault stands out. Removing every check leaves blind spots, and more alerts add to the noise."
+  - id: alert-fatigue-a3
+    level: advanced
+    text: "Why can an alert threshold set too tight cause harm beyond annoyance?"
+    options: ["Real faults get buried under constant noise and slow responses", "The monitoring agent uses more memory on every monitored device", "Email servers reject alerts that contain too many words each", "Routers drop packets whenever a monitoring threshold is crossed"]
+    answer: 0
+    explanation: "Constant alarms bury real faults and slow the response to them. Memory use and mail limits are minor side effects, and monitoring thresholds never cause routers to drop packets."

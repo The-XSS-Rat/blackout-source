@@ -1,0 +1,56 @@
+concept: address-conflicts
+questions:
+  - id: address-conflicts-b1
+    level: beginner
+    text: "What happens when two devices on one network are given the same IP address?"
+    options: ["Traffic to that address becomes unreliable for both", "Both devices get faster connections than before", "The router quietly gives each device a new address", "The two devices merge into one logical host on the same switch"]
+    answer: 0
+    explanation: "Two hosts that claim the same IPv4 address both answer for it, so packets reach one or the other at random. Faster links do not follow, and a router does not fix this itself."
+  - id: address-conflicts-b2
+    level: beginner
+    text: "Which of these is a common cause of a duplicate address on a DHCP network?"
+    options: ["A cable that is too long for the switch", "A printer that lost its power overnight", "A static address set inside the DHCP pool range", "A switch port set to half duplex on a busy uplink"]
+    answer: 2
+    explanation: "DHCP can hand out an address that a device already uses by hand if that address sits inside the pool. Keep static addresses outside the pool or reserve them. Cable length and duplex settings cause different faults."
+  - id: address-conflicts-b3
+    level: beginner
+    text: "Why do networks reserve addresses for printers and servers in DHCP?"
+    options: ["So the addresses can be sold on to other companies", "So the same device keeps the address it expects", "So the DHCP server stops handing out leases at noon", "So the subnet mask changes every hour on purpose"]
+    answer: 1
+    explanation: "A DHCP reservation ties one address to one device's hardware address, so the device keeps the same address. Selling addresses or changing the mask is not what a reservation does."
+  - id: address-conflicts-i1
+    level: intermediate
+    text: "A web server works for some clients but fails for others, while using the same address. What is the most likely cause?"
+    options: ["The web server has run out of disk space", "The browser cache holds an old version of the page", "The domain name has expired at the registrar", "Another host on the subnet claims the same address"]
+    answer: 3
+    explanation: "When two hosts share an address, only some clients reach each one, so the fault looks intermittent. A full disk or an expired domain would not split clients this way."
+  - id: address-conflicts-i2
+    level: intermediate
+    text: "Which step best shows which device already answers for an address on the local subnet?"
+    options: ["Ping the address, then read its hardware address from ARP", "Change the DNS server used by the laptop to a public one", "Restart the router and wait for every lease to expire", "Turn off IPv6 on every port of the access switch in the building"]
+    answer: 0
+    explanation: "A ping followed by an ARP table lookup shows the hardware address answering for that IP. Changing DNS does not affect which device owns an IPv4 address."
+  - id: address-conflicts-i3
+    level: intermediate
+    text: "The DHCP pool runs from .100 to .200 and a server is set by hand to .150. What stops DHCP handing .150 to a client?"
+    options: ["Make the subnet mask longer on every host", "Restart the DHCP server every night and clear all its leases", "Exclude .150 from the pool or reserve it for the server", "Lengthen the lease time for the whole pool"]
+    answer: 2
+    explanation: "Excluding the address from the pool, or reserving it for the server's hardware address, stops DHCP offering it. A longer lease time keeps addresses in use for longer and does not stop the overlap."
+  - id: address-conflicts-a1
+    level: advanced
+    text: "Why is a conflicting address hard to diagnose on a large network?"
+    options: ["The symptoms vary by which device answers, so faults look random", "Each device logs the conflict in a separate file by default on its own disk", "Conflicts only happen on wireless networks with many clients", "Addresses are checked only when the router reboots each week"]
+    answer: 0
+    explanation: "Traffic goes to whichever host answers, so one user may work while another fails. Conflicts also occur on wired networks, and addresses are not checked at a router reboot."
+  - id: address-conflicts-a2
+    level: advanced
+    text: "Why do many networks keep a record of which addresses are in use?"
+    options: ["To stop devices from ever requesting a DHCP lease from the server", "To let routers skip the ARP step entirely on every subnet", "To give every address a public name in the global DNS system", "To see which addresses are in use and avoid reusing one"]
+    answer: 3
+    explanation: "An address register shows which hosts hold each address, so a new device is not given one already in use. Skipping ARP or publishing names in DNS does not prevent reuse."
+  - id: address-conflicts-a3
+    level: advanced
+    text: "What is the best long-term control against clashes between static and DHCP addresses?"
+    options: ["Use a longer cable for each device that needs a fixed address", "Keep one plan that marks which addresses are static and which are pooled", "Let each user choose any address they like on their laptop", "Turn off DHCP on every subnet in the building to stop all clashes at once"]
+    answer: 1
+    explanation: "A single plan that marks static and pooled addresses lets engineers avoid overlap before it happens. Turning off DHCP removes only one source of clashes and creates work for every client."

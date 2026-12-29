@@ -1,0 +1,56 @@
+concept: ticket-prioritisation
+questions:
+  - id: ticket-prioritisation-b1
+    level: beginner
+    text: "What does ticket prioritisation decide?"
+    options: ["Which engineer gets a holiday first", "Which faults get attention first", "Which router gets a new firmware version", "Which cable is labelled first"]
+    answer: 1
+    explanation: "Prioritisation puts the most important faults at the top of the queue. Holidays, firmware and labels are separate tasks."
+  - id: ticket-prioritisation-b2
+    level: beginner
+    text: "Which two factors usually set the priority of a fault?"
+    options: ["The age of the engineer and the room where it sits", "The colour of the ticket and its number", "The number of words in the description", "The impact on users and the urgency of the fix"]
+    answer: 3
+    explanation: "Impact shows how many people or services are hit, and urgency shows how soon the damage grows. Ticket colour and word count say nothing about how serious a fault is."
+  - id: ticket-prioritisation-b3
+    level: beginner
+    text: "Why should a loud caller not automatically jump the queue?"
+    options: ["Priority should reflect impact, not how loudly someone complains", "Loud callers always cause the most damage to the whole business and its staff", "Queues must be kept in alphabetical order", "Calls can only be taken in the order they arrive"]
+    answer: 0
+    explanation: "A fault that hits a whole site matters more than a loud request about one desk. Alphabetical order is no measure of priority at all."
+  - id: ticket-prioritisation-i1
+    level: intermediate
+    text: "Internet access is down for every user on one site, while a single desk has a minor fault. Which ticket goes first?"
+    options: ["The one that came in first, regardless of content", "The minor desk fault, as its user is the most upset", "The site-wide outage, since it affects the most people", "Whichever ticket has the shortest description in the queue"]
+    answer: 2
+    explanation: "Impact is the main guide, so an outage that stops everyone outranks one desk. Arrival time and text length are not priority measures."
+  - id: ticket-prioritisation-i2
+    level: intermediate
+    text: "A switch port flaps for one user, and the phone system drops calls for a whole office. What do you do first?"
+    options: ["Work on the phone system, as it hits a whole office", "Fix the single flapping port and leave the calls", "Replace the desk phone of the user with the port", "Wait for both faults to clear by themselves over time"]
+    answer: 0
+    explanation: "Impact decides the order, so the fault that stops many users goes first. Waiting is not a plan, and one port has less reach than an office-wide loss."
+  - id: ticket-prioritisation-i3
+    level: intermediate
+    text: "Which record on a ticket helps a queue manager rank faults fairly?"
+    options: ["The name of the person who logged the call", "A photo of the engineer who took the call", "A note of the impact, urgency and users affected", "The date of the last team lunch and the menu chosen"]
+    answer: 2
+    explanation: "Recording impact, urgency and users affected lets the queue be ranked on the same facts each time. The other details do not show how serious a fault is."
+  - id: ticket-prioritisation-a1
+    level: advanced
+    text: "Why does a queue that ranks by impact and urgency still need a manual override?"
+    options: ["Because the scoring system cannot count the faults in the queue properly at all", "Because a rule may miss a case, such as a safety risk the scores do not show", "Because priority should never change once it is set", "Because every fault has the same impact"]
+    answer: 1
+    explanation: "Scores are a guide, and a manager may need to lift a fault that the rules miss. The other options describe poor practice or false claims about scoring."
+  - id: ticket-prioritisation-a2
+    level: advanced
+    text: "A queue ranks faults by impact alone. What is the main risk?"
+    options: ["Impact is always measured in minutes", "Engineers will never see the list", "Printers and phones will stop working until the whole queue is cleared out", "Slow-growing faults can sit at the bottom until they become serious"]
+    answer: 3
+    explanation: "A fault that spreads slowly may have low impact today and high impact soon. Urgency captures that growth, which an impact-only ranking misses."
+  - id: ticket-prioritisation-a3
+    level: advanced
+    text: "Why set a target time for each priority level?"
+    options: ["To make tickets look tidy on screen and in print for managers", "To let engineers skip the lowest tickets", "To give a shared expectation and a way to spot late work", "To make sure each fault takes the same time to fix"]
+    answer: 2
+    explanation: "Target times set what users can expect and show when work is running late. A target does not promise that every fix takes the same time, and it is not a way to skip work."

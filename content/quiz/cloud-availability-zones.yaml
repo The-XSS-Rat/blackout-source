@@ -1,0 +1,56 @@
+concept: cloud-availability-zones
+questions:
+  - id: cloud-availability-zones-b1
+    level: beginner
+    text: "What is an availability zone in a cloud region?"
+    options: ["A separate data centre site with its own power and network within the region", "A time slot in which cloud servers are switched off for routine maintenance and billing checks", "A billing group that is charged at a higher rate", "A set of IP addresses shared by every region"]
+    answer: 0
+    explanation: "A zone is a separate site within a region, with its own power and network. A time slot or a billing group is not a zone."
+  - id: cloud-availability-zones-b2
+    level: beginner
+    text: "Why run an application in two zones?"
+    options: ["If one zone loses power or network, the other can keep serving users", "Two zones make each request arrive twice as fast, because traffic is split across two paths", "Two zones remove the need for backups of the data", "Two zones mean the bill is always lower"]
+    answer: 0
+    explanation: "Running in two zones means one site's failure does not take the whole service down. It does not make requests faster, remove backups, or always lower the bill."
+  - id: cloud-availability-zones-b3
+    level: beginner
+    text: "What does a single-zone design mean for risk?"
+    options: ["The service runs on every site in the region at once", "The service becomes faster because all traffic stays local", "The service cannot fail because there is only one zone to check, and that zone is always monitored", "The whole service depends on one site, so a site-wide outage takes it down"]
+    answer: 3
+    explanation: "With one zone, a failure at that site takes the whole service down. Being in one zone does not make the service faster or immune to failure."
+  - id: cloud-availability-zones-i1
+    level: intermediate
+    text: "A zone fails and an app with all its instances in that zone goes down. What design fix helps most?"
+    options: ["Add more CPU to the instances in the failed zone, which keeps them busy", "Spread instances across at least two zones behind a load balancer", "Move the database to a cheaper region", "Turn off health checks so the balancer keeps sending traffic"]
+    answer: 1
+    explanation: "Spreading instances across zones lets the load balancer send traffic to healthy ones. Disabling health checks means traffic keeps going to dead instances."
+  - id: cloud-availability-zones-i2
+    level: intermediate
+    text: "Why does a zone-aware database need a replica in another zone?"
+    options: ["So each query runs in both zones at the same time, which doubles the cost of every read", "So backups are no longer needed", "So that a primary's zone failure can be survived by promoting a replica", "So the database can be read without any network"]
+    answer: 2
+    explanation: "A replica in another zone holds a copy the service can switch to if the primary's zone fails. Running each query in two zones and dropping backups are both wrong."
+  - id: cloud-availability-zones-i3
+    level: intermediate
+    text: "What must be true for a two-zone design to survive the loss of one zone?"
+    options: ["Each zone must carry exactly half the load, with no spare capacity at all", "Traffic must be sent only to the zone in the same city as the users", "Each zone must have enough spare capacity to carry the full load alone", "The zones must use the same colour of cable"]
+    answer: 2
+    explanation: "If one zone fails, the other must carry the full load, so each needs spare capacity. Running at exactly half load leaves no room for the loss."
+  - id: cloud-availability-zones-a1
+    level: advanced
+    text: "Why can a multi-zone design still fail as one unit?"
+    options: ["Zones share no hardware or software at all, so nothing can fail together, whatever the design", "A shared dependency, such as one identity service or DNS provider, can take all zones down", "Zones are powered by a single battery that is always reset", "Each zone has its own region name, so the names clash"]
+    answer: 1
+    explanation: "Zones guard against a site failure, but a shared dependency can still take every zone down. The option claiming zones share nothing is wrong, since they often depend on common services."
+  - id: cloud-availability-zones-a2
+    level: advanced
+    text: "A team puts all its databases in one zone to cut cross-zone traffic costs. What is the trade-off?"
+    options: ["Higher speed for all users in every zone at once", "Automatic backups are switched on by default for every zone, so the bill rises with each copy made", "The databases become read-only in every zone", "Lower transfer charges, but a zone outage now takes the data service down"]
+    answer: 3
+    explanation: "Keeping data in one zone saves cross-zone transfer costs but makes it a single point of failure. The other options do not follow from that choice."
+  - id: cloud-availability-zones-a3
+    level: advanced
+    text: "Why do zone designs use health checks and automatic failover rather than manual switching?"
+    options: ["Manual switching is faster because humans never make mistakes under pressure, and they never sleep or tire", "Automatic failover reacts in seconds, while people may take much longer to notice and act", "Health checks are only needed when a zone is in a different country", "Automatic failover removes the need for any monitoring"]
+    answer: 1
+    explanation: "Automatic checks and failover cut the time users spend in an outage. Failover still needs monitoring, so the option saying it removes monitoring is wrong."

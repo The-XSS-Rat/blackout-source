@@ -1,0 +1,56 @@
+concept: connection-pooling
+questions:
+  - id: connection-pooling-b1
+    level: beginner
+    text: "What is a connection pool?"
+    options: ["A cache of stored query results kept on disk, refreshed each time a user logs in to the site", "A set of open connections kept ready to be reused, so requests need not open new ones", "A list of users who may connect to a database", "A place where cables are joined in a box"]
+    answer: 1
+    explanation: "A pool keeps connections open and hands them out, which saves the time of opening each one. A list of users is an access list, not a pool."
+  - id: connection-pooling-b2
+    level: beginner
+    text: "Why does a pool save time?"
+    options: ["Opening a connection takes time, so reusing open ones avoids repeating that work", "Pooled connections are faster because they use a bigger cable and a faster network card", "Pooled connections skip the database entirely", "Pooled connections never need an IP address again"]
+    answer: 0
+    explanation: "Setting up a connection takes round trips, so reusing one avoids that cost. A bigger cable or skipping the database would not explain the saving."
+  - id: connection-pooling-b3
+    level: beginner
+    text: "What happens when every connection in a pool is in use and a new request arrives?"
+    options: ["The request skips the pool and uses an extra cable, which the pool adds to its own size", "The pool doubles its size instantly without limit", "The request waits or fails until a connection is returned to the pool", "The database is turned off to free connections"]
+    answer: 2
+    explanation: "When the pool is empty, requests queue or time out until a connection comes back. Pools have a limit, and they do not switch the database off."
+  - id: connection-pooling-i1
+    level: intermediate
+    text: "Requests slow down and time out at peak hour, though the database CPU is low. What is a likely cause?"
+    options: ["The database has too much free disk space for its workload", "The web page uses too many images and large scripts, which slow each request", "The clients all use the same colour browser", "The pool is too small, so requests queue for a free connection"]
+    answer: 3
+    explanation: "Low database CPU with timeouts often means requests are waiting for a connection, and a small pool is a likely cause. Disk space, images and browser colour do not create that queue."
+  - id: connection-pooling-i2
+    level: intermediate
+    text: "One slow query holds several connections for a long time. What effect does this have on the pool?"
+    options: ["Fewer connections are free, so other requests queue behind it", "The pool grows to hold the slow query on its own, without any limit set by the team", "The slow query returns its connections at once", "Other requests skip the pool and run faster"]
+    answer: 0
+    explanation: "A slow query keeps its connection busy, so the free count falls and others wait. The other options describe a pool that grows, returns connections early, or lets requests skip it."
+  - id: connection-pooling-i3
+    level: intermediate
+    text: "A team raises the pool size from 10 to 500 to fix timeouts. Why might this make things worse?"
+    options: ["A larger pool always makes queries finish sooner", "A larger pool removes the need for query tuning", "The database gets too many concurrent queries and slows down for everyone", "A larger pool uses less memory on the database server, so the database has room to spare"]
+    answer: 2
+    explanation: "More connections mean more concurrent work, which can overload the database and slow every request. The other options claim a larger pool speeds queries, removes tuning or saves memory."
+  - id: connection-pooling-a1
+    level: advanced
+    text: "Why is the right pool size a balance rather than a bigger-is-better setting?"
+    options: ["A pool should always be as large as the database allows, to be safe, since spare connections cost nothing", "Too few connections queue requests, and too many overload the database, so the size must fit both", "Pool size only matters for the first request of the day", "Pool size has no effect on database load"]
+    answer: 1
+    explanation: "Both extremes fail: a small pool queues work, and a large one overloads the database. The other options misstate the effect of pool size."
+  - id: connection-pooling-a2
+    level: advanced
+    text: "Why might a pool hold idle connections that go stale, and what is the fix?"
+    options: ["Idle connections turn into new users with new IP addresses", "Idle connections are always the fastest, so they must stay open for ever, even when the database restarts", "Stale connections are removed by the router each night", "A connection can break in the network while idle, so pools test or retire old connections"]
+    answer: 3
+    explanation: "An idle link can fail, leaving a dead connection in the pool. Testing or retiring old connections stops the pool handing out a broken one."
+  - id: connection-pooling-a3
+    level: advanced
+    text: "Why do pools often use a timeout when a request waits for a connection?"
+    options: ["So the database starts a new connection for each user", "So a request fails fast with a clear error, instead of waiting forever and piling up", "So the pool sends the waiting request to a different database, where a free connection is waiting", "So idle connections are never closed"]
+    answer: 1
+    explanation: "Without a timeout, waiting requests pile up and use resources. A timeout returns an error sooner, and the other options do not describe what a timeout does."

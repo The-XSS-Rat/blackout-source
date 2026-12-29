@@ -1,0 +1,56 @@
+concept: time-synchronisation
+questions:
+  - id: time-synchronisation-b1
+    level: beginner
+    text: "What does time synchronisation do for a network?"
+    options: ["It makes every cable the same length", "It sets the speed of every link", "It keeps device clocks in agreement", "It gives each router a fixed name"]
+    answer: 2
+    explanation: "Synchronised clocks let devices agree on when events happened. Cable length, link speed and router names are different matters."
+  - id: time-synchronisation-b2
+    level: beginner
+    text: "Which protocol is most often used to keep clocks in step across a network?"
+    options: ["NTP, the Network Time Protocol", "SMTP, the mail transfer protocol", "FTP, the file transfer protocol", "DHCP, the address assignment protocol"]
+    answer: 0
+    explanation: "NTP exchanges timing messages with servers and adjusts the local clock. Mail, file transfer and address assignment are different jobs."
+  - id: time-synchronisation-b3
+    level: beginner
+    text: "What is clock drift?"
+    options: ["A cable that has come out of its socket", "A router that has changed its address", "A switch that has lost its power and its link lights", "A clock that gains or loses time steadily"]
+    answer: 3
+    explanation: "Every clock runs a little fast or slow, so it slowly moves away from true time. Drift is why devices need correcting now and then."
+  - id: time-synchronisation-i1
+    level: intermediate
+    text: "Logs from three routers show events in the wrong order. What is the most likely cause?"
+    options: ["The routers use different fonts in their logs", "The routers' clocks are not synchronised", "The routers are running the same firmware", "The routers have too few ports"]
+    answer: 1
+    explanation: "Clocks that disagree put events out of order, so the log timeline is misleading. Fonts, firmware and port counts do not change the order of timestamps."
+  - id: time-synchronisation-i2
+    level: intermediate
+    text: "After a fault, you need the exact order of events across five devices. What do you check first?"
+    options: ["Whether each device's clock matches a common time source", "The colour of each device's status light", "Whether the devices have the same model number", "How long the cables are, and how many of them are in the rack"]
+    answer: 0
+    explanation: "Ordered logs depend on timestamps that agree, so confirm each clock first. The other checks do not affect when events are recorded."
+  - id: time-synchronisation-i3
+    level: intermediate
+    text: "A device's clock is ten minutes behind. Which effect is most likely?"
+    options: ["Its network card will not link to a switch", "Its ports will run at half speed", "Its log entries carry the wrong times", "Its IP address changes every hour"]
+    answer: 2
+    explanation: "Logs take their times from the local clock, so entries are stamped wrongly. A clock error does not affect link negotiation, port speed or addressing."
+  - id: time-synchronisation-a1
+    level: advanced
+    text: "Why can a small clock error make a fault hard to trace across several devices?"
+    options: ["Because each device stops keeping time when it is busy", "Because a small offset can reorder events that happened close together", "Because clocks always run at the same speed in every room of the building", "Because timestamps are rounded to the nearest hour"]
+    answer: 1
+    explanation: "Events a few milliseconds apart can swap order when clocks disagree, so cause and effect look reversed. The other options describe false claims about how clocks behave."
+  - id: time-synchronisation-a2
+    level: advanced
+    text: "Why does NTP use several time servers rather than one?"
+    options: ["One server cannot answer more than one client at the same time at all", "Several servers take up less space in the config file", "The protocol only works with an even number of servers", "Several sources let the client spot a server whose time is wrong"]
+    answer: 3
+    explanation: "Comparing sources lets the client discard a server whose time is off. A single source gives no way to check it, and the other options are not the reason."
+  - id: time-synchronisation-a3
+    level: advanced
+    text: "Why would a local time source be placed close to the devices it serves?"
+    options: ["To cut delay and jitter in the time messages", "To make the clock run faster and keep its time for longer", "To avoid needing any time source at all", "To get a new IP address for each device"]
+    answer: 0
+    explanation: "Less delay and jitter on the path give a more accurate reading of time. The other options are not benefits of placing a source nearby."

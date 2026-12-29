@@ -1,0 +1,56 @@
+concept: otdr-testing
+questions:
+  - id: otdr-testing-b1
+    level: beginner
+    text: "What does an OTDR do?"
+    options: ["It tests copper cables for crosstalk only", "It stores fibre routes in a database", "It measures the speed of a laptop's network card in the whole office", "It sends light pulses and reads the reflections to map a fibre"]
+    answer: 3
+    explanation: "An optical time-domain reflectometer sends pulses along a fibre and reads the reflections to find events. Copper crosstalk and laptop cards are other tests."
+  - id: otdr-testing-b2
+    level: beginner
+    text: "What does an OTDR trace show on the screen?"
+    options: ["Distance along the fibre, with losses at each event", "A photo of the cable's jacket", "The IP addresses of every router on the link", "The weather forecast for the cable route"]
+    answer: 0
+    explanation: "The trace plots light level against distance, so each joint, bend or break appears as a step or spike. Photos, addresses and weather are not part of it."
+  - id: otdr-testing-b3
+    level: beginner
+    text: "Why is an OTDR useful for finding a break?"
+    options: ["It stops the light from flowing to the far end", "It shows where the signal stops, so crews dig in the right place", "It reroutes the light through a second fibre by itself, every time", "It repairs the break from the office"]
+    answer: 1
+    explanation: "The trace shows where the light stops, which gives the distance to the fault. An OTDR does not repair a break or reroute light."
+  - id: otdr-testing-i1
+    level: intermediate
+    text: "A trace shows a sharp spike at 4.2 km, followed by a drop. What does a spike usually mean?"
+    options: ["A slow connection to the far end", "The fibre is too long for any switch", "A reflective event such as a connector or a break", "A normal fibre section with no events, and a slow far end"]
+    answer: 2
+    explanation: "Sharp reflections come from connectors and some breaks, so the spike marks a reflective event. A normal section shows a gentle slope without spikes."
+  - id: otdr-testing-i2
+    level: intermediate
+    text: "Why do crews test a new fibre route from both ends?"
+    options: ["So the cable cost is halved", "So the trace is shorter on each side", "So the light is sent in two colours, which helps the reading of the trace", "So each event is checked from both ends for accurate loss"]
+    answer: 3
+    explanation: "Testing both ways and averaging gives a truer loss for each joint, since fibre differences can make one direction read high or low. The other options do not describe the reason."
+  - id: otdr-testing-i3
+    level: intermediate
+    text: "A trace shows a steady loss along the fibre, with no spikes. What is the likely cause?"
+    options: ["Normal attenuation along the fibre length", "A broken connector at the first joint of the link", "The OTDR has set the wrong date", "A missing IP address on the switch"]
+    answer: 0
+    explanation: "Steady loss over distance is ordinary attenuation, while spikes and steps mark single events. A connector fault would show as a local event, and a wrong date would not show at all."
+  - id: otdr-testing-a1
+    level: advanced
+    text: "Why might an OTDR show a dead zone just after a strong connector reflection?"
+    options: ["The fibre is too short for the instrument", "The reflection saturates the detector for a short time", "The connector is made of copper", "The pulse is delayed by the ambient temperature of the room"]
+    answer: 1
+    explanation: "A strong reflection can overload the detector, hiding events in the short distance after it. The connector material, fibre length and temperature are not the reason."
+  - id: otdr-testing-a2
+    level: advanced
+    text: "Why choose a short pulse rather than a long one when searching for a close fault?"
+    options: ["Short pulses cost less to generate in every case and every model", "Long pulses cannot reach the far end", "Short pulses give better spatial resolution, but reach less far", "Short pulses remove all reflections from the trace"]
+    answer: 2
+    explanation: "Short pulses separate close events more clearly, but they carry less energy and reach less far. Long pulses do the reverse."
+  - id: otdr-testing-a3
+    level: advanced
+    text: "What is the trade-off between OTDR range and event resolution?"
+    options: ["A wider range always gives sharper events, with better detail everywhere", "Resolution has no link with range at all", "A longer range needs a copper cable first", "Longer range usually means coarser resolution, so close events merge"]
+    answer: 3
+    explanation: "Longer pulses travel further but blur close events together. The right setting depends on whether the job is a long survey or finding a nearby fault."

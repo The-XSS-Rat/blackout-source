@@ -1,0 +1,56 @@
+concept: topology-discovery
+questions:
+  - id: topology-discovery-b1
+    level: beginner
+    text: "What does topology discovery produce?"
+    options: ["A list of users and their favourite websites", "A new IP address for every device", "A map of how devices connect to each other", "A measure of the speed of each cable"]
+    answer: 2
+    explanation: "Topology discovery finds the devices and their links, so the map matches the live network. Addresses, cable speeds and web habits are different things."
+  - id: topology-discovery-b2
+    level: beginner
+    text: "What does LLDP let a device do?"
+    options: ["Announce itself to directly connected neighbours", "Send mail to every device on the network", "Give each neighbour a new host name", "Measure the length and the colour of each cable in the rack"]
+    answer: 0
+    explanation: "LLDP sends short frames to the device on the other end of each link, so the neighbour learns its name and port. It does not reach past the next hop, and it does not measure cable length."
+  - id: topology-discovery-b3
+    level: beginner
+    text: "Why is it useful to compare several sources when mapping a network?"
+    options: ["Each source shows the same view, so the work is shorter", "A single source is always wrong, so none can be used", "Comparing sources removes the need to check any device", "Several sources give a fuller picture than one"]
+    answer: 3
+    explanation: "Each method sees a different part of the network, such as neighbours or routing tables, so together they fill gaps. A single source can miss links, and no method removes the need to check devices."
+  - id: topology-discovery-i1
+    level: intermediate
+    text: "A map is missing a switch link, yet the switch has a neighbour on that port. What might explain the gap?"
+    options: ["The neighbour's host name is long", "The neighbour does not send LLDP on that port", "The map tool uses a different font", "The map has too many colours and too many labels"]
+    answer: 1
+    explanation: "Discovery only sees what neighbours announce, so a neighbour that sends nothing leaves a gap. Font, name length and colour scheme do not hide a link from discovery."
+  - id: topology-discovery-i2
+    level: intermediate
+    text: "A new switch is added, but the topology map does not show it. What is the best first step?"
+    options: ["Print the map and draw the switch by hand", "Confirm the switch sends discovery messages, then rerun the scan", "Delete all the other devices from the map", "Wait a whole year for the map to update itself without any action from staff"]
+    answer: 1
+    explanation: "A scan can only find a device that announces itself, so check that first and then rerun the scan. Drawing by hand or deleting data hides the fault."
+  - id: topology-discovery-i3
+    level: intermediate
+    text: "Why do cabling records and live discovery disagree after a change?"
+    options: ["Discovery is never accurate", "Cabling records always contain the answer", "The records are often out of date", "Live devices refuse to report anything"]
+    answer: 2
+    explanation: "Paper or spreadsheet records are only as good as their last update, so the live view shows what is really connected. The other options are wrong, since live discovery is useful and records are not always right."
+  - id: topology-discovery-a1
+    level: advanced
+    text: "Why might a topology map built from one neighbour protocol miss parts of a network?"
+    options: ["Neighbour protocols see only directly connected devices", "Every protocol reaches the whole network at once", "Maps never include switches, only routers and their links", "Protocols can only read cable colours"]
+    answer: 0
+    explanation: "Neighbour messages stop at the next hop, so anything further away is invisible to them. The other options are false claims about how discovery works."
+  - id: topology-discovery-a2
+    level: advanced
+    text: "A team wants one trusted map for a large site. Which design gives the best result?"
+    options: ["A map made once, printed and never checked again, kept in a drawer for years and years", "A map drawn by hand from memory each year", "A map taken from one router's table only", "A map built from several sources and checked against the live network regularly"]
+    answer: 3
+    explanation: "Several sources, checked against the live network, catch gaps and stale records. One-off or single-source maps go out of date or miss parts of the site."
+  - id: topology-discovery-a3
+    level: advanced
+    text: "Why do discovery messages usually stay on one link rather than crossing routers?"
+    options: ["Routers are unable to forward any frames of any kind at all today", "The messages are link-local, so routers do not pass them on", "The messages carry the router's full routing table", "Discovery needs a different IP address for each router"]
+    answer: 1
+    explanation: "Neighbour messages are link-local and are not forwarded, so they describe only the next hop. The other options are not the reason."

@@ -1,0 +1,56 @@
+concept: subnetting
+questions:
+  - id: subnetting-b1
+    level: beginner
+    text: "What does a subnet mask do?"
+    options: ["It splits an IP address into a network part and a host part", "It sets the speed of the network interface card", "It gives the router its wireless channel", "It stores the DNS names for each host on the local network and in the cloud"]
+    answer: 0
+    explanation: "The mask marks which bits of the address identify the network and which identify hosts. The other options describe speed, channel or name storage, none of which the mask controls."
+  - id: subnetting-b2
+    level: beginner
+    text: "How many usable host addresses does a /26 subnet have?"
+    options: ["30", "64", "62", "126"]
+    answer: 2
+    explanation: "A /26 has 64 addresses in total, and two are reserved for the network and broadcast, leaving 62. The figure of 64 is the total, which is the tempting wrong answer."
+  - id: subnetting-b3
+    level: beginner
+    text: "Why must subnets not overlap?"
+    options: ["Overlap makes cables run faster than the standard, which is why it is allowed", "A router cannot tell which network a packet belongs to", "Overlap turns every host into a router", "Overlap stops the network from using DHCP"]
+    answer: 1
+    explanation: "Two equal ranges give the router no clear rule for where a packet should go. The other options describe effects that overlapping ranges do not cause."
+  - id: subnetting-i1
+    level: intermediate
+    text: "A host has a mask that is too short. It tries to reach a remote server by ARP. Why?"
+    options: ["It has no gateway set for its own subnet, so it cannot send anything to any host", "Its DNS server is switched off at the time", "The server's cable is the wrong colour", "It thinks the server is on its own subnet, so it looks for it locally"]
+    answer: 3
+    explanation: "A mask that is too short makes remote addresses look local, so the host ARPs instead of sending to the gateway. The other options describe faults that do not explain an ARP for a remote address."
+  - id: subnetting-i2
+    level: intermediate
+    text: "How do you check a planned address plan for overlap?"
+    options: ["List each subnet's start and end addresses and compare the ranges", "Ping every address in the building once a week and log each reply in a spreadsheet", "Count the number of switches in the office", "Ask each user which address they like best"]
+    answer: 0
+    explanation: "Comparing the start and end of each range shows any shared addresses before they are assigned. The other options measure things that do not reveal overlap."
+  - id: subnetting-i3
+    level: intermediate
+    text: "A /24 is split into four equal subnets. What is the new prefix?"
+    options: ["/25", "/26", "/27", "/28"]
+    answer: 1
+    explanation: "Each extra bit doubles the number of subnets, so four subnets need two more bits, giving /26. The /25 option gives only two equal halves."
+  - id: subnetting-a1
+    level: advanced
+    text: "Why is a /30 used on point-to-point links?"
+    options: ["It gives 30 usable hosts, one for each port on the switch and each router in the rack", "It makes the link faster than a /24 does", "It gives exactly two usable addresses, one for each end of the link", "It lets the link carry broadcasts to every device"]
+    answer: 2
+    explanation: "A /30 has four addresses, two of which are usable, which suits a link with two ends. The 30 hosts option is a /27 figure, a tempting slip."
+  - id: subnetting-a2
+    level: advanced
+    text: "What is the trade-off of a large subnet like a /16?"
+    options: ["It has fewer hosts than a /24 and so is easier to manage on every switch in the building", "It removes the need for any routing between its hosts", "It stops broadcast traffic from reaching any host", "More hosts per subnet, but a larger broadcast domain and slower troubleshooting"]
+    answer: 3
+    explanation: "A /16 holds many more hosts, but all of them share one broadcast domain, which can slow the network and complicate faults. The other options reverse or deny that trade-off."
+  - id: subnetting-a3
+    level: advanced
+    text: "Why plan address ranges with growth in mind?"
+    options: ["Resizing later means renumbering hosts and fixing old routes", "Ranges that grow automatically never need any planning, and never need any renumbering either", "Growth makes the subnet mask change itself on every host", "Planning for growth stops all traffic from crossing routers"]
+    answer: 0
+    explanation: "Changing a range later forces renumbering and route updates across the network. The other options describe automatic growth or effects that planning does not produce."

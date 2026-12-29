@@ -1,0 +1,56 @@
+concept: fibre-splicing
+questions:
+  - id: fibre-splicing-b1
+    level: beginner
+    text: "What does splicing a fibre cable mean?"
+    options: ["Cutting a fibre into two shorter lengths so that it can be stored more easily", "Joining two fibre ends so that light passes through them with little loss", "Painting the fibre a new colour so that the route is easy to trace", "Plugging a fibre into a switch port with a connector and a latch on each end"]
+    answer: 1
+    explanation: "A splice joins two fibre ends permanently, so light continues across the join. A plug connector is a removable joint, which is a different job."
+  - id: fibre-splicing-b2
+    level: beginner
+    text: "Which splice type joins glass to glass by melting the two ends together?"
+    options: ["A mechanical splice, which clamps two ends together inside a small sleeve", "A plug connection, which uses a latch on each end to hold the two ends", "A patch cord, which joins two switches on the same rack for daily use", "A fusion splice, which melts the two glass ends into one continuous fibre"]
+    answer: 3
+    explanation: "Fusion splicing heats the two glass ends so they fuse into one continuous fibre. Mechanical splices clamp the ends and plugs latch, so neither melts the glass."
+  - id: fibre-splicing-b3
+    level: beginner
+    text: "Why bring a cut fibre back into service with a splice?"
+    options: ["It restores the light path without swapping the whole cable run out", "It doubles the speed of the link in both directions for every user", "It removes the need for any end equipment on the link after the repair", "It makes the cable waterproof for the rest of its working life in the duct"]
+    answer: 0
+    explanation: "A splice repairs the break so the existing cable can be used again. The other options promise speed, equipment or waterproofing changes that a splice does not bring."
+  - id: fibre-splicing-i1
+    level: intermediate
+    text: "A fibre has been cut in a duct. Which step comes first to repair the link?"
+    options: ["Pull the whole cable out and order a new one before running any test on it", "Join the cut ends with tape and restart the link to see if it comes up", "Locate the break with a test, then prepare and fuse the two ends together", "Bridge the gap with a copper cable and wait for the link to come up again"]
+    answer: 2
+    explanation: "Finding the break first shows where to cut back and splice, so the repair is quick and correct. Replacing the whole cable or bridging the gap with copper skips that step and gives poor results."
+  - id: fibre-splicing-i2
+    level: intermediate
+    text: "What loss can a good fusion splice usually achieve?"
+    options: ["Usually less than 0.1 dB, much less than the loss of a plug connection", "Usually more than 3 dB, which is why splices are rarely used in practice", "Usually about 10 dB, so splices are always replaced rather than kept", "Zero loss, because the glass is merged so completely that no light is lost"]
+    answer: 0
+    explanation: "A well made fusion splice loses very little light, far less than a plug connection. The other options give losses far too high for a good splice or claim zero loss, which is not possible."
+  - id: fibre-splicing-i3
+    level: intermediate
+    text: "Why is a fusion splice preferred over a mechanical one for a lasting repair?"
+    options: ["It needs no preparation of the glass ends, so the repair is quicker in the field", "It works on copper cable only, so it is cheaper for every repair on site", "It lets the same sleeve be reused on the next repair without a new part", "It gives lower loss and a more stable joint, at the cost of a splicer and power"]
+    answer: 3
+    explanation: "A fusion joint has lower loss and holds up well over time, which suits a lasting repair. The other options describe preparation, cable types or reuse that are wrong for fusion splicing."
+  - id: fibre-splicing-a1
+    level: advanced
+    text: "What is the main trade-off between a fusion splice and a mechanical splice?"
+    options: ["Fusion is cheaper per joint but gives higher loss on every joint it makes in the field", "Fusion needs costly kit and power, while mechanical needs no power but loses more", "Mechanical needs a splicer that heats the glass, which makes each joint slower", "Fusion works only in dry air, while mechanical works in any weather at all"]
+    answer: 1
+    explanation: "Fusion gives lower loss but needs costly equipment and power, while mechanical joints are simple but lose more light. The other options reverse the costs or invent weather limits that do not apply here."
+  - id: fibre-splicing-a2
+    level: advanced
+    text: "Why is cleaning the glass ends important before a splice?"
+    options: ["Clean ends make the cable colour code easier to read for later repairs in the duct", "Clean ends make the cable more flexible so it can be pulled into the duct", "Dust or grease on the glass ends adds loss and can weaken the joint itself", "Clean ends let the splicer record the date and time inside the finished joint"]
+    answer: 2
+    explanation: "Contamination on the glass scatters light and can weaken the fusion, so cleaning is part of a sound joint. The other options describe benefits that cleaning does not give to the joint itself."
+  - id: fibre-splicing-a3
+    level: advanced
+    text: "Why do technicians test a splice with an optical loss tester?"
+    options: ["To check the glass for cracks that can only be seen by looking at it with a torch", "To set the speed of the link so that it matches the joint quality", "To load the vendor's firmware into the splicer before the next job starts", "To measure the loss across the joint and confirm it meets the link budget"]
+    answer: 3
+    explanation: "A loss test confirms the light that gets through the joint is within the budget for the link. The other options describe tasks that a loss tester does not do."

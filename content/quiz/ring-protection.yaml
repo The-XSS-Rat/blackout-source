@@ -1,0 +1,56 @@
+concept: ring-protection
+questions:
+  - id: ring-protection-b1
+    level: beginner
+    text: "What is a ring network?"
+    options: ["Devices joined in a line, each to the next, with no link at the two ends on the site", "Devices all joined to one central hub with no backup path for traffic", "Devices joined in a closed loop, so each has two ways to reach its neighbours", "Devices that each have one private link to a cloud server on the internet"]
+    answer: 2
+    explanation: "A ring gives each device two paths, so one break does not isolate a device. A line, a single hub and private links are other layouts."
+  - id: ring-protection-b2
+    level: beginner
+    text: "Why does a ring need protection?"
+    options: ["A closed loop of switches can form a broadcast loop that floods the whole ring", "Rings use too much copper for a site to afford on a normal budget", "Rings can only carry data at half of the speed of the link they run on", "Rings must use fibre in every link of the ring to work at all on the whole site building"]
+    answer: 0
+    explanation: "Without blocking, frames circle the ring and flood it, so one link must stay closed. Copper use, speed and cable type are not the reason for protection."
+  - id: ring-protection-b3
+    level: beginner
+    text: "In ring protection, what is the job of the closed link?"
+    options: ["To carry more traffic than any other link in the ring at all times", "To stop traffic looping round the ring while the ring is still whole", "To send power to each switch in the ring over the same cable run", "To hold the management IP address of the whole ring in one place"]
+    answer: 1
+    explanation: "Keeping one link blocked breaks the loop, and the protection switch opens it when a break appears. Traffic load, power and management addresses are not its job."
+  - id: ring-protection-i1
+    level: intermediate
+    text: "A cable in a ring is cut. What should happen when ring protection is in place?"
+    options: ["All devices on the ring lose power at the same time for a while", "The ring stays closed and each device loses its own address on the network", "The loop stays broken for good until an engineer visits the site in person", "The blocked link opens, and traffic takes the other way round the ring"]
+    answer: 3
+    explanation: "The protection switch unblocks the standby link, so traffic reaches each device by the other path. Power loss, address loss and a permanent break do not follow from a working ring."
+  - id: ring-protection-i2
+    level: intermediate
+    text: "Why is a protected ring often preferred over a simple line for a site?"
+    options: ["A line cannot carry any data at all between the devices on it", "A break in a line cuts off devices past it, but a ring can send traffic the other way", "A ring needs no switches at all, so it is cheaper to run on the site and in the office block", "A line uses more copper than a ring does for the same set of sites"]
+    answer: 1
+    explanation: "A break in a line cuts off everything beyond it, but a ring can send traffic the other way round. Rings still need switches, and lines do carry data."
+  - id: ring-protection-i3
+    level: intermediate
+    text: "After a fibre break, a ring takes too long to recover. What is the best check?"
+    options: ["Whether the protection switching time is set to the design target", "Whether the switches have matching colour labels on their ports", "Whether the ring uses more than one VLAN name in its configuration file", "Whether the fibre cable is longer than the copper cables nearby in the duct"]
+    answer: 0
+    explanation: "Protection switching time depends on configuration, so compare it with the design target. Labels, VLAN names and cable length do not cause slow switching."
+  - id: ring-protection-a1
+    level: advanced
+    text: "What is the trade-off of a protected ring compared with a mesh?"
+    options: ["Rings use more cables than a mesh does but have no failover at all", "Meshes cannot reroute, so rings are the only option for failover on a site in practice", "Rings use fewer links, but two breaks can split the ring into separate pieces", "Meshes need only one switch for each building on the site to keep it running"]
+    answer: 2
+    explanation: "A ring needs fewer links than a mesh, but two breaks can cut it into pieces. Meshes do reroute, and they need more links rather than fewer switches."
+  - id: ring-protection-a2
+    level: advanced
+    text: "Why do engineers test ring protection by pulling a link on purpose?"
+    options: ["To confirm that the cable is the right colour for the ring standard in use, and its jacket type", "To measure how many packets the switch can count in a single second", "To fill the ring with extra traffic so that the bill for the site goes up", "To check that the switchover happens within the design time, with the expected disruption"]
+    answer: 3
+    explanation: "A planned break shows how long the switchover really takes and what users notice. Colour, packet counts and bills are not the aims of the test."
+  - id: ring-protection-a3
+    level: advanced
+    text: "Why must every node on a protected ring run the same protection settings?"
+    options: ["So that each node shows the same colour light on its front panel to staff", "So each node reacts the same way to a break, and the ring does not split apart", "So that the ring can carry twice as much traffic overall as a single node can", "So the ring can skip the blocked link during the night when traffic is low"]
+    answer: 1
+    explanation: "Mismatched settings lead to nodes that disagree about which link should be open. Lights, capacity and night schedules have nothing to do with it."

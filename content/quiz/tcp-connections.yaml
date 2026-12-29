@@ -1,0 +1,56 @@
+concept: tcp-connections
+questions:
+  - id: tcp-connections-b1
+    level: beginner
+    text: "What does TCP give an application that IP alone does not?"
+    options: ["A fixed address for every device on the link", "The name of the website behind an address", "Ordered, reliable delivery of a byte stream", "The speed of the physical cable"]
+    answer: 2
+    explanation: "IP delivers packets on a best-effort basis, so TCP adds ordering, acknowledgements and retransmission on top. Naming websites is the job of DNS, and cable speed belongs to the physical layer."
+  - id: tcp-connections-b2
+    level: beginner
+    text: "How many messages make up the usual TCP connection setup?"
+    options: ["Three: SYN, SYN-ACK and ACK", "One: a single request from the client", "Two: a request and a reply", "Four: SYN, ACK, FIN and RST"]
+    answer: 0
+    explanation: "The client sends SYN, the server answers with SYN-ACK, and the client returns ACK. That is the three-way handshake, while FIN and RST are used to end connections, not to set them up."
+  - id: tcp-connections-b3
+    level: beginner
+    text: "What does the acknowledgement number in a TCP segment tell the other side?"
+    options: ["That the sender wants to close the connection", "That the sender has run out of memory for its buffers", "That the route to the host has changed", "That the sender has received data up to a given byte"]
+    answer: 3
+    explanation: "The acknowledgement number shows how much data has arrived in order, so the sender knows what to send again if needed. Closing uses FIN, and route changes belong to routing rather than TCP."
+  - id: tcp-connections-i1
+    level: intermediate
+    text: "A client sends a SYN and gets a reset packet straight back. What does that usually mean?"
+    options: ["The server is busy and will answer in a minute", "Nothing is listening on that port", "The client's cable is too long", "The reply packets are too large"]
+    answer: 1
+    explanation: "A reset in reply to a SYN usually means the host received the packet but has no service on that port. A busy server would normally let the handshake wait or time out rather than reset at once."
+  - id: tcp-connections-i2
+    level: intermediate
+    text: "A web server is up, but many clients see connections hang until they time out. Which check is the best first step?"
+    options: ["Changing the colour of the web page", "Replacing every cable in the building", "Checking whether the handshake completes from a client", "Renaming the server's host name and its web page title"]
+    answer: 2
+    explanation: "A quick test of the handshake shows whether connections open at all, which separates a network fault from an application fault. The other steps change things that do not affect the handshake."
+  - id: tcp-connections-i3
+    level: intermediate
+    text: "Why does TCP send a segment again?"
+    options: ["No acknowledgement arrived for it in time", "The sender wants a faster link speed on its interface", "The receiver asked for a new IP address", "The segment carried a web page title"]
+    answer: 0
+    explanation: "If an acknowledgement does not arrive in time, the sender assumes the segment was lost and sends it again. The other options are not reasons for TCP to resend data."
+  - id: tcp-connections-a1
+    level: advanced
+    text: "Why does TCP use a window rather than sending one segment and waiting for each reply?"
+    options: ["TCP windows cannot hold more than one segment", "It keeps several segments in flight so the link is used well", "It stops all acknowledgements to save bandwidth", "It makes the receiver wait for each packet before it sends any reply"]
+    answer: 1
+    explanation: "A window lets the sender keep several unacknowledged segments on the path, which fills the link. Waiting after every segment wastes capacity, so the other options are wrong."
+  - id: tcp-connections-a2
+    level: advanced
+    text: "Why does a new TCP connection start slowly and then speed up?"
+    options: ["The client asks the server for a bigger window", "IP needs time to fill its routing tables with every known path", "The cable warms up and carries more data", "Slow start probes the path before it sends at full rate"]
+    answer: 3
+    explanation: "Slow start grows the sending rate step by step, so the sender finds the path capacity without flooding it. The other options do not describe how TCP behaves."
+  - id: tcp-connections-a3
+    level: advanced
+    text: "Why might a reset arrive in the middle of a data transfer?"
+    options: ["A device on the path or an endpoint closed the connection hard", "The client has reached a limit on its daily traffic", "The connection has used too many acknowledgements", "The window size has grown too large for the link and the buffers to hold"]
+    answer: 0
+    explanation: "A reset ends a connection at once, with no closing exchange, and an endpoint or a device on the path may send one. The other options are not reasons for a reset."

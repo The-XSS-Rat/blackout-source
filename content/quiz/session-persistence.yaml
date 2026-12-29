@@ -1,0 +1,56 @@
+concept: session-persistence
+questions:
+  - id: session-persistence-b1
+    level: beginner
+    text: "What is session persistence on a load balancer?"
+    options: ["Keeping a server powered on for the whole week, even when it has no traffic at all", "Saving every user's photos in a shared folder", "Sending the same client to the same server for the length of a session", "Copying a web page onto every server in the farm"]
+    answer: 2
+    explanation: "Session persistence, also called stickiness, keeps one client on one server while its session lasts. The other options describe power use, file storage or content copying, none of which is persistence."
+  - id: session-persistence-b2
+    level: beginner
+    text: "Why do users sometimes get logged out after a load balancer change?"
+    options: ["Their browser runs out of disk space", "The load balancer deletes the DNS records for every site it serves overnight", "The office switch has been upgraded", "The next request reaches a server that does not hold their session"]
+    answer: 3
+    explanation: "Session data lives in the memory of one server, so a new server does not know the user. The other options are unrelated to where session data is kept."
+  - id: session-persistence-b3
+    level: beginner
+    text: "What is one way to avoid needing sticky sessions?"
+    options: ["Keep session data in a shared store that every server can read", "Put every session on a single laptop in the office", "Turn off the load balancer and send all traffic to one server in the same rack", "Give each user a new session on every page"]
+    answer: 0
+    explanation: "A shared store lets any server pick up the session, so stickiness is no longer needed. The other options either move the problem or cause the session to be lost."
+  - id: session-persistence-i1
+    level: intermediate
+    text: "Users lose their carts when they hit a different web server. What is the most likely fix?"
+    options: ["Add more printers to the office floor, one for each of the upstairs and downstairs rooms", "Move session data to a shared store all servers can reach", "Make the carts larger so they last longer", "Switch off the load balancer's health checks"]
+    answer: 1
+    explanation: "A shared store means every server can read the cart, so a change of server no longer loses it. The other options do not change where the session data lives."
+  - id: session-persistence-i2
+    level: intermediate
+    text: "A load balancer uses cookie-based stickiness. What does it do?"
+    options: ["It deletes the cookie after every request and then asks the user to sign in again", "It sends each user to a random server every time", "It sets a cookie that names the server the client should keep using", "It stores the whole web page inside the cookie"]
+    answer: 2
+    explanation: "The balancer adds a cookie that records the chosen server, and later requests follow it. The other options describe a random choice or cookie handling that stickiness does not use."
+  - id: session-persistence-i3
+    level: intermediate
+    text: "Stickiness is on, but one server gets far more load than the rest. Why?"
+    options: ["Long-lived clients stay on their first server, so load is uneven", "The load balancer sends all traffic to the slowest server it can find in the rack", "The other servers have been switched off by the balancer", "Stickiness makes each server share its load with the rest"]
+    answer: 0
+    explanation: "Clients that stay on one server keep loading it, especially if they are busy or long-lived. The other options claim the balancer targets slow servers or shares load, which stickiness does not do."
+  - id: session-persistence-a1
+    level: advanced
+    text: "Why can sticky sessions hurt during a server failure?"
+    options: ["They make the failed server restart faster than normal", "They stop the balancer from detecting that any server is down", "They move the failed server's clients to a new server without a reset and without any delay", "Clients pinned to the failed server lose their session until they are moved"]
+    answer: 3
+    explanation: "Pinned clients lose their session data with the server, so they must start again or sign in. The other options claim faster restarts or seamless moves, which sticky sessions do not give."
+  - id: session-persistence-a2
+    level: advanced
+    text: "What is the main trade-off of a shared session store?"
+    options: ["It removes the need for any server to have memory at all, including the cache and the disks", "It adds a network hop and a dependency that must itself be highly available", "It makes sessions expire at once after every request", "It stops the load balancer from spreading traffic"]
+    answer: 1
+    explanation: "The shared store is an extra network call and a component that must stay up. The other options describe effects the store does not have."
+  - id: session-persistence-a3
+    level: advanced
+    text: "When is stickiness still a reasonable choice?"
+    options: ["When the app keeps no state at all and never needs a session for any user", "When every server is identical and holds no data at all", "When session state is large and costly to share, and a reset is tolerable", "When the load balancer has only one server behind it"]
+    answer: 2
+    explanation: "Where moving large session state is expensive, pinning clients to a server can be a sensible design. The other options describe cases in which no session needs to be pinned."

@@ -1,0 +1,56 @@
+concept: bandwidth-planning
+questions:
+  - id: bandwidth-planning-b1
+    level: beginner
+    text: "What is the capacity of a link?"
+    options: ["The average traffic it carried over the last month of use", "The most traffic it can carry in any given period of time", "The number of users who can connect to it at the same time", "The distance over which the signal can travel without repeaters"]
+    answer: 1
+    explanation: "Capacity is the maximum a link can carry over a period. Averages, user counts and reach are useful measures, but they are not capacity."
+  - id: bandwidth-planning-b2
+    level: beginner
+    text: "Why are links planned for busy-hour traffic rather than average traffic?"
+    options: ["Users notice the busiest minutes, when delays and drops occur", "Averages are impossible to measure accurately on modern links", "The cost of cable is tied only to the busiest hour of the day", "Averages change only once a year, so they are not useful"]
+    answer: 0
+    explanation: "Delay and drops show up in the busiest minutes, which is when users complain. Averages can be measured, and cable cost does not depend on the busiest hour."
+  - id: bandwidth-planning-b3
+    level: beginner
+    text: "What is a sensible first step when planning a link upgrade?"
+    options: ["Buy the fastest link on the market for every site at once", "Wait until users complain before measuring any traffic at all", "Measure normal and peak use over several weeks before deciding", "Double the link speed without checking the current traffic first"]
+    answer: 2
+    explanation: "Several weeks of normal and peak data show the real trend and the busy hours. Buying blind, waiting for complaints or doubling speed without data wastes money or misses the cause."
+  - id: bandwidth-planning-i1
+    level: intermediate
+    text: "A 1 Gbps link averages 400 Mbps but peaks at 950 Mbps at 9 am each day, and users complain. What does this point to?"
+    options: ["The average is low enough that the link is fine for everyday use", "The link is the wrong type for this kind of office traffic at all", "The users are running an old browser that wastes the spare capacity", "Peak use leaves little headroom, so an upgrade or shaping is due"]
+    answer: 3
+    explanation: "Peaks near capacity cause the delay users feel, even when the average looks fine. The link type and browser versions are not the issue here."
+  - id: bandwidth-planning-i2
+    level: intermediate
+    text: "Traffic grows 20 per cent a year, and a link is at 70 per cent of capacity now. When should the upgrade be ordered?"
+    options: ["Order now, since lead times and growth will reach the limit soon", "Wait until the link is at full capacity before placing any order", "Order after the next budget cycle ends in the new year ahead", "Never order, because the average use stays under half the link"]
+    answer: 0
+    explanation: "At 20 per cent growth, 70 per cent use reaches the limit within about two years, and orders take time to arrive. Waiting for full capacity causes outages, and averages do not show the peak."
+  - id: bandwidth-planning-i3
+    level: intermediate
+    text: "Why does a planning model need a headroom margin?"
+    options: ["So that the link is never used by anyone at all", "So bursts and failures can be carried without drops", "So that the link can be billed at a higher monthly rate", "So that monitoring tools do not need to collect any data"]
+    answer: 1
+    explanation: "Headroom absorbs bursts and the extra load when a parallel path fails. Nobody should aim to leave a link unused, and billing and monitoring are separate topics."
+  - id: bandwidth-planning-a1
+    level: advanced
+    text: "A campus expects three times normal traffic for one day of an event. What is the most sensible plan?"
+    options: ["Buy permanent capacity for three times normal, which sits idle", "Ignore the event, since one day cannot matter to the network", "Cut all services to protect the baseline traffic during the event", "Plan temporary capacity or queueing for the peak, and test first"]
+    answer: 3
+    explanation: "A short, known peak suits temporary capacity or queueing, checked by a test first. Permanent capacity sits idle, and ignoring the event or cutting services causes problems."
+  - id: bandwidth-planning-a2
+    level: advanced
+    text: "Which trade-off comes with planning for the busiest hour alone?"
+    options: ["Capacity sits idle most of the time, which costs money each year", "Average use rises so high that the link stops working at all", "Users see more errors because the plan is too small for them", "Routing protocols stop choosing the best path during busy hours"]
+    answer: 0
+    explanation: "Sizing for the peak leaves capacity idle most of the day, which costs money. The plan does not raise average use, and busy hours do not stop routing protocols choosing paths."
+  - id: bandwidth-planning-a3
+    level: advanced
+    text: "Why is a high percentile of traffic often used in planning, not just the maximum?"
+    options: ["Maximum values are never recorded by most modern network devices", "Percentiles make the link faster by compressing the data it carries", "One spike can set the maximum, so a high percentile is steadier", "The maximum is always lower than the percentile in real traffic data"]
+    answer: 2
+    explanation: "A single spike can set the maximum, while a high percentile ignores the rarest bursts and gives a steadier target. Percentiles do not change link speed, and maxima are recorded by most devices."

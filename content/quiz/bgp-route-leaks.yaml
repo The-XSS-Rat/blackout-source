@@ -1,0 +1,56 @@
+concept: bgp-route-leaks
+questions:
+  - id: bgp-route-leaks-b1
+    level: beginner
+    text: "What is a BGP route leak?"
+    options: ["A router that stops announcing its routes on purpose to its peers", "A fault that drops every packet on a fibre link between sites", "A network that announces routes it should not pass on to others", "A memory error inside a router's routing table during a reload"]
+    answer: 2
+    explanation: "A route leak is a network passing on routes learned from one neighbour to another, against its policy. A deliberate stop, a dropped link or a memory fault are different problems."
+  - id: bgp-route-leaks-b2
+    level: beginner
+    text: "Why do operators filter what they accept from customers?"
+    options: ["So a mistake in one customer cannot pull traffic onto a wrong path", "So customers can keep private ranges visible on the public internet", "So the customer's routers do not need any configuration at all", "So every route is accepted and kept without any review at all"]
+    answer: 0
+    explanation: "Filtering limits what a customer can announce, so one error does not redirect traffic across the internet. Visible private ranges, no configuration and unreviewed routes are the opposite of good practice."
+  - id: bgp-route-leaks-b3
+    level: beginner
+    text: "What does a prefix list do in routing?"
+    options: ["It lists the names of every host that sits on a given network", "It matches the prefixes allowed in or out of a peering session", "It stores the DNS records for each customer in one shared zone file on disk", "It shows the order of the cables in each rack and patch panel"]
+    answer: 1
+    explanation: "A prefix list is a set of network prefixes used to permit or deny routes on a session. Host names, DNS records and cable order are unrelated."
+  - id: bgp-route-leaks-i1
+    level: intermediate
+    text: "A peer sends your network a huge number of routes that are not theirs. What is the best immediate action?"
+    options: ["Accept all the routes and let traffic sort itself out over time", "Turn off the BGP sessions with every peer for a week while testing", "Remove your own routes from the global table so they stop leaking", "Apply a prefix limit and filter the peer to the routes they send"]
+    answer: 3
+    explanation: "A prefix limit and filter stop the flood at once and keep only the routes the peer should send. Accepting everything or cutting every session causes wider harm, and removing your own routes does not stop the peer's leak."
+  - id: bgp-route-leaks-i2
+    level: intermediate
+    text: "Which check best catches an accidental leak before it spreads?"
+    options: ["Compare routes sent to each peer with the intended announcement list", "Count the number of ports on each border router in the rack and aisle", "Check the uptime of each border router over the last year", "Read the DNS time to live on the customer's public website"]
+    answer: 0
+    explanation: "Comparing what is sent to each peer against the intended list catches extra routes before they leave. Port counts, uptime and DNS settings do not show what is announced."
+  - id: bgp-route-leaks-i3
+    level: intermediate
+    text: "Why are maximum prefix limits used on a peering session?"
+    options: ["To make the peer pay for each route that it sends each month", "To stop the session from ever carrying any IPv6 addresses at all", "To cap damage when a peer suddenly sends far too many routes", "To give the peer a faster link by reserving more bandwidth"]
+    answer: 2
+    explanation: "A maximum prefix limit shuts a session down or raises an alert when routes exceed an expected count, which limits harm from a sudden flood. It does not bill the peer, block IPv6 or change bandwidth."
+  - id: bgp-route-leaks-a1
+    level: advanced
+    text: "Why can a leak of a small customer's routes harm distant networks?"
+    options: ["Small customers never announce routes that are visible outside their site", "Others may prefer those routes, pulling traffic down an unintended path", "The routes are too small for any router to store in its table", "Large networks ignore routes from small customers entirely by default"]
+    answer: 1
+    explanation: "If another network prefers the leaked routes, its traffic is pulled down the wrong path. Small routes still get stored, and large networks do not ignore them by default."
+  - id: bgp-route-leaks-a2
+    level: advanced
+    text: "Why is a route leak a bigger risk when a network carries transit for others?"
+    options: ["Transit networks never use BGP for their own routes at all", "Transit traffic is always sent without any routing policy in place", "Fewer prefixes means a smaller table and therefore fewer checks", "A leak there can move the traffic of many other networks at once"]
+    answer: 3
+    explanation: "A transit network carries traffic for many others, so a leak can redirect all of their flows. Transit networks do use BGP and policy, and they hold many prefixes, not few."
+  - id: bgp-route-leaks-a3
+    level: advanced
+    text: "Which design habit most reduces the spread of a leak?"
+    options: ["Strict import and export policy on every peer, with prefix limits", "Accepting every route so that routers never have to discard any", "Using the same AS number for all customers and peers in the network", "Turning off route summaries so every prefix stays visible everywhere"]
+    answer: 0
+    explanation: "Strict import and export policy with prefix limits keeps each peer to the routes it should send and receive. Accepting everything, shared AS numbers and removing summaries all widen the reach of a mistake."

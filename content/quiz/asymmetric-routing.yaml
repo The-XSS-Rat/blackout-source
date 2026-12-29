@@ -1,0 +1,56 @@
+concept: asymmetric-routing
+questions:
+  - id: asymmetric-routing-b1
+    level: beginner
+    text: "What is asymmetric routing?"
+    options: ["A link that only carries traffic in one direction by design", "A network that uses two different IP versions at the same time", "Traffic that takes one route out and a different route back", "A route that costs less in one direction than in the other"]
+    answer: 2
+    explanation: "Asymmetric routing means the outbound and return paths differ. It is common on the internet, and the problems it causes depend on which devices sit on the path."
+  - id: asymmetric-routing-b2
+    level: beginner
+    text: "A NAT device sees outbound packets, but the replies take another path. What is the likely effect?"
+    options: ["Replies can reach a device with no record of the connection and be dropped", "Every reply is duplicated and sent twice to the client by mistake on the path", "The NAT device speeds up the return path on its own without help", "The client is given a new public address for each reply it gets"]
+    answer: 0
+    explanation: "A device that did not see the outbound packet has no translation entry, so it drops the reply. Duplication, speed-ups and address changes are not what asymmetric paths cause."
+  - id: asymmetric-routing-b3
+    level: beginner
+    text: "Which tool best shows which path packets take in each direction?"
+    options: ["A speed test run against a public website at peak hours", "A traceroute run from both ends of the whole connection", "A check of the DNS record time to live for the name", "A count of the cables patched in the rack and their labels"]
+    answer: 1
+    explanation: "Traceroute from both ends shows the forward and return paths, which can differ. A speed test, a DNS time to live or a cable count does not show the route taken."
+  - id: asymmetric-routing-i1
+    level: intermediate
+    text: "A WAN has two links, and a stateful device sits on only one of them. Which fix suits best?"
+    options: ["Remove the second link so that traffic has only one path", "Turn off the device so that all traffic bypasses it entirely", "Set both links to the same cost and hope the paths match", "Keep both directions on one device or steer returns to it"]
+    answer: 3
+    explanation: "Keeping both directions on the device that holds state, or steering return traffic to it, avoids dropped replies. Removing links or hoping paths match does not solve the problem."
+  - id: asymmetric-routing-i2
+    level: intermediate
+    text: "A site-to-site tunnel works one way but fails the other way. What should an engineer check first?"
+    options: ["The return route on each side and whether it uses the tunnel", "The colour of the cable jacket on the router in that rack", "The time of day when the first packet was sent across it", "The model name of the router as listed in the asset register"]
+    answer: 0
+    explanation: "A working one-way path with a failed return usually means the return route is missing or points elsewhere. Cable colour, time of day and asset names do not affect routing."
+  - id: asymmetric-routing-i3
+    level: intermediate
+    text: "Two exits lead to the internet, and the upstream provider prefers one. What keeps return traffic on the same exit as the outbound traffic?"
+    options: ["Doubling the bandwidth of each exit link to the upstream", "Setting a path preference to keep returns on the same exit", "Giving each exit its own DNS server for local lookups only", "Shortening the cable run to the upstream router at each site"]
+    answer: 1
+    explanation: "A path preference on the return route keeps replies on the exit that carried the request. Bandwidth, DNS servers and cable length do not change which exit return traffic takes."
+  - id: asymmetric-routing-a1
+    level: advanced
+    text: "Why do many large operators accept asymmetric routing on the internet?"
+    options: ["Because the protocols do not support two directions at all", "Because the rules forbid stateful devices on the edge of networks", "Because it is cheaper to run the same path in both directions", "Because each direction is chosen by its own routing policy"]
+    answer: 3
+    explanation: "Each network picks its own outbound and inbound routes by policy, so paths often differ. Protocols do support two directions, and cost is not why paths are chosen this way."
+  - id: asymmetric-routing-a2
+    level: advanced
+    text: "Which trade-off comes with keeping every connection on one path?"
+    options: ["Higher latency on the return direction of every connection used", "Larger packet headers because each packet carries a path label", "Less resilience, because one failure on the path stops the flow", "Lost ability to use port numbers across the connection path"]
+    answer: 2
+    explanation: "Using one path makes every connection depend on it, so a single failure stops the flow. Path labels are not added to packets, and port numbers still work on any path."
+  - id: asymmetric-routing-a3
+    level: advanced
+    text: "How does asymmetric routing change what a ping's round-trip time shows?"
+    options: ["Each direction can have its own delay, and the round trip sums both", "Round-trip times are identical in both directions on every path in the network", "The ping reply is never sent back at all on an asymmetric path", "Round-trip time is halved because only one of the paths is used"]
+    answer: 0
+    explanation: "Forward and return legs can take different routes with different delays, and a ping measures their sum. The other options assume equal or missing replies, which asymmetry does not imply."

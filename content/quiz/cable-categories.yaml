@@ -1,0 +1,56 @@
+concept: cable-categories
+questions:
+  - id: cable-categories-b1
+    level: beginner
+    text: "What does a cable category describe?"
+    options: ["The performance grade a cable is built and tested to meet", "The brand name printed on the outer jacket of each length", "The colour code used on the patch panel at the far end", "The length of the cable reel as it leaves the factory"]
+    answer: 0
+    explanation: "A category is a performance grade that a cable is designed and tested against. Brand names, colour codes and reel lengths say nothing about the grade."
+  - id: cable-categories-b2
+    level: beginner
+    text: "Which category is usually chosen to run 1 Gbps over a 90-metre copper link?"
+    options: ["Category 3, which was made for telephone lines in older offices", "Category 5 with no testing, since it is always enough in practice", "Category 5e or better, which is tested for 1 Gbps at this length", "Category 1, which is a voice-only cable with no data grade"]
+    answer: 2
+    explanation: "Category 5e or better is tested for 1 Gbps over the 100-metre channel, which covers 90 metres. Category 3 and 1 are not suitable data grades for this, and untested cable is not a sound choice."
+  - id: cable-categories-b3
+    level: beginner
+    text: "What does Category 6A offer over Category 6 for 10 Gbps?"
+    options: ["A thinner jacket that fits more cables into the same duct space", "Full 10 Gbps over the whole 100-metre channel, end to end", "A lower price per metre than the older Category 5e cable", "A longer warranty from the cable maker on each reel bought"]
+    answer: 1
+    explanation: "Category 6A is specified for 10 Gbps over the full 100-metre channel, while Category 6 falls short of that length. Jacket size, price and warranty are not the technical difference."
+  - id: cable-categories-i1
+    level: intermediate
+    text: "Why does a 10 Gbps link over Category 5e cable show drops at full speed?"
+    options: ["The link needs a 10 Gbps patch lead that is not in the cable run", "Category 5e is not specified to carry 10 Gbps over 100 metres", "The switch port is set to a VLAN that drops frames at high speed", "The cable's jacket colour is set for 1 Gbps only and not 10"]
+    answer: 1
+    explanation: "Category 5e is not specified for 10 Gbps over a full 100-metre run, so errors and drops rise. Patch leads, VLAN settings and jacket colour do not change the cable's specification."
+  - id: cable-categories-i2
+    level: intermediate
+    text: "Why might a Category 6 run fail at 10 Gbps over 80 metres, though it works at 1 Gbps?"
+    options: ["Category 6 supports 10 Gbps only up to about 55 metres of cable", "Category 6 cable cannot carry any signal above 1 Gbps at all", "The switch picks 1 Gbps and then fails when it sees Category 6 wiring", "The IP address is too long for a 10 Gbps frame to carry safely"]
+    answer: 0
+    explanation: "Category 6 reaches 10 Gbps only to about 55 metres, so an 80-metre run fails at that speed but still works at 1 Gbps. Frame size and the switch are not the limit."
+  - id: cable-categories-i3
+    level: intermediate
+    text: "Which factor most affects whether a copper run meets its category?"
+    options: ["The colour of the patch panel's front label on the rack", "The number of users who sit near the cabinet during the day", "Installation: bends, untwist length and termination quality", "The brand name printed on the reel's packaging when delivered"]
+    answer: 2
+    explanation: "Poor installation, such as tight bends, long untwisted ends and weak terminations, can make a good cable fail its category. Labels, user numbers and packaging do not affect performance."
+  - id: cable-categories-a1
+    level: advanced
+    text: "Why does a category rating apply to a whole channel, not just the cable?"
+    options: ["Patch cords alone set the rating and the fixed cable does not", "The category is printed on the switch and not on the cable at all", "A channel is always the same length as the fibre backbone route", "Connectors, patch leads and terminations add loss and crosstalk"]
+    answer: 3
+    explanation: "Connectors, patch leads and terminations all add loss and crosstalk, so the rating covers the whole channel. Patch cords do not set the rating alone, and switches do not carry the category."
+  - id: cable-categories-a2
+    level: advanced
+    text: "Why is Category 6A cabling more costly to install than Category 5e, beyond the cable price?"
+    options: ["It needs a different switch, which the older 5e cable cannot use", "It requires more fibre to be laid alongside it in every route", "It is always installed in a steel tray by law in every country", "It is thicker, so trays, glands and bends need more space and care"]
+    answer: 3
+    explanation: "Category 6A is thicker and stiffer, so it needs bigger containment and more careful bends and terminations. Switches, extra fibre and legal tray rules are not the reason."
+  - id: cable-categories-a3
+    level: advanced
+    text: "What is the main reason to test a finished copper run against its category?"
+    options: ["To confirm the link meets its speed and noise limits before use", "To set the VLAN tag on each port that the users will connect to", "To reduce the price of the cable paid to the supplier after order", "To find the IP addresses that the DHCP server will assign later"]
+    answer: 0
+    explanation: "Certification tests confirm that the run meets its speed and noise limits before users rely on it. VLAN tags, invoices and DHCP addresses are not what cable testing measures."

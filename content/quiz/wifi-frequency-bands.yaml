@@ -1,0 +1,56 @@
+concept: wifi-frequency-bands
+questions:
+  - id: wifi-frequency-bands-b1
+    level: beginner
+    text: "Which Wi-Fi bands are common in homes and offices today?"
+    options: ["Only the 3 MHz band used by AM radio", "2.4 GHz, 5 GHz and 6 GHz", "Only the 900 MHz band used by old cordless phones", "Only the 1 THz band used for fibre"]
+    answer: 1
+    explanation: "Wi-Fi commonly uses 2.4, 5 and 6 GHz, with 6 GHz the newest. The other options name bands that are not used for everyday Wi-Fi."
+  - id: wifi-frequency-bands-b2
+    level: beginner
+    text: "What does a higher Wi-Fi band usually give you?"
+    options: ["Longer range through thick walls", "A lower price for each access point", "More signal from the same antenna", "More room for wide, fast channels"]
+    answer: 3
+    explanation: "Higher bands have more spectrum, so they support wider channels and more data. They usually reach less far through walls, so the other options are wrong."
+  - id: wifi-frequency-bands-b3
+    level: beginner
+    text: "Why does the 2.4 GHz band often feel slow in a busy building?"
+    options: ["It is crowded, with many devices and gadgets sharing it", "It is painted in a darker shade on the router", "It only supports one device at a time, so it is always busy", "It reaches too far and interferes with the street"]
+    answer: 0
+    explanation: "The 2.4 GHz band is shared by many devices and has few non-overlapping channels, so it gets crowded. The other options are false claims."
+  - id: wifi-frequency-bands-i1
+    level: intermediate
+    text: "A laptop 15 metres from a router on 5 GHz, with two walls between them, drops its connection often. What is a likely fix?"
+    options: ["Turn the laptop's screen brightness up", "Replace the laptop's keyboard and its trackpad with new parts from the vendor", "Move the router closer or add an access point nearer the laptop", "Switch the laptop to the 60 GHz band"]
+    answer: 2
+    explanation: "Higher bands lose more signal through walls, so a closer access point gives a stronger link. The other options do not change the radio path between the two devices."
+  - id: wifi-frequency-bands-i2
+    level: intermediate
+    text: "A home has 2.4 GHz and 5 GHz networks with the same name, and phones keep choosing the slower one. Which feature helps?"
+    options: ["Channel bonding", "Power saving", "Band steering", "Signal boosting"]
+    answer: 2
+    explanation: "Band steering nudges devices towards the better band, though the device makes the final choice. The other options do different jobs."
+  - id: wifi-frequency-bands-i3
+    level: intermediate
+    text: "Why choose 5 GHz over 2.4 GHz for a fast link close to the access point?"
+    options: ["5 GHz is the only band that works through walls", "5 GHz needs no access point at all", "5 GHz has more non-overlapping channels, and wider ones for higher speed", "5 GHz makes the router smaller and its antennas more stylish to look at today"]
+    answer: 2
+    explanation: "Close to the access point, the shorter reach matters less, and the extra channels allow higher speeds. The other options are false claims about the band."
+  - id: wifi-frequency-bands-a1
+    level: advanced
+    text: "Why might a building operator put some access points on 6 GHz only?"
+    options: ["To make the building's walls thinner", "To cut the price of every laptop in the building, its wiring and its power bills", "To get more signal through brick than at 2.4 GHz", "To use wide, clean channels with little older traffic in a small area"]
+    answer: 3
+    explanation: "6 GHz offers wide, clean channels with little older traffic, which suits short, high-capacity links. The other options are wrong: it does not thin walls, cut laptop prices or reach further through brick."
+  - id: wifi-frequency-bands-a2
+    level: advanced
+    text: "What is the main trade-off of a higher Wi-Fi band?"
+    options: ["Greater speed in exchange for shorter range", "Greater range in exchange for lower speed", "Lower cost in exchange for more interference", "Greater range in exchange for higher cost"]
+    answer: 0
+    explanation: "Higher frequencies carry more data but lose strength faster with distance and walls. The other options get the pairing wrong or describe things that are not trade-offs of frequency."
+  - id: wifi-frequency-bands-a3
+    level: advanced
+    text: "Why do many networks keep a 2.4 GHz network running for older devices?"
+    options: ["Old devices cannot use any other band, and nothing else can reach them", "Some older devices support only 2.4 GHz, and it reaches further", "Old devices need the 6 GHz band to start up", "The 2.4 GHz band is faster than the others"]
+    answer: 1
+    explanation: "Some older devices only support 2.4 GHz, which also reaches further through walls. The other options are false, since 2.4 GHz is the slowest band and 6 GHz is not needed to start up."

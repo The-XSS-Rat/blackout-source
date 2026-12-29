@@ -1,0 +1,56 @@
+concept: bufferbloat
+questions:
+  - id: bufferbloat-b1
+    level: beginner
+    text: "What is bufferbloat?"
+    options: ["Excess buffering that adds long delay to traffic on a congested link", "A fault that makes a router store packets in its flash memory", "A type of cable that holds extra data in its copper core strands", "A tool that measures the size of a web page buffer in browsers"]
+    answer: 0
+    explanation: "Bufferbloat is too much queueing in network buffers, which may avoid some drops but adds long delay under load. Flash storage, cable types and browser tools are unrelated."
+  - id: bufferbloat-b2
+    level: beginner
+    text: "Why do large buffers cause delay on a slow uplink?"
+    options: ["They drop packets as soon as the link becomes busy at all", "They change the MTU of each packet to a smaller size on the way", "Packets wait in a long queue before the slow link can send them", "They send every packet twice so that the far end gets it"]
+    answer: 2
+    explanation: "A big buffer holds many packets in line behind a slow link, so each one waits. Large buffers tend to avoid drops rather than cause them, and they do not change MTU or duplicate packets."
+  - id: bufferbloat-b3
+    level: beginner
+    text: "Which change most reduces bufferbloat on a home line?"
+    options: ["Buy a link with more buffer memory on the modem itself", "Use a smart queue discipline that keeps the queue short", "Turn off the router so that packets go straight to the modem", "Raise the TCP window to the largest value that is possible here"]
+    answer: 1
+    explanation: "A smart queue discipline keeps queues short, so latency stays low under load. More buffer memory makes the problem worse, and bypassing the router or raising windows does not fix queueing."
+  - id: bufferbloat-i1
+    level: intermediate
+    text: "A video call stutters every time someone downloads a large file on the same line. What is the likely cause?"
+    options: ["The video codec is set to a resolution the phone cannot show", "The DNS server is returning the wrong record for the call host", "The Wi-Fi channel number is set to one that is unused nearby", "Bufferbloat in the shared queue, which delays the call's small packets"]
+    answer: 3
+    explanation: "A download fills the shared queue, so the call's small packets wait behind it and stutter. Codec, DNS and channel settings do not depend on a download running."
+  - id: bufferbloat-i2
+    level: intermediate
+    text: "Which test best shows bufferbloat on a line?"
+    options: ["Compare latency under heavy load with latency on an idle link", "Count the number of hops on a traceroute to a public website", "Check the colour of the modem's status light when nothing runs", "Read the router's serial number from its label on the base"]
+    answer: 0
+    explanation: "Latency rising sharply under load, compared with idle latency, is the signature of bufferbloat. Hop counts, light colours and serial numbers do not show queueing delay."
+  - id: bufferbloat-i3
+    level: intermediate
+    text: "Why does adding bandwidth alone not always fix bufferbloat?"
+    options: ["Bandwidth is measured in volts and cannot change how queues fill", "More bandwidth removes the need for any packet headers on the wire", "A fast link can still fill a deep queue during a short burst", "Faster links always use smaller packets than slow ones do today"]
+    answer: 2
+    explanation: "A burst can still fill a deep queue on a fast link, so delay stays high until the queue is managed. Bandwidth is not measured in volts, and packet headers and sizes are not tied to link speed."
+  - id: bufferbloat-a1
+    level: advanced
+    text: "Why does a smart queue drop or mark packets early, before the buffer fills?"
+    options: ["It saves memory on the router for other tasks such as logging", "It signals senders to slow down before the queue grows large", "It converts TCP traffic into UDP so that no queue is needed", "It stops the router from forwarding packets to the next hop"]
+    answer: 1
+    explanation: "Early drops or marks tell senders to slow down while the queue is still short, which keeps delay low. Memory saving, protocol conversion and halting forwarding are not what early marking does."
+  - id: bufferbloat-a2
+    level: advanced
+    text: "Why can bufferbloat hurt interactive traffic even when throughput looks fine?"
+    options: ["Throughput tests always measure the size of the router's flash", "Interactive traffic uses only the uplink and never the downlink", "A high throughput always means the queue is empty and idle", "Small packets wait behind bulk transfers that fill the queue"]
+    answer: 3
+    explanation: "Throughput can be high while interactive packets wait in a full queue behind bulk data. Throughput tests do not measure flash, and interactive traffic uses both directions."
+  - id: bufferbloat-a3
+    level: advanced
+    text: "What trade-off comes with very large buffers on a link?"
+    options: ["Loss is rarer, but delay grows and tails of latency get long", "Delay is always zero, but packets are lost in every single burst", "Throughput falls to zero for all traffic on the link at once", "Buffers have no effect on loss or on delay at all on any link"]
+    answer: 0
+    explanation: "Large buffers absorb bursts so fewer packets are dropped, but packets then queue for longer. Zero delay, zero throughput and no effect are not the trade-off."

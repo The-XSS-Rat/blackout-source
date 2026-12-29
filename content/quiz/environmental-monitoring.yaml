@@ -1,0 +1,56 @@
+concept: environmental-monitoring
+questions:
+  - id: environmental-monitoring-b1
+    level: beginner
+    text: "What does an environmental sensor in a server room usually measure?"
+    options: ["Network traffic, so it can tell which users are online at any given moment", "Temperature, humidity and often airflow, so staff spot problems early", "The speed of each disk in the rack, to plan the next hardware upgrade", "The number of emails that staff send from the room during the working day"]
+    answer: 1
+    explanation: "Sensors track the physical conditions that equipment depends on, so problems show up early. Traffic counts and mail counts come from network tools, not environmental sensors."
+  - id: environmental-monitoring-b2
+    level: beginner
+    text: "Why does heat matter for network equipment?"
+    options: ["Heat makes cables longer, which slowly reduces the speed of every link they carry", "Heat makes DNS records expire sooner, so names stop resolving after a few hours", "Heat stops radio waves from reaching the clients in the room they serve", "Equipment that runs too hot slows down or shuts off, so the network loses service"]
+    answer: 3
+    explanation: "Many devices throttle or shut down when they overheat, which takes services down. The other options describe effects that heat does not have on cables, DNS or radio."
+  - id: environmental-monitoring-b3
+    level: beginner
+    text: "What is a good first step when a rack starts to run hot?"
+    options: ["Check the cooling and airflow now, while there is still time to act", "Add more cables to the rack so that the air moves through it better", "Switch off every server in the room straight away, without a plan", "Move the cables to a different colour so that staff notice them sooner"]
+    answer: 0
+    explanation: "Early action on cooling and airflow protects the equipment before it shuts down. Adding cables blocks air, and switching everything off without a plan causes an outage of its own."
+  - id: environmental-monitoring-i1
+    level: intermediate
+    text: "A rack sensor shows rising temperature at the top of the rack, but not at the bottom. What is a likely cause?"
+    options: ["The bottom sensor is placed too far from the router to read the room correctly", "The top sensor is measuring the room's humidity, not its temperature at all", "Hot air rises, so poor airflow or a blocked vent near the top may be the cause", "The rack has too many fans, so the air is colder at the top than the bottom"]
+    answer: 2
+    explanation: "Warm air rises and collects at the top of a rack when it is not moved out. The other causes do not explain a rise that is limited to the top sensor."
+  - id: environmental-monitoring-i2
+    level: intermediate
+    text: "Where should a rack sensor usually be placed?"
+    options: ["Inside the printer, which runs the warmest in the room and so gives a strict reading", "Where cooling air enters the rack, so it reads what the equipment breathes", "On the rack door handle, where people touch it most often during the day", "On the ceiling tile above the rack, away from any air vents or cooling"]
+    answer: 1
+    explanation: "The inlet air shows the conditions the equipment actually runs in, so readings there are useful. Placing a sensor on a handle or a ceiling tile tells you little about what the equipment receives."
+  - id: environmental-monitoring-i3
+    level: intermediate
+    text: "Why set alarm levels below the point where equipment shuts off?"
+    options: ["So the alarm can reset the switch and bring it back up after a restart", "So the sensor records a lower number than the vendor's own specification sheet shows", "So the vendor can treat the alarm as a claim under its warranty for each fault", "So staff have time to act while the equipment is still running safely"]
+    answer: 3
+    explanation: "An alarm below the shut-off point gives staff a window to fix cooling before service is lost. The other options describe resets or warranty effects that an alarm threshold does not cause."
+  - id: environmental-monitoring-a1
+    level: advanced
+    text: "Why do some teams monitor several points in a rack rather than one sensor?"
+    options: ["A single reading can miss a hot spot, so several readings show how air moves", "More sensors always cost less per reading than one sensor placed in the room", "Many sensors remove the need for any cooling in the room where the rack stands", "Several sensors stop the rack from ever overheating, whatever the load on it"]
+    answer: 0
+    explanation: "Hot spots can sit away from one probe, so spread readings reveal the airflow pattern. The other options make cost, cooling and guarantee claims that a sensor cannot back up."
+  - id: environmental-monitoring-a2
+    level: advanced
+    text: "What is the trade-off of setting alarm thresholds very tight?"
+    options: ["The equipment shuts off sooner, which saves a little power for the whole room", "Sensors stop recording history, so trend graphs become empty and cannot be read", "False alarms become common, so staff start to ignore the warnings that matter", "The sensors wear out in a few days, so they must be replaced every single week"]
+    answer: 2
+    explanation: "Very tight thresholds fire on small, normal changes, and alarm fatigue sets in. The other options describe effects that a threshold setting does not have."
+  - id: environmental-monitoring-a3
+    level: advanced
+    text: "Why should environmental alarms reach a person, not only a log file?"
+    options: ["Logs are deleted at midnight each day, so alarms must be sent instead to keep history", "A log that nobody reads cannot prompt anyone to act while the equipment still runs", "Log files cannot store a temperature number, only plain text", "Email is the only protocol able to carry sensor readings from the rack to the office"]
+    answer: 1
+    explanation: "An alert has to reach someone who can act in time, and a log only helps after the fact. The other options describe storage or protocol limits that are not true."

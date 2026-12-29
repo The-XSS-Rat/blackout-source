@@ -1,0 +1,64 @@
+# Callsign block list: one lower-case word per line, matched as a substring of the normalised callsign
+# (lower-case, _ and - removed, 0->o 1->i/l 3->e 4->a 5->s 7->t). Known limit: innocent names containing a word are refused.
+# Starter list; extend freely. Blank lines and lines starting with # are ignored.
+fuck
+shit
+cunt
+nigg
+fagg
+nazi
+hitler
+whore
+slut
+pedo
+rapist
+# Chat matches the terms below at word starts only ("class", "this hit" and "Scunthorpe" pass); callsigns match them as substrings.
+# Compounds such as "motherfucker" are caught by content/blocklist-inword.txt. Terms that start innocent words (ass, dick, cock, coon,
+# tit, paki, retardant, wankel, rapeseed) are deliberately left out.
+bitch
+bastard
+asshole
+arsehole
+asswipe
+asshat
+assclown
+dickhead
+dickwad
+cocksuck
+wanker
+pussy
+douchebag
+skank
+spaz
+motherfuck
+bullshit
+horseshit
+jackoff
+jerkoff
+blowjob
+handjob
+dildo
+jizz
+cumshot
+porn
+incest
+molest
+nigga
+chink
+gook
+kike
+spastic
+mongoloid
+retarded
+tranny
+raghead
+towelhead
+wetback
+beaner
+honky
+faggot
+killyourself
+kkk
+siegheil
+heilhitler
+whitepower

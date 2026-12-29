@@ -1,0 +1,56 @@
+concept: flow-analysis
+questions:
+  - id: flow-analysis-b1
+    level: beginner
+    text: "What is a flow record?"
+    options: ["A summary of traffic between two endpoints, with addresses, ports and byte counts", "A copy of every packet's full contents, kept on disk for a full week by the team", "A list of the cables used to connect each switch in the rack to its peers", "A log of every web page the user visited, with the text of each page"]
+    answer: 0
+    explanation: "A flow record summarises traffic without keeping the content of each packet. The other options describe full capture or inventory lists, which flow records do not hold."
+  - id: flow-analysis-b2
+    level: beginner
+    text: "What does a flow record usually not contain?"
+    options: ["The source and destination addresses of the traffic between the endpoints", "The number of bytes that were sent in the exchange over the period", "The content of the messages, such as the text inside each packet", "The ports used by the two endpoints in the conversation"]
+    answer: 2
+    explanation: "Flow records keep who talked to whom and how much, but not what was said. Addresses, byte counts and ports are all part of a standard flow record."
+  - id: flow-analysis-b3
+    level: beginner
+    text: "Why do engineers look at flow data?"
+    options: ["To reset the time on every router in the network to a common value", "To change the DNS names of the servers so they match the wiki", "To hand out IP addresses to new devices as they join the network", "To find which hosts, ports or applications are filling a link"]
+    answer: 3
+    explanation: "Flow data shows the big talkers on a link, which helps with capacity and fault finding. The other options describe clock, naming or addressing jobs that flow data does not do."
+  - id: flow-analysis-i1
+    level: intermediate
+    text: "A WAN link is full every night. Which flow view helps you find the cause?"
+    options: ["The office floor plan, marked with where each desk sits in the building", "Top talkers by bytes, grouped by destination, to see what fills the link", "The vendor's list of firmware versions for every switch in the estate", "A count of how many meetings were booked in the calendar during the week"]
+    answer: 1
+    explanation: "Ranking talkers by bytes and grouping by destination shows which flows fill the link at night. The other views do not show traffic at all."
+  - id: flow-analysis-i2
+    level: intermediate
+    text: "A flow collector sees traffic from one switch but not from another. What is the most likely cause?"
+    options: ["The second switch is not set to export flow records to the collector", "The collector is set to a different time zone from the switches", "The collector has a larger screen than the operators expect to see", "The switches share one colour for every port on the chassis and the rack"]
+    answer: 0
+    explanation: "A switch that does not export flows will be missing from the collector entirely. Time zone, screen size and colour settings do not stop records arriving."
+  - id: flow-analysis-i3
+    level: intermediate
+    text: "Why is sampled flow data useful on a very busy link?"
+    options: ["It records every packet twice, so the totals are exact to the last byte", "It stops the link from reaching its full speed under heavy load during busy periods of the day", "It records only some packets, keeping load low while the big talkers still show", "It reports only the latency of each packet, not the amount of data"]
+    answer: 2
+    explanation: "Sampling keeps the work and storage down on busy links, and the largest flows still stand out. The other options describe double counting, a speed cap or latency reporting, none of which sampling does."
+  - id: flow-analysis-a1
+    level: advanced
+    text: "What is the main trade-off of flow records against full packet capture?"
+    options: ["Full capture is smaller and cheaper to keep, but flow records take much more disk space", "Flow records show the content of every packet, but they take longer to write", "Full capture works only for IPv6 traffic, while flow records cover IPv4 only", "Flow records are small and cheap, but do not show what the messages contained"]
+    answer: 3
+    explanation: "Flow records trade detail for size, so they cannot show message content. The other options reverse the sizes or invent protocol limits that do not exist."
+  - id: flow-analysis-a2
+    level: advanced
+    text: "Why might a flow view show one host as a top talker when the real cause is a single application?"
+    options: ["When flows are summed by address alone, several applications merge into one figure", "The collector adds one flow for each minute that the host has been online", "Flow records store only the destination, so the source is always a router", "The host is always listed first in the report because of its alphabetical order in the list"]
+    answer: 0
+    explanation: "Summing by address hides which application sent the traffic, so the host looks like the culprit. The other options describe counting or sorting behaviour that flow tools do not use."
+  - id: flow-analysis-a3
+    level: advanced
+    text: "Why do flow tools need a clear time window when they report byte counts?"
+    options: ["Flow tools wipe their data at the end of each window, so the counts restart at zero", "Byte counts are only meaningful over a set period, so you compare like with like", "The windows set the size of each packet on the link for that interval", "Flow records expire after one hour, so no data can be kept beyond that point"]
+    answer: 1
+    explanation: "Totals across different lengths of time cannot be compared fairly, so the window must be stated. The other options describe data loss or packet sizing that windows do not cause."

@@ -1,0 +1,56 @@
+concept: ip-address-management
+questions:
+  - id: ip-address-management-b1
+    level: beginner
+    text: "What does IP address management (IPAM) cover?"
+    options: ["Planning, tracking and assigning IP addresses across a whole network", "Designing the colour scheme of the network diagrams used by staff", "Measuring how fast each user's browser loads images from web servers", "Writing the code that routers use to forward packets between subnets"]
+    answer: 0
+    explanation: "IPAM is the practice of planning, recording and assigning addresses. Diagram colours, browser speed and router code are different jobs."
+  - id: ip-address-management-b2
+    level: beginner
+    text: "What does a subnet plan help an engineer see?"
+    options: ["That a larger address makes each device run faster on the network", "That a default gateway can be removed from networks of any size", "Which address ranges are already in use and which are still free", "How to turn IPv4 addresses into names so that people can read them"]
+    answer: 2
+    explanation: "A subnet plan records which ranges belong where, and which parts are in use or free. Addresses do not change device speed, gateways stay necessary, and names come from DNS."
+  - id: ip-address-management-b3
+    level: beginner
+    text: "What is a common result of addresses assigned by hand with no record?"
+    options: ["Addresses become longer over time as more devices join the network", "Two devices end up with the same address, and one or both stop working", "The network starts to use a different protocol without any warning to anyone", "Every device is moved to a different VLAN automatically by itself"]
+    answer: 1
+    explanation: "Without a record, the same address can be given out twice, causing an address conflict. Addresses do not grow longer, protocols do not change by themselves, and VLANs do not move on their own."
+  - id: ip-address-management-i1
+    level: intermediate
+    text: "A device loses connectivity on and off, and another device on the subnet uses the same address. What is the likely cause?"
+    options: ["The device is an old laptop with a battery that has worn out completely and fails", "The browser on the device has too many open tabs and is overloaded", "The subnet was resized to a new size without any change of address", "An address conflict, where two devices claim the same address on the subnet"]
+    answer: 3
+    explanation: "Two hosts sharing one address cause intermittent failures, as traffic goes to whichever host answers last. Battery wear, open tabs and subnet resizing do not explain a duplicate address."
+  - id: ip-address-management-i2
+    level: intermediate
+    text: "Why does a shared address database beat a spreadsheet for address planning?"
+    options: ["It can check the live network and warn about doubles, which spreadsheets cannot", "It makes the spreadsheet files smaller, so they open faster on laptops", "It gives every address a colour that matches the building's room layout", "It removes the need to plan subnets, since the database assigns them all on its own"]
+    answer: 0
+    explanation: "A shared database can compare the plan with the network and flag duplicates, which a spreadsheet has no view of. File size, colours and automatic subnet planning do not make the difference."
+  - id: ip-address-management-i3
+    level: intermediate
+    text: "What is a sensible regular step for IP address management?"
+    options: ["Check the plan only once, when the network is first built, then never again", "Delete any address that has not been used for a single day in the plan", "Reconcile the plan with the live network on a schedule and fix leftovers", "Hand out new addresses to every device each month without any record kept"]
+    answer: 2
+    explanation: "Scheduled reconciliation finds stale entries and doubles early. Checking once and never again lets drift build up, and deleting addresses after a day would lose static ones."
+  - id: ip-address-management-a1
+    level: advanced
+    text: "What is the trade-off of a very large, flat subnet for a site?"
+    options: ["Each address is faster to read, so the network needs fewer checks each day", "Fewer subnets to manage, but a larger broadcast domain and more noise", "Fewer routers are needed, so the network can no longer carry any broadcasts", "Every host gets a shorter address, so the routing tables are smaller"]
+    answer: 1
+    explanation: "One big subnet is simpler to plan but lets every broadcast reach every host. Address length is fixed by the protocol, so subnet size cannot shorten it."
+  - id: ip-address-management-a2
+    level: advanced
+    text: "Why plan address space with room to grow?"
+    options: ["Growth means the existing addresses change in value on the live network", "Unused addresses slow down every device in the subnet that is connected", "A plan with spare room forces the network to upgrade its cabling each year", "Changing a subnet later can need renumbering, which is costly and risky"]
+    answer: 3
+    explanation: "Renumbering touches every device, DNS entry and config, so spare room in the plan avoids costly change later. The other options describe effects that unused address space does not cause."
+  - id: ip-address-management-a3
+    level: advanced
+    text: "Why does the same private address range sometimes appear in two places in a merged estate?"
+    options: ["Merged networks always share one routing table with no changes at all to either side", "IP addresses are chosen at random by each router when it boots up", "Separate networks can reuse private ranges, so a merge may need renumbering", "The DNS server copies addresses from one site to another every night"]
+    answer: 2
+    explanation: "Private ranges are reused across independent sites, so a merge can produce overlaps. Fixes include renumbering or translation at the boundary, and routers do not pick addresses at random."

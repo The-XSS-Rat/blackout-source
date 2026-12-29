@@ -1,0 +1,56 @@
+concept: sd-wan
+questions:
+  - id: sd-wan-b1
+    level: beginner
+    text: "What does SD-WAN do?"
+    options: ["It picks the best WAN link for each application using live measurements", "It replaces every switch in a branch office", "It gives every user a static public address and a fixed route to the internet", "It turns the internet into a private leased line"]
+    answer: 0
+    explanation: "SD-WAN measures each link and steers each application to a suitable one. The other options describe hardware swaps, addressing or leased lines, which SD-WAN does not provide."
+  - id: sd-wan-b2
+    level: beginner
+    text: "Which measures does an SD-WAN device check on each link?"
+    options: ["The brand of the router in the cupboard", "Packet loss and delay, plus jitter", "The number of desks in the office", "The date the cable was first installed"]
+    answer: 1
+    explanation: "Loss, delay and jitter show how well a link is performing right now, so the device can pick the best one. The other options are not measured on a live link."
+  - id: sd-wan-b3
+    level: beginner
+    text: "What is a useful benefit of SD-WAN over a single internet line?"
+    options: ["It removes the need for any routers at the branch", "It makes the first line faster than its contract allows", "It stops all traffic from leaving the office until a technician arrives on site", "A branch can move traffic to a second line when the first one degrades"]
+    answer: 3
+    explanation: "With two or more links, the device can move traffic away from a degraded line. The other options describe effects that SD-WAN does not give."
+  - id: sd-wan-i1
+    level: intermediate
+    text: "A video call stutters on the main link while the backup link is clean. What can SD-WAN do?"
+    options: ["Lower the call's quality and wait, perhaps for a long time, until the main link recovers", "Move the call to the backup link based on measured quality", "Restart the office switch every hour", "Give the call a smaller subnet mask"]
+    answer: 1
+    explanation: "Measurements show the main link is poor, so the policy can send the call over the clean link. Lowering quality or changing masks does not move traffic."
+  - id: sd-wan-i2
+    level: intermediate
+    text: "Which part of an SD-WAN design is the overlay?"
+    options: ["The physical copper cabling in the ceiling of the office", "The power supply of each branch router", "A set of tunnels that run over the existing transport links", "The list of users in the directory, together with their home folders and groups"]
+    answer: 2
+    explanation: "The overlay is a virtual network of tunnels built over the underlay links. The cabling and power supply belong to the physical layer, not the overlay."
+  - id: sd-wan-i3
+    level: intermediate
+    text: "Why do SD-WAN designs often use a central controller?"
+    options: ["It holds one policy and pushes it to every branch device", "It carries all the traffic so the branches do not need links", "It answers DNS queries for the whole company", "It replaces the need for any WAN link at all"]
+    answer: 0
+    explanation: "A central controller keeps the policy in one place and distributes it to the edge devices. The other options describe traffic paths or services that the controller does not provide."
+  - id: sd-wan-a1
+    level: advanced
+    text: "What trade-off comes with steering traffic by live measurements?"
+    options: ["Measurements are always exact, so no tuning is needed and no thresholds ever need review", "Steering can only happen on links of the same speed", "Traffic is never delayed by any change of path", "Measurements change, so the policy can flap if thresholds are too tight"]
+    answer: 3
+    explanation: "Quality measurements fluctuate, so tight thresholds can cause traffic to move back and forth. The other options claim that measurements are exact or that moving paths costs nothing."
+  - id: sd-wan-a2
+    level: advanced
+    text: "Why can an SD-WAN overlay add delay even when the links are good?"
+    options: ["Routers refuse to forward any encapsulated traffic", "Encapsulation adds header overhead, and tunnels may take a longer path", "The controller slows every packet to check its policy", "Delay grows whenever the branch has more than one link, because each extra link adds a hop"]
+    answer: 1
+    explanation: "Tunnelling adds bytes to each packet and can send traffic on a longer route than the direct one. The controller is usually not in the data path, and extra links do not add delay by themselves."
+  - id: sd-wan-a3
+    level: advanced
+    text: "Why keep the underlay links diverse?"
+    options: ["Diverse links are cheaper than the same type for all", "Diverse links let the overlay use one fibre for all data, which is the cheapest option of all", "If two links share one fault, the overlay has no real alternative", "Diverse links avoid the need to measure anything"]
+    answer: 2
+    explanation: "Two links that fail together give the overlay nothing to switch to. Using different carriers or physical paths gives real resilience against a single outage."

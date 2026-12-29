@@ -1,0 +1,56 @@
+concept: load-testing
+questions:
+  - id: load-testing-b1
+    level: beginner
+    text: "What is load testing?"
+    options: ["Counting the number of users who log in each day", "Checking the weight of a server rack before it is moved to a new room", "Writing the code that runs the web server", "Sending planned traffic to find how a system copes under load"]
+    answer: 3
+    explanation: "Load testing applies a planned amount of traffic to see where a system slows or fails. Counting users and checking racks are different tasks."
+  - id: load-testing-b2
+    level: beginner
+    text: "Why run a load test at a quiet time of day?"
+    options: ["So real users are not hit by the test and results are clearer", "So the test can run without any network cable", "So the servers use less electricity in the test", "So the test can run without any network cable or any server at all"]
+    answer: 0
+    explanation: "A quiet period keeps the test away from real customers and makes the numbers easier to read. Power use and cables do not decide when a test should run."
+  - id: load-testing-b3
+    level: beginner
+    text: "What should you have before you load test a live service?"
+    options: ["A new logo for the homepage and a fresh colour scheme", "Written permission from the system owner", "A faster internet connection at home", "A list of all staff birthdays"]
+    answer: 1
+    explanation: "Load testing can slow or stop a service, so the owner must agree first. The other items have no bearing on whether the test is allowed."
+  - id: load-testing-i1
+    level: intermediate
+    text: "Response times jump sharply at about 300 users during a ramp test. What does that most likely show?"
+    options: ["The test tool has a serious fault and should be replaced at once", "Users dislike the homepage design", "A bottleneck starts to limit the system near that load", "The network cable is always too long"]
+    answer: 2
+    explanation: "A sharp rise in response time marks where a bottleneck, such as a database or a thread pool, starts to queue work. A faulty tool or a design opinion would not show this pattern."
+  - id: load-testing-i2
+    level: intermediate
+    text: "A load generator is at 95 per cent CPU during a test. Why is this a problem?"
+    options: ["The generator will run faster on the next day", "The website will show a higher score", "The servers will repair themselves during the whole of the test run", "The results show the generator's limit, not the system's"]
+    answer: 3
+    explanation: "If the generator is the bottleneck, the numbers describe the generator and not the system under test. Adding more generators to share the load fixes it."
+  - id: load-testing-i3
+    level: intermediate
+    text: "Which metric best shows whether users feel a slowdown during a test?"
+    options: ["Response time at the 95th percentile", "Total number of bytes on the disk", "Number of open browser tabs on the tester's laptop", "Hours the test has been running"]
+    answer: 0
+    explanation: "The 95th percentile shows how slow the slowest 5 per cent of requests are, which matches user experience better than an average. Disk bytes and tabs say little about the service."
+  - id: load-testing-a1
+    level: advanced
+    text: "Why can an average response time hide a problem during a load test?"
+    options: ["Averages are always higher than the real times that users see", "A few very slow requests can barely move an average", "Averages only count requests from the last minute", "Averages cannot be shown on a graph"]
+    answer: 1
+    explanation: "A small group of very slow requests can leave the mean looking fine, while some users wait a long time. Percentiles show that tail."
+  - id: load-testing-a2
+    level: advanced
+    text: "A system passes at steady load but fails when traffic arrives in a sudden burst. Which test type fits best?"
+    options: ["A soak test that runs for a whole week at steady load", "A unit test on a single function", "A spike test that adds a sudden burst of traffic", "A visual test of the page colours"]
+    answer: 2
+    explanation: "A spike test adds traffic in a sudden burst, which shows how a system copes with that change. A soak test checks endurance at steady load, and unit or visual tests do not test load."
+  - id: load-testing-a3
+    level: advanced
+    text: "Why ramp a load test up gradually rather than jump straight to full load?"
+    options: ["It shows where performance starts to degrade, not just failure", "It makes the test cheaper to run in the cloud and easier to repeat", "It stops the load generator from needing a network", "It avoids the need for any monitoring"]
+    answer: 0
+    explanation: "A gradual ramp shows the load level where response times start to climb. A sudden jump only tells you that something broke, with no sense of where it began."

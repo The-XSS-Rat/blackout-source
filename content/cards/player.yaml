@@ -1,0 +1,2049 @@
+# Player cards: the field engineers and their fixes. Ids are stable keys stored in collections and decks (docs/THEME.md); names and text are what people see.
+- id: synthetic-monitor
+  name: Synthetic Monitor
+  side: player
+  kind: fix
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: probe }]
+  fixPower: [30, 60]
+  dmg: 10
+  crit: 6
+  does: Scripts a robot visitor that loads the site every minute and reports what it sees.
+  teaches: Scripted checks from outside notice an outage before users call, and show whether a fix really held.
+  ref: RFC 9110
+  concept: synthetic-monitoring
+  why:
+    hit: The scripted visits reproduced the fault, so the team knew what to repair.
+    miss: The check only tested the home page, so it stayed green while the rest failed.
+- id: load-balancer-rebalance
+  name: Load Balancer Rebalance
+  side: player
+  kind: fix
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 14
+  crit: 5
+  does: Spreads requests evenly again across every healthy server behind one address.
+  teaches: A load balancer shares traffic between servers, so one slow or missing server does not take the service down.
+  ref: RFC 9110
+  concept: load-balancing
+  why:
+    hit: Traffic moved off the overloaded server and the queue drained.
+    miss: The remaining servers were already full, so there was nowhere to move the load.
+- id: clear-the-arp-table
+  name: Clear the ARP Table
+  side: player
+  kind: fix
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [20, 40]
+  dmg: 10
+  crit: 7
+  does: Throws away old address mappings so a device asks again who owns an IP address.
+  teaches: ARP maps an IP address to a hardware address on the local network. A stale entry sends frames to the wrong place.
+  ref: RFC 826
+  concept: arp-resolution
+  why:
+    hit: The stale entry was gone, so frames reached the new hardware.
+    miss: The mapping was already right; the fault was somewhere else on the path.
+- id: bgp-traffic-engineering
+  name: BGP Traffic Engineering
+  side: player
+  kind: fix
+  domain: routing
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [55, 85]
+  dmg: 17
+  crit: 4
+  does: Adjusts route attributes so traffic takes a healthier way between networks.
+  teaches: BGP picks one best path per destination from attributes such as local preference and AS path length, not from speed.
+  ref: RFC 4271
+  concept: bgp-path-selection
+  why:
+    hit: The new preference won the comparison and traffic took the healthy path.
+    miss: "A neighbour's own policy overruled the hint, so traffic kept its old path."
+- id: reverse-lookup-repair
+  name: Reverse Lookup Repair
+  side: player
+  kind: fix
+  domain: addressing
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  fixPower: [35, 65]
+  dmg: 12
+  crit: 5
+  does: Restores the records that turn an IP address back into a name.
+  teaches: Reverse DNS uses PTR records. Mail servers and logging tools slow down or complain when they are missing.
+  ref: RFC 1035
+  concept: reverse-dns
+  why:
+    hit: With the PTR records back, services stopped waiting for a name.
+    miss: The reverse zone was delegated elsewhere, so the edit changed nothing.
+- id: renew-the-lease
+  name: Renew the Lease
+  side: player
+  kind: fix
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [25, 55]
+  dmg: 13
+  crit: 6
+  does: Asks the DHCP server for a fresh address and network settings.
+  teaches: DHCP lends each device an address for a fixed time, together with its gateway and DNS servers.
+  ref: RFC 2131
+  concept: dhcp-leases
+  why:
+    hit: The device got a valid address and the right gateway, so it was back online.
+    miss: No DHCP server answered, so there was no new lease to take.
+- id: change-the-channel
+  name: Change the Channel
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [30, 60]
+  dmg: 13
+  crit: 6
+  does: Moves an access point to a quieter Wi-Fi channel.
+  teaches: Access points on the same channel take turns to talk. In the 2.4 GHz band only channels 1, 6 and 11 avoid overlapping.
+  ref: IEEE 802.11
+  concept: wifi-channel-planning
+  why:
+    hit: The new channel was quiet, so devices got their airtime back.
+    miss: Every channel in range was already busy.
+- id: site-survey
+  name: Site Survey
+  side: player
+  kind: fix
+  domain: wireless
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [45, 75]
+  dmg: 14
+  crit: 5
+  does: Walks the building with a meter and records signal and noise in every room.
+  teaches: Measuring coverage shows where signal is weak or noisy, so changes rest on facts and not on guesses.
+  ref: IEEE 802.11
+  concept: wifi-site-survey
+  why:
+    hit: The survey found the dead spot, and one change fixed it.
+    miss: The survey was done in an empty building, so it missed the busy-hour problem.
+- id: release-idle-addresses
+  name: Release Idle Addresses
+  side: player
+  kind: fix
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 1
+  keywords: [{ k: reclaim }]
+  fixPower: [35, 55]
+  dmg: 12
+  crit: 7
+  does: Finds public cloud addresses nobody uses and hands them back.
+  teaches: Public IPv4 addresses are scarce and usually cost money while they sit unused, so tidy them up regularly.
+  ref: RFC 6890
+  concept: address-translation
+  why:
+    hit: The idle addresses went back to the pool and freed budget for the repair.
+    miss: Each address turned out to be in use after all.
+- id: transit-gateway-redesign
+  name: Transit Gateway Redesign
+  side: player
+  kind: fix
+  domain: cloud
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Replaces a tangle of one-to-one links with a central hub that routes between cloud networks.
+  teaches: A hub-and-spoke design needs one link per network, while a full mesh grows with every network you add.
+  ref: RFC 4271
+  concept: cloud-transit-routing
+  why:
+    hit: All networks now met at one hub, and the missing routes appeared.
+    miss: One spoke never announced its routes, so its traffic had no way back.
+- id: reseat-the-cable
+  name: Reseat the Cable
+  side: player
+  kind: fix
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: chain, n: 4 }]
+  fixPower: [30, 60]
+  dmg: 16
+  crit: 6
+  does: Unplugs a cable, checks it and pushes it home until it clicks.
+  teaches: Start at the physical layer. A loose plug causes faults that look like something far more complicated.
+  ref: ISO/IEC 11801-1
+  concept: layer-one-troubleshooting
+  why:
+    hit: The plug had worked loose. One click and the link light came on.
+    miss: The cable was fine; the fault was further along the line.
+- id: splice-the-fibre
+  name: Splice the Fibre
+  side: player
+  kind: fix
+  domain: cabling
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [45, 75]
+  dmg: 19
+  crit: 4
+  does: Melts two broken fibre ends together so light passes through again.
+  teaches: A fusion splice joins glass to glass with very little loss, which is how a cut cable is brought back.
+  ref: ITU-T G.652
+  concept: fibre-splicing
+  why:
+    hit: The splice was clean and light reached the far end.
+    miss: The ends were not cleaved straight, so the joint lost too much light.
+- id: ping-test
+  name: Ping Test
+  side: player
+  kind: check
+  tier: beginner
+  rarity: normal
+  cost: 1
+  reveals: snagPower
+  does: Sends small echo requests to see whether a site answers and how quickly.
+  teaches: Ping uses ICMP echo messages to test reachability and round-trip time. No reply does not always mean the site is down.
+  ref: RFC 792
+  concept: icmp-reachability
+- id: topology-discovery
+  name: Topology Discovery
+  side: player
+  kind: check
+  tier: beginner
+  rarity: normal
+  cost: 1
+  reveals: gem
+  does: Asks devices which neighbours they see and draws the map from the answers.
+  teaches: With LLDP, devices announce themselves to directly connected neighbours, so a map can be built from the live network.
+  ref: IEEE 802.1AB
+  concept: topology-discovery
+- id: rent-spare-bandwidth
+  name: Rent Spare Bandwidth
+  side: player
+  kind: resource
+  tier: beginner
+  rarity: normal
+  cost: 1
+  gain: [2, 4]
+  does: Buys extra capacity for a short time to make room for the repair work.
+  teaches: Capacity is the most a link can carry. Knowing your normal and peak use tells you when to add more.
+  ref: RFC 5136
+  concept: bandwidth-planning
+- id: end-to-end-service-restore
+  name: End-to-End Service Restore
+  side: player
+  kind: combo
+  domain: web
+  tier: advanced
+  rarity: ultra
+  cost: 5
+  fixPower: [55, 85]
+  dmg: 35
+  crit: 4
+  does: "Checks the whole path from the user's name lookup to the server's answer and repairs each broken step."
+  teaches: "A service works only when every layer does: link, address, name, connection and application."
+  ref: RFC 1122
+  concept: end-to-end-troubleshooting
+  why:
+    hit: Every step on the path was checked in order, so nothing was left broken.
+    miss: One step was skipped, and that was the one that mattered.
+- id: full-radio-retune
+  name: Full Radio Retune
+  side: player
+  kind: combo
+  domain: wireless
+  tier: advanced
+  rarity: rare
+  cost: 4
+  fixPower: [50, 80]
+  dmg: 30
+  crit: 4
+  does: Uses fresh survey data to reset channels and power across the whole building.
+  teaches: Channel and power settings affect every neighbouring access point, so plan them together.
+  ref: IEEE 802.11
+  concept: wifi-channel-planning
+  why:
+    hit: All access points changed together and stopped talking over each other.
+    miss: Neighbouring networks changed channel too, and the noise moved with them.
+- id: prune-the-vlans
+  name: Prune the VLANs
+  side: player
+  kind: fix
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 1
+  keywords: [{ k: reclaim }]
+  fixPower: [25, 50]
+  dmg: 12
+  crit: 7
+  does: Removes VLANs from trunk links that do not need them, so less broadcast traffic crosses the network.
+  teaches: A trunk carries many VLANs with a tag on each frame. Allow only the ones the other side uses.
+  ref: IEEE 802.1Q
+  concept: vlan-trunking
+  why:
+    hit: Unneeded broadcasts stopped, and the trunk had room again.
+    miss: A forgotten department still used one of those VLANs, so it had to go back.
+- id: sticky-session-repair
+  name: Sticky Session Repair
+  side: player
+  kind: fix
+  domain: web
+  tier: beginner
+  rarity: rare
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 14
+  crit: 5
+  does: Makes a load balancer send each visitor back to the server that knows them.
+  teaches: If a server keeps session data in its own memory, the same visitor must return to it. Shared storage removes that need.
+  ref: RFC 6265
+  concept: session-persistence
+  why:
+    hit: Visitors stayed with their server and stopped losing their baskets.
+    miss: That server was the broken one, so its visitors were stuck to a fault.
+- id: dedicated-6-ghz-cell
+  name: Dedicated 6 GHz Cell
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: ultra
+  cost: 3
+  fixPower: [50, 80]
+  dmg: 16
+  crit: 4
+  does: Builds a small, fast Wi-Fi cell in the wide-open 6 GHz band.
+  teaches: Higher bands have more room and less interference, but their signal reaches less far through walls.
+  ref: IEEE 802.11ax
+  concept: wifi-frequency-bands
+  why:
+    hit: The empty band gave every device a clean channel.
+    miss: The devices were too old to hear the 6 GHz band.
+- id: follow-the-status-code
+  name: Follow the Status Code
+  side: player
+  kind: fix
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: "Reads the server's reply code to learn which side has the problem."
+  teaches: HTTP codes in the 400s point to the request and those in the 500s to the server, which halves the search.
+  ref: RFC 9110
+  concept: http-status-codes
+  why:
+    hit: A 503 pointed straight at the overloaded server.
+    miss: The error page was sent with a 200 code, which hid the fault.
+- id: fix-the-redirect-loop
+  name: Fix the Redirect Loop
+  side: player
+  kind: fix
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [20, 50]
+  dmg: 10
+  crit: 7
+  does: Finds two rules that keep sending visitors to each other and removes one.
+  teaches: A redirect tells the browser to ask for another address. Two rules that disagree can send it round in circles.
+  ref: RFC 9110
+  concept: http-redirects
+  why:
+    hit: One rule went, and the page loaded at the first try.
+    miss: Browsers had stored the permanent redirect and kept following it.
+- id: purge-the-cache
+  name: Purge the Cache
+  side: player
+  kind: fix
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [30, 55]
+  dmg: 10
+  crit: 6
+  does: Clears old copies of pages from the caches between users and the server.
+  teaches: Caches answer without asking the origin server until a copy expires, so an old error can outlive its fix.
+  ref: RFC 9111
+  concept: http-caching
+  why:
+    hit: The old error page was gone and the repaired one was served.
+    miss: The browser kept its own copy, which the purge could not reach.
+- id: bounce-the-port
+  name: Bounce the Port
+  side: player
+  kind: fix
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [25, 50]
+  dmg: 12
+  crit: 6
+  does: Shuts a switch port down and brings it up again.
+  teaches: Resetting a port makes both ends set up the link again, which clears a stuck state but not its cause.
+  ref: IEEE 802.3
+  concept: interface-troubleshooting
+  why:
+    hit: Both ends set up the link afresh and traffic flowed.
+    miss: The port came back up with exactly the same fault.
+- id: add-a-static-route
+  name: Add a Static Route
+  side: player
+  kind: fix
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 1
+  keywords: [{ k: hop }]
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: Tells a router by hand which way to send traffic for a network it does not know.
+  teaches: A router forwards only to networks in its table. A static route adds one by hand and does not adapt to changes.
+  ref: RFC 1812
+  concept: static-routing
+  why:
+    hit: The router now knew the way and forwarded the traffic.
+    miss: The way out was there, but the far side had no route back.
+- id: ospf-adjacency-repair
+  name: OSPF Adjacency Repair
+  side: player
+  kind: fix
+  domain: routing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: Matches the timers and area settings on two routers so they become neighbours again.
+  teaches: OSPF routers share a map of the network, but only with neighbours whose hello settings match their own.
+  ref: RFC 2328
+  concept: ospf
+  why:
+    hit: The settings matched, the routers became neighbours and routes came back.
+    miss: One side still used a different area number, so no adjacency formed.
+- id: correct-the-subnet-mask
+  name: Correct the Subnet Mask
+  side: player
+  kind: fix
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: chain, n: 4 }]
+  fixPower: [25, 55]
+  dmg: 10
+  crit: 6
+  does: Repairs the setting that tells a device which addresses are local.
+  teaches: The mask splits an address into network and host. With a wrong one, a device looks for remote hosts next door.
+  ref: RFC 4632
+  concept: subnetting
+  why:
+    hit: With the right mask, traffic for other networks went to the gateway.
+    miss: The mask was right; the gateway address was the mistake.
+- id: flush-the-dns-cache
+  name: Flush the DNS Cache
+  side: player
+  kind: fix
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [20, 50]
+  dmg: 9
+  crit: 7
+  does: Empties the store of remembered names so the next lookup fetches a fresh answer.
+  teaches: DNS answers are kept until their time to live runs out, so a moved service can seem down when it is not.
+  ref: RFC 1034
+  concept: dns-caching
+  why:
+    hit: The fresh lookup returned the new address.
+    miss: "The provider's resolver still remembered the old address."
+- id: dns-query-logging
+  name: DNS Query Logging
+  side: player
+  kind: fix
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: probe }]
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: Records which names are looked up, when, and what the answer was.
+  teaches: Query logs show failing lookups and slow servers, so naming faults stop being guesswork.
+  ref: RFC 1035
+  concept: dns-resolution
+  why:
+    hit: The log showed one name failing again and again, and it was corrected.
+    miss: The log was full of normal lookups and nobody spotted the odd one.
+- id: move-the-access-point
+  name: Move the Access Point
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 1
+  keywords: [{ k: chain, n: 3 }]
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: Takes an access point out of the cupboard and hangs it where the people are.
+  teaches: Radio weakens with distance and with every wall, so placement often matters more than a newer model.
+  ref: IEEE 802.11
+  concept: signal-attenuation
+  why:
+    hit: Out in the open, the signal covered the whole room.
+    miss: The new spot was behind a lift shaft.
+- id: adjust-the-transmit-power
+  name: Adjust the Transmit Power
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [25, 55]
+  dmg: 13
+  crit: 6
+  does: "Sets an access point's radio power to suit the space and its clients."
+  teaches: "More power is not always better. A phone may hear a loud access point that cannot hear the phone's reply."
+  ref: IEEE 802.11
+  concept: wifi-transmit-power
+  why:
+    hit: Power now matched on both sides, and replies got through.
+    miss: The coverage gap was too wide for power alone to close.
+- id: place-a-wi-fi-sensor
+  name: Place a Wi-Fi Sensor
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: probe }]
+  fixPower: [30, 55]
+  dmg: 13
+  crit: 6
+  does: Leaves a small device that tests the wireless network as a normal user would.
+  teaches: A sensor measures joining, address and speed all day, so you see faults that come and go.
+  ref: IEEE 802.11
+  concept: wifi-monitoring
+  why:
+    hit: The sensor caught the fault at ten past nine, just as staff arrived.
+    miss: The sensor sat right under the access point, where everything worked.
+- id: peer-two-cloud-networks
+  name: Peer Two Cloud Networks
+  side: player
+  kind: fix
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: hop }]
+  fixPower: [30, 55]
+  dmg: 13
+  crit: 6
+  does: Links two private cloud networks directly so they can reach each other.
+  teaches: Peering needs address ranges that do not overlap and a route on both sides.
+  ref: RFC 1918
+  concept: vpc-peering
+  why:
+    hit: Both sides had routes, and the services found each other.
+    miss: Only one side got a route, so replies never came back.
+- id: fix-the-cloud-route-table
+  name: Fix the Cloud Route Table
+  side: player
+  kind: fix
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: Corrects the table that decides where a cloud subnet sends its traffic.
+  teaches: Each cloud subnet follows a route table. The most specific matching route wins.
+  ref: RFC 1812
+  concept: cloud-route-tables
+  why:
+    hit: The missing route went in, and the subnet could reach the gateway.
+    miss: The subnet was attached to a different table from the one that was edited.
+- id: switch-availability-zone
+  name: Switch Availability Zone
+  side: player
+  kind: fix
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 1
+  fixPower: [25, 50]
+  dmg: 12
+  crit: 6
+  does: Starts the service in another data centre of the same region.
+  teaches: Zones are separate sites with their own power and network, so running in two of them survives the loss of one.
+  ref: ISO/IEC 22123-1
+  concept: cloud-availability-zones
+  why:
+    hit: The other zone was healthy and took over the work.
+    miss: The storage was tied to the zone that had failed.
+- id: managed-load-balancer
+  name: Managed Load Balancer
+  side: player
+  kind: fix
+  domain: cloud
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: "Puts the provider's load balancer in front of servers in several zones."
+  teaches: A managed load balancer checks its servers and stops sending traffic to those that fail.
+  ref: RFC 9110
+  concept: load-balancing
+  why:
+    hit: It skipped the failed zone and visitors noticed nothing.
+    miss: Its health check pointed at the wrong port, so every server looked down.
+- id: tidy-the-patch-panel
+  name: Tidy the Patch Panel
+  side: player
+  kind: fix
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 1
+  keywords: [{ k: reclaim }]
+  fixPower: [25, 55]
+  dmg: 12
+  crit: 6
+  does: Removes dead cables and frees ports that nobody knew were unused.
+  teaches: Clear labels and records turn an hour of tracing cables into a minute.
+  ref: TIA-606
+  concept: patch-panel-management
+  why:
+    hit: Six ports turned out to be free, enough to reconnect the floor.
+    miss: Without labels, nobody dared to pull a single cable.
+- id: install-a-rack-sensor
+  name: Install a Rack Sensor
+  side: player
+  kind: fix
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  keywords: [{ k: probe }]
+  fixPower: [30, 55]
+  dmg: 13
+  crit: 6
+  does: Adds a sensor for heat, humidity and power inside a cabinet.
+  teaches: Equipment that runs too hot slows down or shuts off, and a sensor warns you while there is still time.
+  ref: TIA-942
+  concept: environmental-monitoring
+  why:
+    hit: The sensor showed a failed fan before the switch overheated.
+    miss: The cabinet was cool; the fault had nothing to do with heat.
+- id: swap-the-transceiver
+  name: Swap the Transceiver
+  side: player
+  kind: fix
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  fixPower: [30, 60]
+  dmg: 13
+  crit: 6
+  does: Replaces the small plug-in module that turns electrical signals into light.
+  teaches: Both ends of a fibre link must use matching speed, wavelength and fibre type.
+  ref: IEEE 802.3
+  concept: optical-transceivers
+  why:
+    hit: The new module matched the far end, and the link came up.
+    miss: The spare was for multimode fibre, and this cable was single-mode.
+- id: otdr-trace
+  name: OTDR Trace
+  side: player
+  kind: fix
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 13
+  crit: 5
+  does: Sends light pulses down a fibre and measures the reflections to find the break.
+  teaches: An OTDR shows the distance to each joint, bend and break, so the crew digs in the right place.
+  ref: ITU-T G.652
+  concept: otdr-testing
+  why:
+    hit: The trace put the break at 4.2 kilometres, and there it was.
+    miss: The break was too close to the tester and hid in its dead zone.
+- id: read-the-interface-counters
+  name: Read the Interface Counters
+  side: player
+  kind: check
+  tier: beginner
+  rarity: normal
+  cost: 1
+  reveals: snagPower
+  does: Checks how many errors, drops and packets a port has counted.
+  teaches: Counters that keep climbing show where packets are lost. Look at the change over time, not only the total.
+  ref: RFC 2863
+  concept: interface-counters
+- id: field-engineers-toolkit
+  name: "Field Engineer's Toolkit"
+  side: player
+  kind: gear
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 3}
+  does: Keeps testers, spare cables and a console lead in one bag.
+  teaches: Good troubleshooting changes one thing at a time and checks the result, which is easier with the right tools at hand.
+  ref: ISO/IEC 20000-1
+  concept: troubleshooting-method
+- id: browser-developer-tools
+  name: Browser Developer Tools
+  side: player
+  kind: gear
+  domain: web
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 4, domain: web}
+  does: Shows every request a page makes, with its headers, timing and result.
+  teaches: Seeing the real request and response beats guessing what the browser and server said to each other.
+  ref: RFC 9110
+  concept: http-request-basics
+- id: dns-lookup-toolkit
+  name: DNS Lookup Toolkit
+  side: player
+  kind: gear
+  domain: addressing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: dmg, n: 2, domain: addressing}
+  does: Queries any name server directly and shows each step of the answer.
+  teaches: A resolver follows referrals from the root to the authoritative server. Asking each one shows where the chain breaks.
+  ref: RFC 1034
+  concept: dns-resolution
+- id: packet-capture-rig
+  name: Packet Capture Rig
+  side: player
+  kind: gear
+  domain: routing
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 4, domain: routing}
+  does: Records traffic on a link so you can read exactly what was sent.
+  teaches: A capture shows what really crossed the wire, such as a handshake that never got its reply.
+  ref: RFC 9293
+  concept: packet-capture
+- id: cable-tester
+  name: Cable Tester
+  side: player
+  kind: gear
+  domain: cabling
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 4, domain: cabling}
+  does: Checks each wire pair for breaks, swaps and poor quality.
+  teaches: A link light proves little. A tester shows whether the cable can carry its rated speed without errors.
+  ref: TIA-1152
+  concept: cable-testing
+- id: heatmap-survey-kit
+  name: Heatmap Survey Kit
+  side: player
+  kind: gear
+  domain: wireless
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 4, domain: wireless}
+  does: Turns survey readings into a coloured map of coverage.
+  teaches: A heatmap makes weak spots easy to see and easy to explain to the people who pay for the fix.
+  ref: IEEE 802.11
+  concept: wifi-site-survey
+- id: cloud-network-console
+  name: Cloud Network Console
+  side: player
+  kind: gear
+  domain: cloud
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: cost, n: 1, domain: cloud}
+  does: Shows every virtual network, subnet and gateway in one place.
+  teaches: A virtual network is a private range in the cloud, split into subnets and joined to others through gateways.
+  ref: RFC 1918
+  concept: virtual-networks
+- id: anycast-failover
+  name: Anycast Failover
+  side: player
+  kind: fix
+  domain: web
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: bypass }]
+  fixPower: [55, 80]
+  dmg: 12
+  crit: 6
+  does: Announces the same address from several sites, so visitors land on one that works.
+  teaches: With anycast, routing brings each user to a nearby site. When a site stops announcing the address, traffic moves on.
+  ref: RFC 4786
+  concept: anycast
+  why:
+    hit: The broken site withdrew its route and visitors moved to the next one.
+    miss: The site kept announcing its address although the service behind it was down.
+- id: mpls-fast-reroute
+  name: MPLS Fast Reroute
+  side: player
+  kind: fix
+  domain: routing
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: bypass }]
+  fixPower: [55, 80]
+  dmg: 11
+  crit: 6
+  does: Switches traffic to a backup path that was worked out in advance.
+  teaches: A prepared backup path can take over in tens of milliseconds, long before routers agree on a new map.
+  ref: RFC 4090
+  concept: fast-reroute
+  why:
+    hit: The backup path was ready and took over at once.
+    miss: The backup path crossed the same broken link.
+- id: multi-region-failover
+  name: Multi-Region Failover
+  side: player
+  kind: fix
+  domain: cloud
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: bypass }]
+  fixPower: [55, 80]
+  dmg: 11
+  crit: 6
+  does: Moves the whole service to another part of the country.
+  teaches: Failing over to a second region works only when data is copied there and the switch has been rehearsed.
+  ref: ISO 22301
+  concept: multi-region-failover
+  why:
+    hit: The rehearsed switch worked and the second region took over.
+    miss: The copy of the data was a day old, so the switch was called off.
+- id: vendor-knowledge-base
+  name: Vendor Knowledge Base
+  side: player
+  kind: utility
+  tier: beginner
+  rarity: normal
+  cost: 2
+  instant: {e: drawNow, n: 2}
+  does: Looks up the error message among known faults and their fixes.
+  teaches: Someone has often met your fault before. An exact error text and version number find the answer fastest.
+  ref: ISO/IEC 20000-1
+  concept: troubleshooting-method
+- id: runbook-review
+  name: Runbook Review
+  side: player
+  kind: utility
+  tier: intermediate
+  rarity: normal
+  cost: 1
+  instant: {e: scry, n: 3}
+  does: Reads the written steps for this kind of outage and puts them in the right order.
+  teaches: A runbook holds tested steps, so people under pressure do not have to improvise.
+  ref: ISO/IEC 20000-1
+  concept: troubleshooting-method
+- id: shared-spares-depot
+  name: Shared Spares Depot
+  side: player
+  kind: utility
+  tier: intermediate
+  rarity: rare
+  cost: 1
+  instant: {e: giveStars, n: 2}
+  does: Hands spare parts to whichever team needs them next.
+  teaches: Keeping spares close to the sites cuts repair time from days to hours.
+  ref: ISO 22301
+  concept: spares-management
+- id: reverse-proxy-reroute
+  name: Reverse Proxy Reroute
+  side: player
+  kind: fix
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: hop }]
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: Tells the front server to fetch pages from a different server behind it.
+  teaches: A reverse proxy takes requests for the servers behind it, so those can move without users noticing.
+  ref: RFC 9110
+  concept: reverse-proxy
+  why:
+    hit: The proxy passed requests to the healthy server behind it.
+    miss: The proxy could not reach the new server either and answered 502.
+- id: tune-the-health-check
+  name: Tune the Health Check
+  side: player
+  kind: fix
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 5
+  does: Makes the load balancer test what users need, not only whether the server is on.
+  teaches: A good health check tests the real service. Too strict and good servers drop out; too loose and broken ones stay in.
+  ref: RFC 9110
+  concept: health-checks
+  why:
+    hit: The better check removed the one server that was failing.
+    miss: The check was so strict that it removed the healthy servers as well.
+- id: real-user-monitoring
+  name: Real User Monitoring
+  side: player
+  kind: fix
+  domain: web
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: probe }]
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: "Measures loading times in real visitors' browsers."
+  teaches: Real measurements show what users on slow links and old devices get, which lab tests miss.
+  ref: W3C Navigation Timing
+  concept: real-user-monitoring
+  why:
+    hit: The numbers showed that only one region was slow, and it was fixed first.
+    miss: Visitors who could not load the page never reported anything.
+- id: http-2-multiplexing
+  name: HTTP/2 Multiplexing
+  side: player
+  kind: fix
+  domain: web
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Sends many requests over one connection at the same time.
+  teaches: HTTP/2 mixes several streams on one connection, so a slow reply no longer holds up the others at the HTTP level.
+  ref: RFC 9113
+  concept: http2-multiplexing
+  why:
+    hit: All files came down one connection together.
+    miss: Packet loss on that single connection stalled every stream at once.
+- id: switch-to-http-3
+  name: Switch to HTTP/3
+  side: player
+  kind: fix
+  domain: web
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Moves web traffic to QUIC, which copes better with lossy links.
+  teaches: QUIC runs over UDP and recovers each stream on its own, so one lost packet does not block the rest.
+  ref: RFC 9000
+  concept: quic-transport
+  why:
+    hit: Lost packets delayed one stream and not the whole page.
+    miss: Something on the path dropped UDP port 443, so browsers fell back.
+- id: response-compression
+  name: Response Compression
+  side: player
+  kind: fix
+  domain: web
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [55, 85]
+  dmg: 16
+  crit: 4
+  does: Shrinks text before it is sent, so the same link carries more pages.
+  teaches: Text such as HTML compresses well. Photos and video are already compressed and gain almost nothing.
+  ref: RFC 9110
+  concept: content-compression
+  why:
+    hit: Pages shrank to a fifth, and the link had room to spare.
+    miss: Most of the traffic was video, which hardly shrank at all.
+- id: load-generator
+  name: Load Generator
+  side: player
+  kind: gear
+  domain: web
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: dmg, n: 2, domain: web}
+  does: Imitates thousands of visitors to find the point where a service slows down.
+  teaches: Testing under load finds the limit before your users do. Always test with permission and at a quiet time.
+  ref: RFC 2544
+  concept: load-testing
+- id: cache-rule-templates
+  name: Cache Rule Templates
+  side: player
+  kind: gear
+  domain: web
+  tier: intermediate
+  rarity: rare
+  cost: 2
+  effects:
+  - {e: cost, n: 1, domain: web}
+  does: Applies proven caching rules to new sites in one step.
+  teaches: Files with a version in their name can be cached for a year. Pages that change need short lifetimes.
+  ref: RFC 9111
+  concept: http-caching
+- id: waterfall-analyser
+  name: Waterfall Analyser
+  side: player
+  kind: gear
+  domain: web
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: web}
+  - {e: dmg, n: 1, domain: web}
+  does: Draws each file a page loads as a bar, from first lookup to last byte.
+  teaches: "A waterfall chart shows which step holds up the page: name lookup, connection, server or download."
+  ref: W3C Resource Timing
+  concept: http-request-basics
+- id: inter-vlan-routing
+  name: Inter-VLAN Routing
+  side: player
+  kind: fix
+  domain: routing
+  tier: beginner
+  rarity: rare
+  cost: 2
+  keywords: [{ k: hop }]
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 6
+  does: Gives two VLANs a router between them so they can talk.
+  teaches: Each VLAN is its own broadcast domain, so traffic between VLANs always has to be routed.
+  ref: IEEE 802.1Q
+  concept: inter-vlan-routing
+  why:
+    hit: The router had an address in both VLANs and passed traffic between them.
+    miss: Devices still pointed at the old gateway address.
+- id: spanning-tree-re-root
+  name: Spanning Tree Re-Root
+  side: player
+  kind: fix
+  domain: routing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 13
+  crit: 5
+  does: Moves the centre of the switching tree to the switch that should have it.
+  teaches: Spanning tree blocks spare links to prevent loops. The switch with the lowest bridge ID becomes the root.
+  ref: IEEE 802.1D
+  concept: spanning-tree
+  why:
+    hit: With the right root, traffic took the short, fast links again.
+    miss: Another switch had an even lower priority and stayed root.
+- id: gre-tunnel
+  name: GRE Tunnel
+  side: player
+  kind: fix
+  domain: routing
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  keywords: [{ k: hop }]
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 5
+  does: Wraps packets inside other packets to cross a network that cannot carry them.
+  teaches: A tunnel makes two distant routers look like neighbours. The extra header leaves less room for data.
+  ref: RFC 2784
+  concept: tunnelling
+  why:
+    hit: The tunnel came up and carried traffic over the broken part.
+    miss: Full-size packets no longer fitted inside the tunnel and were dropped.
+- id: link-aggregation
+  name: Link Aggregation
+  side: player
+  kind: fix
+  domain: routing
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: chain, n: 4 }]
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: Bundles several cables into one faster link that survives a break.
+  teaches: A bundle spreads conversations over its links. One conversation still uses only one of them.
+  ref: IEEE 802.1AX
+  concept: link-aggregation
+  why:
+    hit: The bundle carried on with the links that were left.
+    miss: One side was not set up for a bundle, so the ports stayed apart.
+- id: traffic-shaping
+  name: Traffic Shaping
+  side: player
+  kind: fix
+  domain: routing
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [50, 80]
+  dmg: 15
+  crit: 4
+  does: Smooths bursts and gives calls and control traffic their turn first.
+  teaches: When a link is full, something has to wait. Shaping and priorities decide what waits.
+  ref: RFC 2475
+  concept: traffic-shaping
+  why:
+    hit: Bulk downloads waited, and important traffic got through.
+    miss: The slow link belonged to the provider, beyond the point of shaping.
+- id: streaming-telemetry
+  name: Streaming Telemetry
+  side: player
+  kind: fix
+  domain: routing
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: probe }]
+  fixPower: [55, 85]
+  dmg: 17
+  crit: 4
+  does: Makes routers push their measurements every few seconds without being asked.
+  teaches: Pushed data arrives faster and costs the router less than asking for each value again and again.
+  ref: RFC 8641
+  concept: streaming-telemetry
+  why:
+    hit: Second-by-second data showed the short burst that filled the buffers.
+    miss: The collector could not keep up and lost the vital minute.
+- id: flow-collector
+  name: Flow Collector
+  side: player
+  kind: gear
+  domain: routing
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: dmg, n: 2, domain: routing}
+  does: Gathers short summaries of who talked to whom, and how much.
+  teaches: Flow records hold addresses, ports and byte counts but not the content, which is enough to find what fills a link.
+  ref: RFC 7011
+  concept: flow-analysis
+- id: out-of-band-console-server
+  name: Out-of-Band Console Server
+  side: player
+  kind: gear
+  domain: routing
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  effects:
+  - {e: fixPower, n: 6, domain: routing}
+  - {e: dmg, n: 1, domain: routing}
+  does: Reaches routers through a separate line when the main network is down.
+  teaches: If you manage a network only through itself, you lose your way in at the moment you need it most.
+  ref: RFC 8368
+  concept: out-of-band-management
+- id: network-simulator
+  name: Network Simulator
+  side: player
+  kind: gear
+  domain: routing
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: routing}
+  - {e: dmg, n: 1, domain: routing}
+  does: Tries a change on a virtual copy of the network first.
+  teaches: Testing a change on a copy finds mistakes that would otherwise be found by your users.
+  ref: ISO/IEC 20000-1
+  concept: change-validation
+- id: resolve-the-address-conflict
+  name: Resolve the Address Conflict
+  side: player
+  kind: fix
+  domain: addressing
+  tier: beginner
+  rarity: rare
+  cost: 2
+  keywords: [{ k: chain, n: 3 }]
+  fixPower: [35, 60]
+  dmg: 11
+  crit: 6
+  does: Finds the two devices that share one IP address and gives one a new one.
+  teaches: Two devices with the same address take turns to lose traffic, so faults seem to come and go.
+  ref: RFC 5227
+  concept: address-conflicts
+  why:
+    hit: One device got its own address and both stayed online.
+    miss: The second device was switched off and could not be found.
+- id: emergency-resolver-swap
+  name: Emergency Resolver Swap
+  side: player
+  kind: fix
+  domain: addressing
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: bypass }]
+  fixPower: [55, 80]
+  dmg: 11
+  crit: 6
+  does: Points every device to a second set of DNS servers.
+  teaches: Without name lookups almost everything looks broken, so have at least two resolvers on separate networks.
+  ref: RFC 1034
+  concept: resolver-redundancy
+  why:
+    hit: The second resolver answered and names worked again.
+    miss: Both resolvers sat behind the same broken router.
+- id: dhcp-relay
+  name: DHCP Relay
+  side: player
+  kind: fix
+  domain: addressing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: hop }]
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: Passes address requests on to a server in another network.
+  teaches: DHCP starts with a broadcast, and routers stop those. A relay on the router carries the request to the server.
+  ref: RFC 2131
+  concept: dhcp-relay
+  why:
+    hit: The relay passed the request on, and the whole floor got addresses.
+    miss: The server had no address range for that floor.
+- id: repair-the-zone-file
+  name: Repair the Zone File
+  side: player
+  kind: fix
+  domain: addressing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 13
+  crit: 5
+  does: Corrects the records that say where each name points.
+  teaches: A and AAAA records hold addresses, CNAME an alias and MX the mail server. One typing error can hide a service.
+  ref: RFC 1035
+  concept: dns-zone-records
+  why:
+    hit: The record was right again, and the name led to the service.
+    miss: The serial number was not raised, so the other servers kept the old copy.
+- id: ipam-reconciliation
+  name: IPAM Reconciliation
+  side: player
+  kind: fix
+  domain: addressing
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: probe }]
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: Compares the address plan with what is really in use, and keeps comparing.
+  teaches: An address plan helps only while it matches the network. Regular checks catch leftovers and doubles.
+  ref: RFC 1918
+  concept: ip-address-management
+  why:
+    hit: The check found a range that had been handed out twice.
+    miss: Half of the network was not in the plan at all.
+- id: enable-dual-stack
+  name: Enable Dual Stack
+  side: player
+  kind: fix
+  domain: addressing
+  tier: advanced
+  rarity: normal
+  cost: 4
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Runs IPv4 and IPv6 side by side so either can carry the traffic.
+  teaches: With both protocols active, devices can move to IPv6 while older ones stay on IPv4.
+  ref: RFC 4213
+  concept: dual-stack
+  why:
+    hit: IPv6 worked although IPv4 was down, and users switched over.
+    miss: The service had an IPv6 name record but did not listen on IPv6.
+- id: renumber-the-subnet
+  name: Renumber the Subnet
+  side: player
+  kind: fix
+  domain: addressing
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Moves a network to a new address range and frees the old one.
+  teaches: Renumbering is slow mostly because addresses are written in so many places. Use names where you can.
+  ref: RFC 5887
+  concept: renumbering
+  why:
+    hit: The old range came free and was put to work elsewhere.
+    miss: A forgotten printer list still pointed to the old addresses.
+- id: ipv6-rollout
+  name: IPv6 Rollout
+  side: player
+  kind: fix
+  domain: addressing
+  tier: advanced
+  rarity: rare
+  cost: 4
+  keywords: [{ k: probe }]
+  fixPower: [55, 85]
+  dmg: 17
+  crit: 4
+  does: Gives the whole site its own large range of IPv6 addresses.
+  teaches: An IPv6 address has 128 bits, and a normal subnet is a /64, so running out is no longer a worry.
+  ref: RFC 4291
+  concept: ipv6-addressing
+  why:
+    hit: Each device had its own address and no translation was needed.
+    miss: The provider had not routed the new range yet.
+- id: subnet-calculator
+  name: Subnet Calculator
+  side: player
+  kind: gear
+  domain: addressing
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 4, domain: addressing}
+  does: Works out networks, masks and usable addresses without mistakes.
+  teaches: A /26 has 64 addresses, 62 of them usable for devices. Checking the sum beats fixing an overlap later.
+  ref: RFC 4632
+  concept: subnetting
+- id: address-plan-database
+  name: Address Plan Database
+  side: player
+  kind: gear
+  domain: addressing
+  tier: intermediate
+  rarity: rare
+  cost: 2
+  effects:
+  - {e: cost, n: 1, domain: addressing}
+  does: Keeps every range, address and owner in one searchable place.
+  teaches: One shared source for addresses prevents doubles and shows at once what is still free.
+  ref: RFC 1918
+  concept: ip-address-management
+- id: zone-transfer-automation
+  name: Zone Transfer Automation
+  side: player
+  kind: gear
+  domain: addressing
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: addressing}
+  - {e: dmg, n: 1, domain: addressing}
+  does: Copies DNS zones to the other name servers without handwork.
+  teaches: Secondary servers fetch a zone when its serial number rises, so all servers give the same answer.
+  ref: RFC 5936
+  concept: zone-transfers
+- id: band-steering
+  name: Band Steering
+  side: player
+  kind: fix
+  domain: wireless
+  tier: beginner
+  rarity: rare
+  cost: 2
+  fixPower: [35, 60]
+  dmg: 11
+  crit: 6
+  does: Nudges devices that can use it from the full 2.4 GHz band to 5 GHz.
+  teaches: The device decides which band it joins. The network can only encourage it.
+  ref: IEEE 802.11
+  concept: wifi-frequency-bands
+  why:
+    hit: Laptops moved to 5 GHz and left the slow band to simple devices.
+    miss: The phones insisted on 2.4 GHz, as is their right.
+- id: fast-roaming
+  name: Fast Roaming
+  side: player
+  kind: fix
+  domain: wireless
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 13
+  crit: 5
+  does: Shortens the handover when someone walks from one access point to the next.
+  teaches: "802.11r prepares the keys in advance, so a call does not drop during the move."
+  ref: IEEE 802.11r
+  concept: wifi-roaming
+  why:
+    hit: The handover took milliseconds, and the call went on.
+    miss: An older handset did not understand fast roaming and dropped out.
+- id: spectrum-sweep
+  name: Spectrum Sweep
+  side: player
+  kind: fix
+  domain: wireless
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  keywords: [{ k: probe }]
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 5
+  does: Measures all radio energy in the band, not just Wi-Fi.
+  teaches: A Wi-Fi scan does not show cordless cameras or ovens. A spectrum analyser does.
+  ref: IEEE 802.11
+  concept: wifi-interference
+  why:
+    hit: The sweep found an old video sender that covered half the band.
+    miss: The noise source was off during the measurement.
+- id: mesh-backhaul
+  name: Mesh Backhaul
+  side: player
+  kind: fix
+  domain: wireless
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: hop }]
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: Connects an access point over radio where no cable reaches.
+  teaches: Each radio hop uses airtime, so a mesh reaches further but gets slower with every hop.
+  ref: IEEE 802.11s
+  concept: wireless-mesh
+  why:
+    hit: The mesh jumped over the broken cable and reached the far building.
+    miss: Three hops left too little speed to be useful.
+- id: ofdma-scheduling
+  name: OFDMA Scheduling
+  side: player
+  kind: fix
+  domain: wireless
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: chain, n: 5 }]
+  fixPower: [50, 80]
+  dmg: 17
+  crit: 4
+  does: Splits a channel so that several devices send at the same moment.
+  teaches: OFDMA divides a channel into smaller parts, which helps most when many devices send small packets.
+  ref: IEEE 802.11ax
+  concept: wifi-ofdma
+  why:
+    hit: Dozens of small messages fitted into one turn.
+    miss: Too few devices supported it to make a difference.
+- id: retire-the-legacy-rates
+  name: Retire the Legacy Rates
+  side: player
+  kind: fix
+  domain: wireless
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [50, 80]
+  dmg: 15
+  crit: 4
+  does: Switches off the slowest Wi-Fi speeds, which use up most airtime.
+  teaches: A device at 1 Mbit/s holds the channel far longer than a fast one for the same data, and everyone waits.
+  ref: IEEE 802.11
+  concept: legacy-data-rates
+  why:
+    hit: Slow transmissions vanished and the channel had time to spare.
+    miss: An old scanner in the warehouse could not do without them.
+- id: microwave-link
+  name: Microwave Link
+  side: player
+  kind: fix
+  domain: wireless
+  tier: advanced
+  rarity: rare
+  cost: 4
+  fixPower: [55, 85]
+  dmg: 17
+  crit: 4
+  does: Joins two buildings with a narrow radio beam between dishes.
+  teaches: A microwave link needs a clear line of sight. Heavy rain weakens it, above all at high frequencies.
+  ref: ITU-R P.530
+  concept: microwave-links
+  why:
+    hit: The dishes were aligned and carried traffic past the broken cable.
+    miss: A new crane stood exactly in the beam.
+- id: directional-antenna
+  name: Directional Antenna
+  side: player
+  kind: gear
+  domain: wireless
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: dmg, n: 2, domain: wireless}
+  does: Aims the signal at one area instead of all around.
+  teaches: An antenna adds no power. Gain means that energy goes in one direction and is missing in the others.
+  ref: IEEE 802.11
+  concept: antenna-patterns
+- id: cellular-failover-modems
+  name: Cellular Failover Modems
+  side: player
+  kind: gear
+  domain: wireless
+  tier: intermediate
+  rarity: rare
+  cost: 2
+  effects:
+  - {e: cost, n: 1, domain: wireless}
+  does: Keeps a site online over the mobile network when its cable fails.
+  teaches: A backup over another medium does not share the same trench, but test whether it can carry your key traffic.
+  ref: "3GPP TS 23.501"
+  concept: cellular-backup
+- id: wireless-controller
+  name: Wireless Controller
+  side: player
+  kind: gear
+  domain: wireless
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: wireless}
+  - {e: dmg, n: 1, domain: wireless}
+  does: Manages all access points from a single place.
+  teaches: A controller keeps settings the same everywhere and helps clients move between access points.
+  ref: RFC 5415
+  concept: wlan-controllers
+- id: container-overlay-fix
+  name: Container Overlay Fix
+  side: player
+  kind: fix
+  domain: cloud
+  tier: beginner
+  rarity: rare
+  cost: 2
+  fixPower: [35, 60]
+  dmg: 11
+  crit: 6
+  does: Repairs the virtual network that joins containers on different machines.
+  teaches: Overlays such as VXLAN wrap container traffic to cross the real network. The wrapping takes 50 bytes per packet over IPv4.
+  ref: RFC 7348
+  concept: container-networking
+  why:
+    hit: The packet size was lowered, and containers could talk again.
+    miss: "One machine blocked the overlay's UDP port."
+- id: autoscaling-rule
+  name: Autoscaling Rule
+  side: player
+  kind: fix
+  domain: cloud
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  keywords: [{ k: chain, n: 4 }]
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 5
+  does: Adds servers when it gets busy and removes them when it is quiet.
+  teaches: Scaling takes minutes, so the rule has to act before the servers are full.
+  ref: ISO/IEC 22123-1
+  concept: autoscaling
+  why:
+    hit: New servers joined in time and the queue disappeared.
+    miss: The database behind them could not take more connections.
+- id: sd-wan-overlay
+  name: SD-WAN Overlay
+  side: player
+  kind: fix
+  domain: cloud
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  keywords: [{ k: hop }]
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: Steers traffic over the best of several lines between sites.
+  teaches: SD-WAN measures loss and delay on each line and picks one per application.
+  ref: MEF 70
+  concept: sd-wan
+  why:
+    hit: It moved calls to the line that still worked.
+    miss: All lines came in through the same trench.
+- id: flow-log-dashboard
+  name: Flow Log Dashboard
+  side: player
+  kind: fix
+  domain: cloud
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  keywords: [{ k: probe }]
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: "Turns the cloud's traffic records into graphs that everyone can read."
+  teaches: Flow logs show which connections were accepted or refused, but not what was in them.
+  ref: RFC 7011
+  concept: cloud-flow-logs
+  why:
+    hit: The graph showed refused traffic to one wrong port.
+    miss: Logging was switched on after the fault and had nothing to show.
+- id: private-endpoint-routing
+  name: Private Endpoint Routing
+  side: player
+  kind: fix
+  domain: cloud
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [50, 80]
+  dmg: 15
+  crit: 4
+  does: Sends traffic to cloud services over the internal network, not through the internet gateway.
+  teaches: Providers often charge for data that leaves their network, so the route you choose also sets the bill.
+  ref: RFC 1918
+  concept: cloud-egress-costs
+  why:
+    hit: Traffic stayed inside, and the budget went to the repair.
+    miss: The name still resolved to the public address.
+- id: service-mesh-routing
+  name: Service Mesh Routing
+  side: player
+  kind: fix
+  domain: cloud
+  tier: advanced
+  rarity: rare
+  cost: 4
+  fixPower: [55, 85]
+  dmg: 17
+  crit: 4
+  does: Lets a small proxy next to each service handle retries and routing.
+  teaches: A service mesh moves network tasks out of the application and into proxies that are managed together.
+  ref: RFC 9113
+  concept: service-mesh
+  why:
+    hit: The proxies sent requests around the failing service.
+    miss: The extra proxies used up the last free memory.
+- id: topology-mapper
+  name: Topology Mapper
+  side: player
+  kind: gear
+  domain: cloud
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: fixPower, n: 4, domain: cloud}
+  does: Draws all networks, subnets and links of a cloud account.
+  teaches: A drawing made from the live settings shows gaps that a hand-made one would hide.
+  ref: RFC 1918
+  concept: virtual-networks
+- id: infrastructure-as-code-pipeline
+  name: Infrastructure-as-Code Pipeline
+  side: player
+  kind: gear
+  domain: cloud
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  effects:
+  - {e: fixPower, n: 4, domain: cloud}
+  - {e: dmg, n: 2, domain: cloud}
+  does: Rebuilds networks from files that were reviewed and tested.
+  teaches: When the setup lives in version control, you can see each change and build the same thing again.
+  ref: RFC 6241
+  concept: infrastructure-as-code
+- id: automation-controller
+  name: Automation Controller
+  side: player
+  kind: gear
+  domain: cloud
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: cloud}
+  - {e: dmg, n: 1, domain: cloud}
+  does: Changes hundreds of devices through their programming interfaces.
+  teaches: Automation does the same thing every time, and that goes for mistakes too, so start with a small group.
+  ref: RFC 8040
+  concept: network-automation
+- id: media-converter
+  name: Media Converter
+  side: player
+  kind: fix
+  domain: cabling
+  tier: beginner
+  rarity: rare
+  cost: 2
+  keywords: [{ k: hop }]
+  fixPower: [35, 60]
+  dmg: 11
+  crit: 6
+  does: Joins a copper cable to a fibre to cross a longer distance.
+  teaches: Copper Ethernet normally reaches 100 metres. Fibre goes on for kilometres.
+  ref: IEEE 802.3
+  concept: media-conversion
+  why:
+    hit: The fibre part covered the distance that copper could not.
+    miss: The converter had no power socket within reach.
+- id: diverse-duct-cutover
+  name: Diverse Duct Cutover
+  side: player
+  kind: fix
+  domain: cabling
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  keywords: [{ k: bypass }]
+  fixPower: [55, 80]
+  dmg: 11
+  crit: 6
+  does: Moves traffic to a cable that takes a completely different way.
+  teaches: Two cables in the same trench fail together. Real spare capacity follows its own route.
+  ref: TIA-942
+  concept: path-diversity
+  why:
+    hit: The second route was nowhere near the digger and took over.
+    miss: Both cables turned out to share the last hundred metres.
+- id: clean-the-connectors
+  name: Clean the Connectors
+  side: player
+  kind: fix
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  fixPower: [40, 70]
+  dmg: 12
+  crit: 5
+  does: Inspects fibre ends under a microscope and removes the dirt.
+  teaches: A speck of dust can block a fibre core only 9 micrometres wide. Inspect, clean, and inspect again.
+  ref: IEC 61300-3-35
+  concept: connector-cleaning
+  why:
+    hit: The dust was gone and the light came through at full strength.
+    miss: The end was scratched, and cleaning cannot repair glass.
+- id: match-the-duplex
+  name: Match the Duplex
+  side: player
+  kind: fix
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  keywords: [{ k: chain, n: 4 }]
+  fixPower: [35, 65]
+  dmg: 11
+  crit: 5
+  does: Sets both ends of a link to agree on speed and duplex again.
+  teaches: If one side is fixed and the other negotiates, the second falls back to half duplex and errors pile up under load.
+  ref: IEEE 802.3
+  concept: autonegotiation
+  why:
+    hit: Both sides ran full duplex, and the errors stopped.
+    miss: The errors came from the cable and not from the settings.
+- id: restore-power-over-ethernet
+  name: Restore Power over Ethernet
+  side: player
+  kind: fix
+  domain: cabling
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  fixPower: [45, 75]
+  dmg: 12
+  crit: 5
+  does: Brings phones, cameras and access points back by feeding them through the network cable.
+  teaches: A switch has a fixed power budget. When it is used up, the next device stays dark.
+  ref: IEEE 802.3bt
+  concept: power-over-ethernet
+  why:
+    hit: There was budget left after all, and the devices started.
+    miss: The switch had already given out all of its power.
+- id: wavelength-multiplexing
+  name: Wavelength Multiplexing
+  side: player
+  kind: fix
+  domain: cabling
+  tier: advanced
+  rarity: normal
+  cost: 4
+  keywords: [{ k: reclaim }]
+  fixPower: [50, 80]
+  dmg: 15
+  crit: 4
+  does: Sends many colours of light through a single fibre, each with its own traffic.
+  teaches: Each wavelength is a separate channel, so one fibre can do the work of dozens.
+  ref: ITU-T G.694.1
+  concept: wavelength-multiplexing
+  why:
+    hit: New channels started on the old fibre, with room to spare.
+    miss: The old fibre lost too much light for more channels.
+- id: ring-protection-switch
+  name: Ring Protection Switch
+  side: player
+  kind: fix
+  domain: cabling
+  tier: advanced
+  rarity: rare
+  cost: 4
+  fixPower: [55, 85]
+  dmg: 18
+  crit: 4
+  does: Opens the spare link of a ring as soon as another part breaks.
+  teaches: A ring keeps one link closed to prevent a loop and opens it within about 50 milliseconds of a break.
+  ref: ITU-T G.8032
+  concept: ring-protection
+  why:
+    hit: The spare link opened, and the ring was whole again.
+    miss: The ring was broken in two places, which cut off a part.
+- id: optical-power-meter
+  name: Optical Power Meter
+  side: player
+  kind: gear
+  domain: cabling
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: dmg, n: 2, domain: cabling}
+  does: Measures how much light arrives at the end of a fibre.
+  teaches: Subtract every loss from the power sent. What arrives must be more than the receiver needs and less than it can bear.
+  ref: ITU-T G.652
+  concept: optical-power-budget
+- id: labelled-cable-plan
+  name: Labelled Cable Plan
+  side: player
+  kind: gear
+  domain: cabling
+  tier: intermediate
+  rarity: rare
+  cost: 2
+  effects:
+  - {e: cost, n: 1, domain: cabling}
+  does: Shows for each cable where it starts, where it ends and what it is for.
+  teaches: A plan that everybody updates saves time at each fault. An outdated plan costs time.
+  ref: TIA-606
+  concept: patch-panel-management
+- id: fusion-splicer
+  name: Fusion Splicer
+  side: player
+  kind: gear
+  domain: cabling
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: fixPower, n: 3, domain: cabling}
+  - {e: dmg, n: 1, domain: cabling}
+  does: Aligns two fibres by itself, melts them together and estimates the loss.
+  teaches: A good fusion splice usually loses less than 0.1 dB, far less than a plug connection.
+  ref: ITU-T G.652
+  concept: fibre-splicing
+- id: traceroute
+  name: Traceroute
+  side: player
+  kind: check
+  tier: intermediate
+  rarity: normal
+  cost: 1
+  reveals: snagPower
+  does: Shows each router on the way to a site and the time to reach it.
+  teaches: Traceroute raises the time-to-live one step at a time, and each router that drops the packet reveals itself.
+  ref: RFC 792
+  concept: traceroute
+- id: dependency-map
+  name: Dependency Map
+  side: player
+  kind: check
+  tier: intermediate
+  rarity: normal
+  cost: 1
+  reveals: gem
+  does: Draws which services rely on which, down to the one that everything needs.
+  teaches: "Repair in the order of dependence: nothing above works until the parts below it do."
+  ref: ISO/IEC 20000-1
+  concept: end-to-end-troubleshooting
+- id: configuration-archive-search
+  name: Configuration Archive Search
+  side: player
+  kind: check
+  tier: advanced
+  rarity: rare
+  cost: 0
+  reveals: gem
+  does: Searches old device settings for the site that everything points to.
+  teaches: Regular copies of device settings show what changed and when, and let you go back.
+  ref: RFC 6241
+  concept: configuration-backups
+- id: carrier-service-credit
+  name: Carrier Service Credit
+  side: player
+  kind: resource
+  tier: intermediate
+  rarity: normal
+  cost: 2
+  gain: [4, 6]
+  does: Claims the refund that a provider owes after missing its promise.
+  teaches: A service level agreement states the promised availability. 99.9 percent still allows almost 9 hours of outage a year.
+  ref: ISO/IEC 20000-1
+  concept: service-level-agreements
+- id: peering-agreement
+  name: Peering Agreement
+  side: player
+  kind: resource
+  tier: advanced
+  rarity: rare
+  cost: 2
+  gain: [5, 7]
+  does: Agrees with another network to exchange traffic directly.
+  teaches: Two networks that peer save the detour through a third, often at an exchange where many meet.
+  ref: RFC 7947
+  concept: internet-peering
+- id: discovery-toolkit
+  name: Discovery Toolkit
+  side: player
+  kind: gear
+  tier: beginner
+  rarity: normal
+  cost: 2
+  effects:
+  - {e: cost, n: 1, kind: check}
+  does: Combines neighbour tables, scans and maps in one screen.
+  teaches: Several sources together give a truer picture than any single one.
+  ref: IEEE 802.1AB
+  concept: topology-discovery
+- id: energy-saving-programme
+  name: Energy-Saving Programme
+  side: player
+  kind: gear
+  tier: intermediate
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: income, n: 1}
+  does: Lets idle ports sleep and puts the saved money into repairs.
+  teaches: Energy-Efficient Ethernet puts a link in a low-power state between packets and wakes it in microseconds.
+  ref: IEEE 802.3az
+  concept: energy-efficient-ethernet
+- id: automation-scripts
+  name: Automation Scripts
+  side: player
+  kind: gear
+  tier: intermediate
+  rarity: rare
+  cost: 3
+  effects:
+  - {e: draw, n: 1}
+  does: Does the boring checks by itself, so you have your hands free.
+  teaches: Start by automating what you do often and what is safe, such as collecting information.
+  ref: RFC 6241
+  concept: network-automation
+- id: network-operations-console
+  name: Network Operations Console
+  side: player
+  kind: gear
+  tier: advanced
+  rarity: normal
+  cost: 3
+  effects:
+  - {e: dmg, n: 2}
+  does: Shows the state of all devices on one wall of screens.
+  teaches: SNMP lets a manager read values from devices, and devices can report trouble by themselves with a trap.
+  ref: RFC 3411
+  concept: snmp-monitoring
+- id: digital-twin
+  name: Digital Twin
+  side: player
+  kind: gear
+  tier: advanced
+  rarity: ultra
+  cost: 4
+  effects:
+  - {e: fixPower, n: 4}
+  - {e: dmg, n: 2}
+  does: Keeps a full virtual copy of the network, on which every repair is rehearsed.
+  teaches: A model is useful only while it follows the real network, so feed it with live settings.
+  ref: ISO/IEC 20000-1
+  concept: change-validation

@@ -1,0 +1,56 @@
+concept: spares-management
+questions:
+  - id: spares-management-b1
+    level: beginner
+    text: "What is spares management?"
+    options: ["Keeping spare parts ready so failed equipment can be replaced quickly", "Selling old equipment to the highest bidder", "Writing the software that runs on each switch", "Designing the floor plan of a data centre and the cabling for every rack"]
+    answer: 0
+    explanation: "Spares management plans which parts to hold, where, and how many, so repairs are not held up. The other options describe sales, software or design work."
+  - id: spares-management-b2
+    level: beginner
+    text: "Why keep spares close to the sites they serve?"
+    options: ["Spares lose their value when they are moved from one site to another by road", "Spares are only allowed to be stored in one city", "Repair time drops from days to hours when a part is close by", "Spare parts need daily power on the site to keep working"]
+    answer: 2
+    explanation: "A nearby spare can be fitted within hours instead of waiting for delivery over days. The other options describe rules or effects that do not apply to spares."
+  - id: spares-management-b3
+    level: beginner
+    text: "What is a good question to ask before buying spares?"
+    options: ["What colour does the supplier paint its boxes, and does that colour match our brand?", "Which member of the team likes the supplier best?", "How often does the supplier change its logo?", "How much a day without service would cost compared with the spare"]
+    answer: 3
+    explanation: "Comparing the cost of downtime with the price of a spare shows how much stock is worth holding. The other questions are unrelated to the value of a spare."
+  - id: spares-management-i1
+    level: intermediate
+    text: "A critical switch fails on Friday. The spare is at a depot two days away. What lesson applies?"
+    options: ["Leave all spares in the depot to save space, even for the critical kit on the sites", "Hold a spare for critical kit closer to where it is needed", "Stop buying spares for any device with a warranty", "Buy spares only after each failure has happened"]
+    answer: 1
+    explanation: "Holding critical spares near the site avoids long waits when they fail. The other options either leave spares far away or delay buying until after a fault."
+  - id: spares-management-i2
+    level: intermediate
+    text: "How do you decide how many spares to keep?"
+    options: ["Weigh the failure rate and the cost of downtime against the cost of stock", "Keep exactly one spare for every device in the building, whatever its age or use", "Keep as many spares as the storage room can hold", "Let the supplier decide the number each year"]
+    answer: 0
+    explanation: "Stock levels come from how often parts fail, how costly an outage is and what the stock costs to hold. The other options set numbers without any reasoning about risk."
+  - id: spares-management-i3
+    level: intermediate
+    text: "Why check spares regularly?"
+    options: ["Spares improve in quality when left unused for years in a warm and dry store", "Checking spares makes the vendor's warranty longer", "A spare that is faulty, out of date or not compatible fails you when needed", "Regular checks remove the need to keep any records"]
+    answer: 2
+    explanation: "Spares can age, fail in storage or no longer fit current models, so checks keep them useful. The other options claim spares improve, that checks extend warranties or that records are unnecessary."
+  - id: spares-management-a1
+    level: advanced
+    text: "What is the trade-off of holding many spares?"
+    options: ["Stock never becomes outdated or obsolete, even after many years on the shelf", "Spares have no running cost, so holding more costs nothing", "Stock makes every outage shorter by itself", "Money is tied up in stock, and items age or become obsolete"]
+    answer: 3
+    explanation: "Each spare ties up cash, and items can age or be replaced by newer models. The other options claim stock costs nothing or that it removes outages by itself."
+  - id: spares-management-a2
+    level: advanced
+    text: "Why can a shared depot beat one spare per site?"
+    options: ["Pooling stock covers more failures with fewer parts overall", "Each site keeps the same number of spares, which costs more", "A shared depot stops the need to test any spare", "Depots never need any stock control or records"]
+    answer: 0
+    explanation: "Pooling lets one part cover failures at several sites, so total stock falls. The other options describe effects that a shared depot does not bring."
+  - id: spares-management-a3
+    level: advanced
+    text: "Why track which spares fit which models?"
+    options: ["Hardware never changes, so compatibility records are never needed", "Hardware changes, so a spare may fit one model and not another", "Compatibility records only matter for printers and phones", "It lets the vendor reduce the price of every part"]
+    answer: 1
+    explanation: "Revisions and models change, so a spare that fits one device may not fit another. The other options claim hardware never changes or that records matter only for certain devices."

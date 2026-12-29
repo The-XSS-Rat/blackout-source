@@ -1,0 +1,56 @@
+concept: wifi-interference
+questions:
+  - id: wifi-interference-b1
+    level: beginner
+    text: "What is co-channel interference on a Wi-Fi network?"
+    options: ["Two access points on one channel that must take turns on the air and slow each other", "Two access points on different channels, which boost each other's signal when both are busy", "A phone that joins two networks with the same name at the same time", "A router that sends from two antennas to improve range and capacity"]
+    answer: 0
+    explanation: "Access points on one channel must share the air, so each one waits for the other and both slow down. Two antennas on one router are a range feature, not interference."
+  - id: wifi-interference-b2
+    level: beginner
+    text: "Which everyday device is a common source of noise in the 2.4 GHz Wi-Fi band?"
+    options: ["A wired network switch in the comms cupboard", "A microwave oven, which emits energy close to 2.4 GHz", "An Ethernet cable that runs along a corridor", "A printer that is connected to a laptop with a USB cable"]
+    answer: 1
+    explanation: "A microwave oven leaks energy near 2.45 GHz, which sits inside the Wi-Fi band. Wired devices and cables do not transmit on radio channels, so they cannot cause this noise."
+  - id: wifi-interference-b3
+    level: beginner
+    text: "What is radio interference in simple terms?"
+    options: ["A device that sends wireless data faster than the router can handle", "A wired cable that links two switches in the same cabinet", "Unwanted signal that mixes with the wanted signal and makes it harder to decode", "The name of the radio standard that mobile phones use to connect to a mast on the street outside"]
+    answer: 2
+    explanation: "Interference is any unwanted energy on the same frequencies, which corrupts the signal a receiver wants. A cable is not a radio signal, so it is not interference in this sense."
+  - id: wifi-interference-i1
+    level: intermediate
+    text: "A user says Wi-Fi is slow only in one meeting room. What is the best first step?"
+    options: ["Replace the router with a faster model for the whole building", "Ask the user to restart the laptop and try again later", "Use a spectrum analyser in that room to find any noise source", "Raise the transmit power of every access point in the building"]
+    answer: 2
+    explanation: "A spectrum analyser shows noise that a Wi-Fi scan cannot see, such as a cordless phone or a wireless presenter. Replacing the router or raising power everywhere spends money without finding the cause."
+  - id: wifi-interference-i2
+    level: intermediate
+    text: "Why are channels 1, 6 and 11 the usual choice for 2.4 GHz planning?"
+    options: ["They always give every client the fastest speed on the network, whatever the load", "They are the only channels a dual-band access point is allowed to use", "They are the channels that the wired switch uses for uplink traffic", "They are the three 20 MHz channels in the 2.4 GHz band that do not overlap"]
+    answer: 3
+    explanation: "Each of these channels sits 25 MHz from the next, which clears the 20 MHz width of each one, so they do not overlap. Speed does not depend on the channel number, and a dual-band access point is not limited to these three."
+  - id: wifi-interference-i3
+    level: intermediate
+    text: "A Wi-Fi laptop beside a busy access point waits before every send. Which mechanism causes this wait?"
+    options: ["Network address translation, which rewrites addresses at the router for every outgoing packet", "CSMA/CA, which makes stations listen before they send and back off if busy", "Spanning tree, which blocks loops between wired switches", "Dynamic host configuration, which hands out addresses to clients"]
+    answer: 1
+    explanation: "CSMA/CA makes each station check that the channel is free and back off at random if it is busy. Spanning tree handles loops in wired switches, which is a different job."
+  - id: wifi-interference-a1
+    level: advanced
+    text: "Why does a wider Wi-Fi channel, such as 80 MHz, carry more data but clash more with neighbours?"
+    options: ["It uses more spectrum, so it carries more data but takes up space that neighbours may want", "It uses less power, so it reaches fewer clients with less noise on the link", "It moves the signal to a higher band automatically, away from the neighbours", "It removes the need for a site survey because the wider channel hears everything in the building"]
+    answer: 0
+    explanation: "An 80 MHz channel spans four times the width of a 20 MHz channel, so it fits more data but takes up more of the shared air. Widening a channel does not change its band, which is why the higher-band option is wrong."
+  - id: wifi-interference-a2
+    level: advanced
+    text: "Why might an engineer lower transmit power on purpose at a dense site?"
+    options: ["To stop the access point from broadcasting its network name to clients", "To make each cell as large as possible so fewer access points are needed", "To raise the speed of the wired uplink from the switch to the router", "To shrink each cell so access points on the same channel overlap less"]
+    answer: 3
+    explanation: "Lower power shrinks each cell, so access points on the same channel reuse the spectrum with less clash. Larger cells do the opposite, which is why the bigger-cell option is wrong."
+  - id: wifi-interference-a3
+    level: advanced
+    text: "In a dense office, why does airtime per client matter more than raw signal strength?"
+    options: ["Strong signal means the client sends faster, so airtime does not matter much in practice", "Airtime is the shared time on the channel, so each extra client slows the rest", "Airtime is the battery life each client gets when its radio is idle", "Airtime measures the distance between a client and the nearest switch"]
+    answer: 1
+    explanation: "Only one station talks at a time on a shared channel, so the airtime one client uses comes out of everyone's total. Signal strength only sets the rate a client gets while it holds the air."
